@@ -1,4 +1,4 @@
 ## Current Iteration
 - Iteration Overview
-- [[Feature List|iteration1/featurelist.md]]
+- [[Feature List|Iteration 1 Feature List.md]]
 
