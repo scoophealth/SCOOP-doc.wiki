@@ -1,8 +1,11 @@
-# Social Collaboratory for Outcome Oriented Primary care
+# SCOOP- The Social Collaboratory for Outcome Oriented Primary care
 
-### What problem does this project address?
-Practice improvement and practice based research both require measurement and the answering of practice relevant questions in primary care to be successful. EMRs have the potential to support the rapid answering of reflective questions, however they are often not designed for this. Further, they are not designed to support reflection questioning across groups of practices. Without an infrastructure to support data collection and analysis, considerable effort is required to answer the question. Often this effort is too much and questions go unanswered or answers are assumed.
-Several networks (QI and research networks) provide an infrastructure to do this by aggregating data. However, many providers want to ensure their data and their patients' data are kept under their control. **This project seeks to develop an infrastructure to support networks to answer questions while keeping data in the control of the providers.**
+### What problem does SCOOP address?
+Practice improvement and practice based research both require measurement and the answering of practice relevant questions in primary care to be successful. Electronic Medical Records have the potential to support the rapid answering of reflective questions, however they are often not designed for this. Further, they are not designed to support reflection questioning across groups of practices. Without an infrastructure to support data collection and analysis, considerable effort is required to answer the question. Often this effort is too much and questions go unanswered.
+
+Several networks (QI and research networks) provide an infrastructure to do this by aggregating data. However, many providers want to ensure their data and their patients' data are kept under their control. 
+
+**This project seeks to develop an infrastructure to support networks to answer questions while keeping data in the control of the providers.**
 
 ### What is the goal of this project?
 This project supports practitioners and groups of practitioners to engage in reflective practice. it does so by leveraging the use of standardized EMR data across multiple practices while the patient data stays in the control of the practice. A secure network hub can ask questions of the practices with sufficient rigour to support quality improvement and research.
@@ -16,7 +19,7 @@ The project will leverage data standards and other existing projects and extend 
 
 
 ### What development methodology is being used?
-We are building these tools in an agile fashion. The [[development process]]
+We are building these tools in an agile fashion. The [[development process]] will be question centric, wrapping functionality, features, and hardening the application as we address a range of questions that could be asked in a primary care research network.
 
 ### Where should a new team member start?
 For more information, see the project proposal.
