@@ -24,4 +24,4 @@ We are building these tools in an agile fashion.
 
 # Where should a new team member start?
 For more information, see the project proposal.
-For clinicians and researchers, we also have a website [[scoop.leadlab.ca]]
+For clinicians and researchers, we also have a [[http://scoop.leadlab.ca|SCOOP Website]], which is focused more on the users.
