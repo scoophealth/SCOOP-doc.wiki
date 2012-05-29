@@ -3,7 +3,7 @@
 - [[Feature List|Iteration 0 Feature List]]
 
 ## General Topics / Links
-- [[SCOOP Overall Design|http://scoop.leadlab.ca/scoop-design]] 
+- [[SCOOP Overall Design|SCOOP Design]] 
 - [[Personas|Personas]]
 - [[Prototypical Questions|http://scoop.leadlab.ca/prototypical-questions]]
 
