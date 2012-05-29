@@ -4,7 +4,7 @@ They are based on the categories of [[actors|SCOOP Actors]]:
 
 * Patient - no persona yet
 * Practitioner
-    * [[Jim Dandy|Persona-Practictioner1]]
+    * [[Jim Dandy|Persona-Practitioner1]]
 * Practice Question Manager
 * Network Question Manager
 * Questioner
