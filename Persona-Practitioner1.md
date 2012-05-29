@@ -1,11 +1,8 @@
-# Persona: Practitioner1
+    Name: Jim Dandy
+    Age: 54
+    Technical Comfort: Moderately comfortable - has an iPhone and iPad at home
 
-Name: Jim Dandy
-Age: 54
-Location: 
-Technical Comfort: Moderately comfortable - has an iPhone and iPad at home
-
-Favorite Quote:
+##Favorite Quote:
 *"If I just knew what worked, I would do more of that."*
 
 ## About:

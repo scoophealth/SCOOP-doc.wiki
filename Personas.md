@@ -8,4 +8,4 @@ They are based on the categories of [[actors|SCOOP Actors]]:
 * Practice Question Manager
 * Network Question Manager
 * Questioner
-    * [[Joan|Persona-Questioner1]]
+    * [[Sandra|Persona-Questioner1]]

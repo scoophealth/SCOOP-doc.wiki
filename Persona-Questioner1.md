@@ -1,12 +1,9 @@
-# Persona: Questioner1
+    Name: Sandra
+    Age: 44
+    Technical Comfort: Not at all comfortable with technology.
 
-Name: Sandra
-Age: 44
-Location: 
-Technical Comfort: Not at all comfortable with technology.
-
-Favorite Quote:
-"If we cannot measure a change, how do we know it is good?"
+## Favorite Quote:
+*"If we cannot measure a change, how do we know it is good?"*
 
 ## About:
 Sandra is a family doctor and researcher. Her time is split about 50/50 between her shared practice and her research. She joined this practice two years ago when she moved from Manitoba and her quantitative research has been focused on measuring process and outcomes indicators for evidence-based chronic disease management interventions such as CME, QI activities and patient education.
