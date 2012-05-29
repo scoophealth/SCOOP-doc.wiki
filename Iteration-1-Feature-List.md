@@ -9,7 +9,7 @@ Code the question 'How many patients (absolute and percentage) over the age of <
 Feature 1-02: Review Questions
 
 In order to review questions and decide on what questions I want to support
-A Participant should be able to
+A Practice Question Manager should be able to
 See a list of active questions from questioners in the network and review which questions they want to answer or not.
 
 Feature 1-03: Answer Question
