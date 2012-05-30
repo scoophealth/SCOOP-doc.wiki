@@ -4,6 +4,7 @@
 
 ## General Topics / Links
 - [[SCOOP Overall Design|SCOOP Design]] 
+- [[System Architecture|System architecture]] 
 - [[Personas|Personas]]
 - [[Prototypical Questions|http://scoop.leadlab.ca/prototypical-questions]]
 
