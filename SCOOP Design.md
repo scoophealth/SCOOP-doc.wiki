@@ -13,3 +13,6 @@ In a more fulsome picture, a whole network could look like:
 [[hubsandspokes.png]]
 
 Where we have multiple, nested hubs and end points (the Xs) that can be connected to the hubs in various ways based on the preferences of the end points.
+
+see also [[system architecture]].
+
