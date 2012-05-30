@@ -32,7 +32,7 @@ The End Point should be able to
 
 Connect to the questioning Hub and submit the completed Age Profile Response.
 
-### Feature 0-05: Aggregate Age Profile Answers Across the Network
+### Feature 0-05: Aggregate Age Profile Responses Across the Network
 
 In order to complete the question answering
 
