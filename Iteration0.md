@@ -11,12 +11,58 @@ The answer will be in the form of two summary tables: first listing # of patient
 
 For example, a table could look like this
 
-|Age(yrs)| Male         ||   Female     ||
-|        |Total | Percent|Total | Percent|
-|--------|------|--------|------|--------|
-| 0      | 10   |  1     | 10   | 1      |
-| 1      | 20   |  2     | 15   | 1.5    |
-| ...    | ...  | ...    |...   | ...    |  
+<table border="1">
+<tr>
+	<th></th>
+	<th>Male</th>
+	<th></th>
+	<th>Female</th>
+	<th></th>
+</tr>
+<tr>
+	<th>Age</th>
+	<th>Absolute</th>
+	<th>Percent</th>
+	<th>Absolute</th>
+	<th>Percent</th>
+</tr>
+<tr>
+    <td>0</td>
+    <td>10</td>
+    <td>1%</td>
+    <td>10</td>
+    <td>1%</td>
+</tr>
+<tr>
+    <td>1</td>
+    <td>11</td>
+    <td>1.1%</td>
+    <td>10</td>
+    <td>1%</td>
+</tr>
+<tr>
+    <td>2</td>
+    <td>12</td>
+    <td>1.2%</td>
+    <td>10</td>
+    <td>1%</td>
+</tr>
+<tr>
+    <td>...</td>
+    <td>...</td>
+    <td>...</td>
+    <td>...</td>
+    <td>...</td>
+</tr>
+<tr>
+    <td>Total</td>
+    <td>500</td>
+    <td>50%</td>
+    <td>500</td>
+    <td>50%</td>
+</tr>
+</table>
+
 
 ## Rationale:
 
