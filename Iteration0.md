@@ -79,5 +79,5 @@ In this iteration, SCOOP will be able to get answers out of the network to creat
 
 ## See:
 - [[Features for Iteration0|Iteration 0 Feature List]]
-- [[Iteration 0 Component View|Iteration0 Component View]]
+- [[Iteration 0 Component View|Iteration 0 Component View]]
 
