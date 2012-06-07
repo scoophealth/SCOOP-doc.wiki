@@ -10,11 +10,11 @@ This view describes the set of components that will be used in this iteration. W
 ## EMR Adapter - Mirth xx
 
 
-## Endpoint - HQuery xx
-  
+## Endpoint - HQuery 0.2
+  Development branch 
 
 ## Local Reflector - N/A
 
 
-## Network Hub - HQuery xx
-
+## Network Hub - HQuery 0.2
+PopMedNet integration branch
