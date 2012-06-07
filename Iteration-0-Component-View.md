@@ -7,16 +7,14 @@ This view describes the set of components that will be used in this iteration. W
 ## EMR - OSCAR 12
 
 
-## EMR Adapter - Mirth 2.2.1.5861
+## EMR Adapter - Mirth xx
 
 
-## Endpoint 
-
-- from HQuery Development Branch 
-- feature-SCOOP-IT0
+## Endpoint - HQuery 0.2
+  Development branch 
 
 ## Local Reflector - N/A
 
 
-## Network Hub -
-Unmodified PopMedNet integration branch
+## Network Hub - HQuery 0.2
+PopMedNet integration branch
