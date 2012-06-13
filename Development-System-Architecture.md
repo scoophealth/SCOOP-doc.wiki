@@ -1,0 +1,1 @@
+We are using SysML to define the development system architecture view of SCOOP in iteration 0.
