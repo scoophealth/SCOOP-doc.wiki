@@ -1,7 +1,7 @@
 ## Current Iteration: 0
 - [[Iteration Overview|Iteration0]]
 - [[Feature List|Iteration 0 Feature List]]
-- [[Development System Architecture | Development System Architecture]]
+- [[Prototype Architecture | Iteration0-Architecture]]
 
 ## General Topics / Links
 - [[SCOOP Overall Design|SCOOP Design]] 
