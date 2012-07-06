@@ -1,7 +1,7 @@
-## Current Iteration: 0
-- [[Iteration Overview|Iteration0]]
-- [[Feature List|Iteration 0 Feature List]]
-- [[IT0 Architecture | Iteration0-Architecture]]
+## Current Iteration: 1
+- [[Iteration Overview|Iteration1]]
+- [[Feature List|Iteration 1 Feature List]]
+- [[IT1 Architecture | Iteration1-Architecture]]
 
 ## General Topics / Links
 - [[SCOOP Overall Design|SCOOP Design]] 
@@ -9,7 +9,7 @@
 - [[Personas|Personas]]
 - [[Prototypical Questions|http://scoop.leadlab.ca/prototypical-questions]]
 
-## Next Iteration: 1
-- [[Iteration Overview|Iteration1]]
-- [[Feature List|Iteration 1 Feature List]]
-- [[IT1 Architecture | Iteration1-Architecture]]
+## Previous Iteration: 0
+- [[Iteration Overview|Iteration0]]
+- [[Feature List|Iteration 0 Feature List]]
+- [[IT0 Architecture | Iteration0-Architecture]]
