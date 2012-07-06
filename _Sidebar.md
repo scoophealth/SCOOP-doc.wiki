@@ -1,7 +1,7 @@
 ## Current Iteration: 0
 - [[Iteration Overview|Iteration0]]
 - [[Feature List|Iteration 0 Feature List]]
-- [[Prototype Architecture | Iteration0-Architecture]]
+- [[IT0 Architecture | Iteration0-Architecture]]
 
 ## General Topics / Links
 - [[SCOOP Overall Design|SCOOP Design]] 
@@ -12,4 +12,4 @@
 ## Next Iteration: 1
 - [[Iteration Overview|Iteration1]]
 - [[Feature List|Iteration 1 Feature List]]
-- [[Prototype Architecture | Iteration1-Architecture]]
+- [[IT1 Architecture | Iteration1-Architecture]]
