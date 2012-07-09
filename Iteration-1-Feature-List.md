@@ -14,7 +14,7 @@ In order to review questions and decide on what questions I want to support
 A Practice Question Manager should be able to
 See a list of active questions from questioners in the network and review which questions they want to answer or not.
 
-### [[Feature 1-03|1-03AnswerQuestion.feature]]: Answer Question
+### [[Feature 1-03|1-03AnswerQuestions.feature]]: Answer Question
 
 In order to Answer a question within a clinic (EMR instance)
 The End Point should be able to
