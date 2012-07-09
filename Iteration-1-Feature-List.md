@@ -20,7 +20,7 @@ In order to Answer a question within a clinic (EMR instance)
 The End Point should be able to
 Compile and submit an answer for the clinic back to the questioner.
 
-### [[Feature 1-04|1-04SubmitAnswer]]: Submit an Answers
+### [[Feature 1-04|1-04SubmitAnswer.feature]]: Submit an Answer
 
 In order to submit an Answer to a question form a clinic (EMR instance)
 The End Point should be able to
