@@ -1,10 +1,10 @@
 # Author: Morgan Price
-# Date Modified: 04-May-2012
+# Date Modified: 09-Jul-2012
 
 
 Feature: Review Questions
   In order to review questions and decide on what questions I want to support
-  A Participant should be able to 
+  A Practitioner should be able to 
   See a list of active questions from questioners in the network and review which questions they want to answer or not.
 
 Scenario: Accept Question

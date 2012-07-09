@@ -14,25 +14,25 @@ In order to review questions and decide on what questions I want to support
 A Practice Question Manager should be able to
 See a list of active questions from questioners in the network and review which questions they want to answer or not.
 
-### Feature 1-03: Answer Question
+### [[Feature 1-03|1-03AnswerQuestion.feature]]: Answer Question
 
 In order to Answer a question within a clinic (EMR instance)
 The End Point should be able to
 Compile and submit an answer for the clinic back to the questioner.
 
-### Feature 1-04: Submit an Answers
+### [[Feature 1-04|1-04SubmitAnswer]]: Submit an Answers
 
 In order to submit an Answer to a question form a clinic (EMR instance)
 The End Point should be able to
 Connect to the questioning Hub and submit the completed answers.
 
-### Feature 1-05: Aggregate Answers
+### [[Feature 1-05|1-05AggregateAnswers.feature]]: Aggregate Answer
 
 In order to complete the question answering
 The Questioning Hub should be able to
 Aggregate set of answers as they arrive back to the Hub, ensuring that all responses are collected (either answers or rejections) and tracking the ones that have not yet returned.
 
-### Feature 1-06: Interpret Answer
+### [[Feature 1-06|1-06InterpretAnswer.feature]]: Interpret Answer
 
 In order to complete the question answering
 The Question Manager should be able to

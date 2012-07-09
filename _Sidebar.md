@@ -6,8 +6,10 @@
 ## General Topics / Links
 - [[SCOOP Overall Design|SCOOP Design]] 
 - [[System Architecture|Long-Term-Architecture]] 
+- [[SCOOP Actors|Actors]]
 - [[Personas|Personas]]
 - [[Prototypical Questions|http://scoop.leadlab.ca/prototypical-questions]]
+- [[OSCAR Setup|OSCAR-Setup-Guide]]
 
 ## Previous Iteration: 0
 - [[Iteration Overview|Iteration0]]
