@@ -2,13 +2,13 @@
 
 This is a summary of the features in scope for Iteration 1. NOTE: the individual feature documents are the source of truth if there is any discrepancy, this list is a copy.
 
-### [[Feature 1-01|feature/1-01AskQuestion.feature]]: Ask a Question of the Network
+### [[Feature 1-01|1-01AskQuestion.feature]]: Ask a Question of the Network
 
 In order to ask the question on polypharmacy
 Question Manager should be able to
 Code the question 'How many patients (absolute and percentage) over the age of <AgeLimit> are on more than <MedNum> medications as documented in the EMR?' and submit the question to all network End Points.
 
-### Feature 1-02: Review Questions
+### [[Feature 1-02|1-02ReviewQuestions.feature]]: Review Questions
 
 In order to review questions and decide on what questions I want to support
 A Practice Question Manager should be able to
