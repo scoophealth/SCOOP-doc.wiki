@@ -1,5 +1,5 @@
 # Author: Morgan Price
-# Date Modified: 04-May-2012
+# Date Modified: 10-Jul-2012
 
 Feature: Submit an Answer
     In order to submit an Answer to a question form  a clinic (EMR instance)
@@ -13,10 +13,9 @@ Scenario: Submit Answer
     When the Questioning Hub is available
     Then the End Point submits the completed answers to the questioning hub.
 
-
-Scenario: Unable to Submit Answer
-    Given One or more completed answer
-    And the Practitioner has reviewed and approved the answer(s) or previously agreed to automatically submit the answer(s)
-    When the Questioning Hub is not available within a specified period of time.
-    Then the End Point flags that completed answers cannot be submitted to the Questioning Hub.
+Scenario: Submit End Point Unable to Provide Validated Answer
+    Given An active question that is submitted to an End Point
+    When the end point fails to generate an answer to a question from a specific Hub
+    Then the End Point submits an error to the Hub, 
+    And this error is displayed to the Question Manager.
 
