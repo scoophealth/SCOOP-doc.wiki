@@ -28,9 +28,11 @@ Connect to the questioning Hub and submit the completed answers.
 
 ### [[Feature 01-05|01-05CollectAnswer.feature]]: Collect Answer
 
-...
+In order to answer a question across the network,   
+The Hub should be able to  
+Receive an answer (of some kind) from each End Point it submitted a question to.
 
-### [[Feature 01-05|01-05AggregateAnswers.feature]]: Aggregate Answer
+### [[Feature 01-06|01-06AggregateAnswers.feature]]: Aggregate Answers
 
 In order to complete the question answering
 The Questioning Hub should be able to
