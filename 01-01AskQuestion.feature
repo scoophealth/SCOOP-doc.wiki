@@ -4,7 +4,7 @@
 Feature: Ask a Question of the Network
   In order to ask the question on polypharmacy in the elderly
   Question Manager should be able to 
-  Code the question 'How many patients (absolute and percentage) over the age of <AgeLimit> are on more than <MedNum> medications as documented in the EMR?' and submit the question to all network End Points.
+  Code the question 'How many patients over the age of <AgeLimit> are on more than <MedNum> medications as documented in the EMR?' and submit the question to all network End Points.
 
   Scenario: Document Question
     Given that the Question Encoder is logged in
