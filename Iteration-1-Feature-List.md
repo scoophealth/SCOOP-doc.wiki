@@ -55,22 +55,26 @@ These do not represent any specific data set. Response lists # of patients who m
 
 <table>
 	<TR>
-	  <TH>Age Limit</TH>
+	  <TH>Age Range</TH>
+	  <TH>Gender</TH>
  	  <TH>MedNum</TH>
 	  <TH>Response</TH>
 	</TR>
 	<TR>
-		<TD>65</TD>
+		<TD>65-130</TD>
+		<TD>Both</TD>
 		<TD>5</TD>
 		<TD>65 of 100</TD>
 	</TR>
 	<TR>
-		<TD>70</TD>
+		<TD>70-130</TD>
+		<TD>Both</TD>
 		<TD>6</TD>
 		<TD>30 of 60</TD>
 	</TR>
 	<TR>
-		<TD>85</TD>
+		<TD>85-130</TD>
+		<TD>Both</TD>
 		<TD>9</TD>
 		<TD>12 of 20</TD>
 	</TR>
