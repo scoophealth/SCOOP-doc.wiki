@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 7/6/2012
+Written by Jeremy Ho. Last edited: 7/16/2012
 
 This setup guide creates an Ubuntu 10.04.4 LTS Virtual Machine with the latest development snapshot of OSCAR. Although this installation procedure uses the Eclipse IDE, it may also be done in an alternative IDE or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
@@ -22,11 +22,65 @@ Direct Link:	[http://www.oscarmanual.org/oscar_emr_12/developers/installation/ba
 
 # Infrastructure Installation
 
+### Oracle Java 6
+
 Since OSCAR and Tomcat are built on Java, we require the Java JDK.
 
-_* Note: We want to have the Java JDK released by Oracle, not the OpenJDK version. However, in order to avoid dependency issues, we will first install Java OpenJDK, and then later transfer over to the Java Oracle JDK._
+_Note: We want to have the Java JDK released by Oracle, not the OpenJDK version._
 
-`sudo apt-get install openjdk-6-jdk`
+Go to [http://www.oracle.com/technetwork/java/javase/downloads/index.html](http://www.oracle.com/technetwork/java/javase/downloads/index.html) and select Java SE 6 Update 33 JDK. Click its download button. Accept the license, and download the "jdk-6u33-linux-x64.bin".
+
+_Note: these files will be in the format [java-version]-x64.bin. Select the newer versions should they exist._
+
+We then install the Oracle JDK
+
+`cd ~/Downloads`
+
+`chmod a+x jdk-6u33-linux-x64.bin`
+
+`mv jdk-6u33-linux-x64.bin /usr/lib/jvm/jdk-6u33-linux-x64.bin`
+
+`sudo ./jdk-6u33-linux-x64.bin`
+
+Afterwards, we need to let Ubuntu know that we are using this version of Java.
+
+`sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.6.0_33/bin/java" 1`
+
+`sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.6.0_33/bin/javac" 1`
+
+`sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/usr/lib/jvm/jdk1.6.0_33/bin/javaws" 1`
+
+`sudo update-alternatives --config java`
+
+You will see an output similar to below. Select the `/usr/lib/jvm/jdk1.6.0_33/bin/java` version from the list.
+
+> $sudo update-alternatives --config java
+
+> There are 3 choices for the alternative java (providing /usr/bin/java).
+
+> Selection Path Priority Status
+
+> ————————————————————
+
+> * 0 /usr/lib/jvm/java-6-openjdk/jre/bin/java 1061 auto mode
+
+> 1 /usr/lib/jvm/java-6-openjdk/jre/bin/java 1061 manual mode
+
+> 2 /usr/lib/jvm/java-6-sun/jre/bin/java 63 manual mode
+
+> 3 /usr/lib/jvm/jdk1.7.0/jre/bin/java 3 manual mode
+
+> Press enter to keep the current choice[*], or type selection number: 3
+
+> update-alternatives: using /usr/lib/jvm/jdk1.7.0/jre/bin/java to provide /usr/bin/java (java) in manual mode.
+
+Then repeat for both javac and javaws.
+
+`sudo update-alternatives --config javac`
+
+`sudo update-alternatives --config javaws`
+
+### Other Packages
 
 [MySQL](http://www.mysql.com/) is used to store OSCAR's specific CMS data, profiles, and other information. You will be asked to create a password for the database. If you use symbols "#,!, &,*, (, ), / , \ and $" in this password (eg p&ss), make sure you escape them later when reentering the password (p\&ss).
 
@@ -38,7 +92,7 @@ OSCAR's web interface depends on [Tomcat](http://tomcat.apache.org/), the compil
 
 `sudo apt-get install maven2`
 
-`sudo apt-get install git-core git-gui`
+`sudo apt-get install git-core`
 
 If you wish to use the Eclipse IDE, do the following optional command.
 
@@ -58,7 +112,7 @@ _Note: 'vi' is a classic unix editor. If you don't like using that, you may use 
 
 Append the following lines to the file:
 
-> JAVA_HOME="/usr/lib/jvm/java-6-openjdk"
+> JAVA_HOME="/usr/lib/jvm/jdk1.6.0_33"
 
 > CATALINA_HOME="/usr/share/tomcat6"
 
@@ -310,23 +364,11 @@ Then click on Pref and then "Set To Use Rx3" and check it in and apply.
 
 _Note: Remember to update your login credentials as they will expire in a month!_
 
-# Switch to Oracle JDK from OpenJDK
+# Security Hardening
 
-Since there are some incompatibility issues with OSCAR and the OpenJDK, we need to transfer our main Java runtime to the Oracle version. Go to [http://www.oracle.com/technetwork/java/javase/downloads/index.html](http://www.oracle.com/technetwork/java/javase/downloads/index.html) and select Java SE 6 Update 33 JDK. Click its download button. Accept the license, and download the "jdk-6u33-linux-x64.bin".
+Should you wish to secure the OSCAR installation, refer to: http://www.oscarmanual.org/oscar_emr_12/developers/installation/security-hardening
 
-We then install the Oracle JDK
-
-`cd ~/Downloads`
-
-`chmod a+x jdk-6u33-linux-x64.bin`
-
-`mv jdk-6u33-linux-x64.bin /usr/lib/jvm/jdk-6u33-linux-x64.bin`
-
-`sudo ./jdk-6u33-linux-x64.bin`
-
-Tomcat should be stopped temporarily as we change the Jave versions.
-
-`sudo /etc/init.d/tomcat6 stop`
+# Other Notes
 
 The following download is a nice script which simplifies changing the default Java runtime environment on the system.
 
@@ -337,29 +379,3 @@ The following download is a nice script which simplifies changing the default Ja
 `sudo ./update-java-0.5b`
 
 Select the "/usr/lib/jvm/jdk1.6.0_33" and click OK.
-
-`sudo vi /etc/profile`
-
-Edit the following lines to the file to reflect the new Java:
-
-> JAVA_HOME="/usr/lib/jvm/jdk1.6.0_33"
-
-Then we need to make sure the console knows of the changes.
-
-`source /etc/profile`
-
-Lastly, we need to uninstall the old OpenJDK from the system.
-
-`sudo apt-get purge openjdk*`
-
-Before accepting, make sure it specifies that it will only remove anything openjdk related. If it says it will also install other packages such as tomcat and mysql, do not proceed with it. You may need to update the dependencies and/or restart the Virtual Machine. If it says it will only remove the openjdk packages, go ahead and proceed.
-
-Afterwards, we need to restart the Tomcat server. With any luck, Tomcat will start up using the new JDK.
-
-`sudo /etc/init.d/tomcat6 restart`
-
-_Note: This procedure is relatively finicky and is not guaranteed to work._
-
-# Security Hardening
-
-Should you wish to secure the OSCAR installation, refer to: http://www.oscarmanual.org/oscar_emr_12/developers/installation/security-hardening
