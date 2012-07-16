@@ -1,8 +1,8 @@
 Written by Jeremy Ho. Last edited: 7/16/2012
 
-This setup guide creates an Ubuntu 10.04.4 LTS Virtual Machine with the latest development snapshot of OSCAR. Although this installation procedure uses the Eclipse IDE, it may also be done in an alternative IDE or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
+This setup guide creates an Ubuntu 10.04.4 LTS Virtual Machine with the latest development snapshot of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
-In order to be successful with this guide, it is assumed that you are comfortable working with Linux, the command line, and text editor. Any text that appears inside a lightly colored box is a command that needs to be executed in the terminal. Remember that although copy is Ctrl+C, to paste in the terminal (at least for Ubuntu) you need to do Shift+Ctrl+V in order to paste.
+In order to be successful with this guide, it is assumed that you are comfortable working with Linux, the command line, and text editor. Any text that appears inside a lightly colored box is a command that needs to be executed in the terminal. Remember that although copy is Ctrl+C, to paste in the terminal (at least for Ubuntu) you need to do Shift+Ctrl+V in order to paste. Anything that is in italics is an installation related note, and anything that is in an indented bullet is a comment.
 
 # Environment Setup
 
@@ -80,7 +80,7 @@ Then repeat for both javac and javaws.
 
 `sudo update-alternatives --config javaws`
 
-### Other Packages
+### Supporting Packages
 
 [MySQL](http://www.mysql.com/) is used to store OSCAR's specific CMS data, profiles, and other information. You will be asked to create a password for the database. If you use symbols "#,!, &,*, (, ), / , \ and $" in this password (eg p&ss), make sure you escape them later when reentering the password (p\&ss).
 
@@ -126,7 +126,13 @@ Afterwards, to update your current terminal session with these new environment v
 
 `source /etc/profile`
 
+# Development Environment Setup
+
+_Note: If you only require a deployment of OSCAR and have no intentions of developing OSCAR code, skip to the "Command Line Setup" section._
+
 ### Gerrit Setup
+
+_Note: Current OSCAR development goes through Gerrit, a tracking system for Git. Should you wish to participate in the development, it is recommended that you set yourself up to use Gerrit._
 
 At this point, we swap over to 4.2.5 IDE Install of OSCAR. If you are installing by command line, you may skip the Eclipse steps.
 
@@ -158,7 +164,7 @@ If you do not have an SSH key, you will need to generate a key pair. This can be
 
 Now copy and paste the contents of your id_rsa.pub into their field and click add.
 
-# Configure & Import into Eclipse
+### IDE Setup (Eclipse)
 
 _Note: Skip this section if you're doing it by command line_
 
@@ -196,13 +202,13 @@ Select Import existing projects and click next.
 
 Make sure OSCAR is checked in and Click Finish.
 
-# Compile OSCAR & Deploy to Tomcat
-
 Swap back to the 4.2.7 document
 
 Direct Link:	http://www.oscarmanual.org/oscar_emr_12/developers/installation/basic-manual-oscar-install
 
-If you did not use Eclipse to checkout the master branch of OSCAR, do the following commands:
+### Command Line Setup
+
+If you did not use Eclipse or an alternative IDE to checkout the master branch of OSCAR, do the following commands to get a copy of OSCAR's source code:
 
 `mkdir -p ~/workspace/oscar`
 
@@ -210,7 +216,9 @@ If you did not use Eclipse to checkout the master branch of OSCAR, do the follow
 
 `git clone git://oscarmcmaster.git.sourceforge.net/gitroot/oscarmcmaster/oscar`
 
-Then change to the base directory of the source code
+# Compile & Deploy OSCAR to Tomcat
+
+Change to the base directory of the source code
 
 `cd ~/workspace/oscar`
 
@@ -222,7 +230,7 @@ This will take a while and you can ignore the warnings from the compiler. Expect
 
 * In the event the build fails, make sure you are in the correct directory before Maven compiling. If Maven has attempted to compile already in the wrong directory, do `mvn clean` to clear the Maven repository before trying to recompile again.
 
-If you are using Eclipse, then click Window > Preferences > Java > Build Path > Classpath Variables > [New...] and add "M2_REPO" and "/home/ubuntu/.m2/repository" to the Classpath
+_Note: If you are using Eclipse, then click Window > Preferences > Java > Build Path > Classpath Variables > [New...] and add "M2_REPO" and "/home/ubuntu/.m2/repository" to the Classpath_
 
 After a successful compilation, we deploy OSCAR by copying the generated war file into Tomcat's directory.
 
@@ -368,7 +376,7 @@ _Note: Remember to update your login credentials as they will expire in a month!
 
 Should you wish to secure the OSCAR installation, refer to: http://www.oscarmanual.org/oscar_emr_12/developers/installation/security-hardening
 
-# Other Notes
+# Extra Notes
 
 The following download is a nice script which simplifies changing the default Java runtime environment on the system.
 
