@@ -42,51 +42,37 @@ We then install the Oracle JDK
 
 `sudo mv jdk-6u33-linux-x64.bin /usr/lib/jvm/jdk-6u33-linux-x64.bin`
 
+`cd /usr/lib/jvm`
+
 `sudo ./jdk-6u33-linux-x64.bin`
+
+After it installs, remove the installer package.
+
+`sudo rm jdk-6u33-linux-x64.bin`
 
 Afterwards, we need to let Ubuntu know that we are using this version of Java.
 
-`sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.6.0_33/bin/java" 1`
+The following download is a nice script which simplifies changing the default Java runtime environment on the system.
 
-`sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.6.0_33/bin/javac" 1`
+`cd ~`
 
-`sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/usr/lib/jvm/jdk1.6.0_33/bin/javaws" 1`
+`wget http://webupd8.googlecode.com/files/update-java-0.5b`
 
-`sudo update-alternatives --config java`
+`chmod +x update-java-0.5b`
 
-You will see an output similar to below. Select the `/usr/lib/jvm/jdk1.6.0_33/bin/java` version from the list.
+`sudo ./update-java-0.5b`
 
-> $sudo update-alternatives --config java
-
-> There are 3 choices for the alternative java (providing /usr/bin/java).
-
-> Selection Path Priority Status
-
-> ————————————————————
-
-> * 0 /usr/lib/jvm/java-6-openjdk/jre/bin/java 1061 auto mode
-
-> 1 /usr/lib/jvm/java-6-openjdk/jre/bin/java 1061 manual mode
-
-> 2 /usr/lib/jvm/java-6-sun/jre/bin/java 63 manual mode
-
-> 3 /usr/lib/jvm/jdk1.7.0/jre/bin/java 3 manual mode
-
-> Press enter to keep the current choice[*], or type selection number: 3
-
-> update-alternatives: using /usr/lib/jvm/jdk1.7.0/jre/bin/java to provide /usr/bin/java (java) in manual mode.
-
-Then repeat for both javac and javaws.
-
-`sudo update-alternatives --config javac`
-
-`sudo update-alternatives --config javaws`
+Select the "/usr/lib/jvm/jdk1.6.0_33" and click OK.
 
 ### Supporting Packages
 
 [MySQL](http://www.mysql.com/) is used to store OSCAR's specific CMS data, profiles, and other information. You will be asked to create a password for the database. If you use symbols "#,!, &,*, (, ), / , \ and $" in this password (eg p&ss), make sure you escape them later when reentering the password (p\&ss).
 
 `sudo apt-get install mysql-server libmysql-java`
+
+Since installing mysql-server and libmysql-java will force Ubuntu to have OpenJDK, we need to set our default Java back to the Oracle JDK we installed earlier.
+
+`sudo ./update-java-0.5b`
 
 OSCAR's web interface depends on [Tomcat](http://tomcat.apache.org/), the compilation of OSCAR is managed by [Maven](http://maven.apache.org/), and OSCAR's version control system is done through [Git](https://github.com/).
 
@@ -377,15 +363,3 @@ _Note: Remember to update your login credentials as they will expire in a month!
 # Security Hardening
 
 Should you wish to secure the OSCAR installation, refer to: http://www.oscarmanual.org/oscar_emr_12/developers/installation/security-hardening
-
-# Extra Notes
-
-The following download is a nice script which simplifies changing the default Java runtime environment on the system.
-
-`wget http://webupd8.googlecode.com/files/update-java-0.5b`
-
-`chmod +x update-java-0.5b`
-
-`sudo ./update-java-0.5b`
-
-Select the "/usr/lib/jvm/jdk1.6.0_33" and click OK.
