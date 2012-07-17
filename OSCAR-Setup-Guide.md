@@ -38,7 +38,9 @@ We then install the Oracle JDK
 
 `chmod a+x jdk-6u33-linux-x64.bin`
 
-`mv jdk-6u33-linux-x64.bin /usr/lib/jvm/jdk-6u33-linux-x64.bin`
+`sudo mkdir /usr/lib/jvm`
+
+`sudo mv jdk-6u33-linux-x64.bin /usr/lib/jvm/jdk-6u33-linux-x64.bin`
 
 `sudo ./jdk-6u33-linux-x64.bin`
 
