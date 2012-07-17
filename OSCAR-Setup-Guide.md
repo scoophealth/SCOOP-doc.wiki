@@ -70,10 +70,6 @@ Select the "/usr/lib/jvm/jdk1.6.0_33" and click OK.
 
 `sudo apt-get install mysql-server libmysql-java`
 
-Since installing mysql-server and libmysql-java will force Ubuntu to have OpenJDK, we need to set our default Java back to the Oracle JDK we installed earlier.
-
-`sudo ./update-java-0.5b`
-
 OSCAR's web interface depends on [Tomcat](http://tomcat.apache.org/), the compilation of OSCAR is managed by [Maven](http://maven.apache.org/), and OSCAR's version control system is done through [Git](https://github.com/).
 
 `sudo apt-get install tomcat6`
@@ -85,6 +81,10 @@ OSCAR's web interface depends on [Tomcat](http://tomcat.apache.org/), the compil
 If you wish to use the Eclipse IDE, do the following optional command.
 
 _Optional:_ `sudo apt-get install eclipse`
+
+Since installing mysql-server and libmysql-java will force Ubuntu to have OpenJDK, we need to set our default Java back to the Oracle JDK we installed earlier.
+
+`sudo ./update-java-0.5b`
 
 Afterwards, restart your Virtual Machine
 
