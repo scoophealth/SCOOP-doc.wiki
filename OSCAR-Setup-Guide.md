@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 7/16/2012
+Written by Jeremy Ho. Last edited: 7/20/2012
 
 This setup guide creates an Ubuntu 10.04.4 LTS Virtual Machine with the latest development snapshot of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
@@ -56,19 +56,25 @@ The following download is a nice script which simplifies changing the default Ja
 
 `cd ~`
 
-`wget http://webupd8.googlecode.com/files/update-java-0.5b`
+`sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.6.0_33/bin/java" 1`
 
-`chmod +x update-java-0.5b`
+`sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.6.0_33/bin/javac" 1`
 
-`sudo ./update-java-0.5b`
-
-Select the "/usr/lib/jvm/jdk1.6.0_33" and click OK.
+`sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/usr/lib/jvm/jdk1.6.0_33/bin/javaws" 1`
 
 ### Supporting Packages
 
 [MySQL](http://www.mysql.com/) is used to store OSCAR's specific CMS data, profiles, and other information. You will be asked to create a password for the database. If you use symbols "#,!, &,*, (, ), / , \ and $" in this password (eg p&ss), make sure you escape them later when reentering the password (p\&ss).
 
 `sudo apt-get install mysql-server libmysql-java`
+
+After that is done, make sure Ubuntu knows which Java installation you want to use as default. Select the "jdk1.6.0_33" version that you installed in the menu that appears.
+
+`sudo update-alternatives --config java`
+
+`sudo update-alternatives --config javac`
+
+`sudo update-alternatives --config javaws`
 
 OSCAR's web interface depends on [Tomcat](http://tomcat.apache.org/), the compilation of OSCAR is managed by [Maven](http://maven.apache.org/), and OSCAR's version control system is done through [Git](https://github.com/).
 
@@ -81,10 +87,6 @@ OSCAR's web interface depends on [Tomcat](http://tomcat.apache.org/), the compil
 If you wish to use the Eclipse IDE, do the following optional command.
 
 _Optional:_ `sudo apt-get install eclipse`
-
-Since installing mysql-server and libmysql-java will force Ubuntu to have OpenJDK, we need to set our default Java back to the Oracle JDK we installed earlier.
-
-`sudo ./update-java-0.5b`
 
 Afterwards, restart your Virtual Machine
 
