@@ -52,7 +52,7 @@ After it installs, remove the installer package.
 
 Afterwards, we need to let Ubuntu know that we are using this version of Java.
 
-The following download is a nice script which simplifies changing the default Java runtime environment on the system.
+The following lets Ubuntu know of the existence of this Java installation.
 
 `cd ~`
 
