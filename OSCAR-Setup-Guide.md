@@ -202,7 +202,7 @@ If you did not use Eclipse or an alternative IDE to checkout the master branch o
 
 `mkdir -p ~/workspace/oscar`
 
-`cd ~/workspace/oscar`
+`cd ~/workspace`
 
 `git clone git://oscarmcmaster.git.sourceforge.net/gitroot/oscarmcmaster/oscar`
 
