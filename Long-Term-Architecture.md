@@ -21,7 +21,7 @@ This wiki page describes the eventual architecture of the system as it evolves t
 
 ## Use Case Map
 
-[[SCOOP-UseCaseMap00.png]]
+[[images/SCOOP-UseCaseMap00.png]]
 
 The ID numbers in this use case map trace to [[iteration 0 features|Iteration-0-feature-list]]
 -->
