@@ -12,6 +12,6 @@
 - [[OSCAR Setup|OSCAR-Setup-Guide]]
 
 ## Previous Iteration: 0
-- [[Iteration Overview|Iteration0]]
-- [[Feature List|Iteration 0 Feature List]]
-- [[IT0 Architecture | Iteration0-Architecture]]
+- [[Iteration Overview|Iteration0/Iteration0]]
+- [[Feature List|Iteration0/Iteration 0 Feature List]]
+- [[IT0 Architecture |Iteration0/Iteration0-Architecture]]
