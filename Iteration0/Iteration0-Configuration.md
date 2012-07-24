@@ -153,7 +153,7 @@ Readers should be aware of the evolving "Using SNOMED CT in HL7 Version 3" imple
   </recordTarget>
 </ClinicalDocument>
 ```
-** Scripts Tab **
+**Scripts Tab**
 This is not changed from default.
 
 ### Channel Instructions
