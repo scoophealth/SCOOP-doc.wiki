@@ -35,14 +35,55 @@ This is a bit of a hack. This channel uses a *Database Reader* connector type to
 [[/Iteration0/images/configuration/mc-channel1-source.jpg]]
 
 **Destination Tab**
-There is a single destination defined using the *HTTP Sender* connector type. Settings are documented in the screenshot below.
+There is a single destination defined using the *HTTP Sender* connector type. Settings are documented in the screenshot below. Note the URL: `http://localhost:3001/records/destroy`.
 [[/Iteration0/images/configuration/mc-channel1-destinations.jpg]]
 
 **Scripts Tab**
 The scripts tab is not changed from default.
 
 ### Channel - Load hQuery Gateway Database
-Description
+This Channel retrieves every demographic record from the OSCAR MySQL database 
+
+**Summary Tab**
+[[/Iteration0/images/configuration/mc-channel2-summary.jpg]]
+
+**Source Tab**
+[[/Iteration0/images/configuration/mc-channel2-source.jpg]]
+
+**Source Transformation 0**
+[[/Iteration0/images/configuration/mc-channel2-source-trans0.jpg]]
+
+**Source Transformation 1**
+[[/Iteration0/images/configuration/mc-channel2-source-trans1.jpg]]
+
+**Source Transformation 2**
+[[/Iteration0/images/configuration/mc-channel2-source-trans2.jpg]]
+
+**Source Transformation 4**
+[[/Iteration0/images/configuration/mc-channel2-source-trans3.jpg]]
+
+```javascript
+var year = msg['demographic_year_of_birth'].toString();
+
+var month = msg['demographic_month_of_birth'].toString();
+
+var day = msg['demographic_date_of_birth'].toString();
+
+if (month.length == 1) {
+    month = '0' + month;
+}else if (month.length != 2){
+    logger.error('Patient with invalid birth month');
+}
+
+if (day.length == 1) {
+    day = '0' + day;
+}else if (month.length != 2){
+    logger.error('Patient with invalid birth day');
+}
+
+
+channelMap.put('birthDate2',year + month + day);
+```
 
 ### Channel Instructions
 In order for a channel to be operational in Mirth Connect - it should be *Enabled*, then *Deployed*, then *Started*.
