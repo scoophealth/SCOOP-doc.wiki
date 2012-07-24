@@ -102,14 +102,10 @@ _Note: 'vi' is a classic unix editor. If you don't like using that, you may use 
 
 Append the following lines to the file:
 
-> JAVA_HOME="/usr/lib/jvm/jdk1.6.0_33"
-
-> CATALINA_HOME="/usr/share/tomcat6"
-
-> CATALINA_BASE="/var/lib/tomcat6"
-
-> ANT_HOME="/usr/share/ant"
-
+> JAVA_HOME="/usr/lib/jvm/jdk1.6.0_33"  
+> CATALINA_HOME="/usr/share/tomcat6"  
+> CATALINA_BASE="/var/lib/tomcat6"  
+> ANT_HOME="/usr/share/ant"  
 > export JAVA_HOME CATALINA_HOME CATALINA_BASE ANT_HOME
 
 Afterwards, to update your current terminal session with these new environment variables, have it reread that file with source.
@@ -140,16 +136,11 @@ If you do not have an SSH key, you will need to generate a key pair. This can be
 
 `ssh-keygen -t rsa`
 
-> Generating public/private rsa key pair.
-
-> Enter file in which to save the key (/home/user/.ssh/id_rsa): 
-
-> Enter passphrase (empty for no passphrase): 
-
-> Enter same passphrase again: 
-
-> Your identification has been saved in /home/user/.ssh/id_rsa.
-
+> Generating public/private rsa key pair.  
+> Enter file in which to save the key (/home/user/.ssh/id_rsa):  
+> Enter passphrase (empty for no passphrase):  
+> Enter same passphrase again:  
+> Your identification has been saved in /home/user/.ssh/id_rsa.  
 > Your public key has been saved in /home/user/.ssh/id_rsa.pub.
 
 Now copy and paste the contents of your id_rsa.pub into their field and click add.
@@ -254,30 +245,20 @@ Then the OSCAR environment needs to be set up in Tomcat
 
 Search for, uncomment and edit the values to the following:
 
-> CASEMANAGEMENT=all
-
-> DOCUMENT_DIR = /var/lib/tomcat6/webapps/OscarDocument/oscar_mcmaster/document/
-
+> CASEMANAGEMENT=all  
+> DOCUMENT_DIR = /var/lib/tomcat6/webapps/OscarDocument/oscar_mcmaster/document/  
 > eform_image = /var/lib/tomcat6/webapps/OscarDocument/oscar_mcmaster/eform/images
 
 For BC users edit the following. Once again, replace xxxx with your own defined password:
 
-> db_name = oscar_12
-
-> db_password=xxxx
-
-> visitlocation = 00|VANCOUVER
-
-> dataCenterId = 00000
-
-> billregion=BC
-
-> NEW_BC_TELEPLAN=yes
-
-> CDM_ALERTS=250,428,4280
-
-> COUNSELING_CODES=18220,18120,17220,17120,16220,16120,13220,12220,12120,00120
-
+> db_name = oscar_12  
+> db_password=xxxx  
+> visitlocation = 00|VANCOUVER  
+> dataCenterId = 00000  
+> billregion=BC  
+> NEW_BC_TELEPLAN=yes  
+> CDM_ALERTS=250,428,4280  
+> COUNSELING_CODES=18220,18120,17220,17120,16220,16120,13220,12220,12120,00120  
 > phoneprefix = 250-
 
 Then we need to edit Tomcat's environment.
@@ -286,11 +267,9 @@ Then we need to edit Tomcat's environment.
 
 Find the following section and configure/edit to match what is below:
 
-> You may pass JVM startup parameters to Java here. If unset, the default
-
-> options (-Djava.awt.headless=true -Xmx128m) will be used.
-
-> JAVA_OPTS="-Djava.awt.headless=true -Xmx1024m -Xms1024m -XX:MaxPermSize=512m -server"
+> You may pass JVM startup parameters to Java here. If unset, the default  
+> options (-Djava.awt.headless=true -Xmx128m) will be used.  
+> JAVA_OPTS="-Djava.awt.headless=true -Xmx1024m -Xms1024m -XX:MaxPermSize=512m -server"  
 
 We then need to tweak the MySQL server
 
@@ -322,12 +301,9 @@ OSCAR needs a drug database loaded. To do that we will download the latest versi
 
 Add the following into the file and remember to replace xxxx with your own:
 
-> db_user=root
-
-> db_password=xxxx
-
-> db_url=jdbc:mysql://127.0.0.1:3306/drugref
-
+> db_user=root  
+> db_password=xxxx  
+> db_url=jdbc:mysql://127.0.0.1:3306/drugref  
 > db_driver=com.mysql.jdbc.Driver
 
 Then we need to create a new database to hold the drugref. Remember to replace xxxx with your own defined password.
@@ -352,10 +328,8 @@ Now we load the drugref into the database. Go to [http://localhost:8080/drugref/
 
 Oscar should be ready to enter. Go to [http://localhost:8080/oscar12](http://localhost:8080/oscar12) and login with the following credentials.
 
-> User Name: oscardoc
-
-> Password: mac2002
-
+> User Name: oscardoc  
+> Password: mac2002  
 > 2nd Level Passcode: 1117
 
 Then click on Pref and then "Set To Use Rx3" and check it in and apply.
