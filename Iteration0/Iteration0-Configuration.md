@@ -34,6 +34,7 @@ The SCOOP version of the query-gateway includes a **DELETE** restful web service
 This is a bit of a hack. This channel uses a *Database Reader* connector type to retrieve a single record from the database. The contents of the record are not used. It is just needed to ensure that the destination of the channel is executed exactly once.
 [[/Iteration0/images/configuration/mc-channel1-source.jpg]]
 
+Query
 ```sql
 SELECT demographic.hin AS demographic_hin
 FROM demographic WHERE demographic.hin=1
@@ -82,14 +83,15 @@ During the source transformation, each element from a source database record is 
         <td>3</td><td>pid</td><td>msg['demographic_hin'].toString()</td><td>Mapper</td><td>Channel Map</td>
     </tr>
     <tr>
-        <td>4</td><td>birthDate2</td><td>See code bloack below</td><td>JavaScript</td><td>N/A</td>
+        <td>4</td><td>birthDate2</td><td>See code block below</td><td>JavaScript</td><td>N/A</td>
     </tr>
 </table>
 
-The 4th source transformation is different. JavaScript is used to derive an HL7 representation of birthdate from three distict elements in the OSCAR database. JavaScript is included as a code block beneath the image.
+The 4th source transformation is different. JavaScript is used to derive an HL7 representation of birthdate from three distict elements in the OSCAR database. JavaScript is included beneath the image.
 
 [[/Iteration0/images/configuration/mc-channel2-source-trans4.jpg]]
 
+JavaScript
 ```javascript
 var year = msg['demographic_year_of_birth'].toString();
 
@@ -151,6 +153,8 @@ Readers should be aware of the evolving "Using SNOMED CT in HL7 Version 3" imple
   </recordTarget>
 </ClinicalDocument>
 ```
+** Scripts Tab **
+This is not changed from default.
 
 ### Channel Instructions
 In order for a channel to be operational in Mirth Connect - it should be *Enabled*, then *Deployed*, then *Started*.
