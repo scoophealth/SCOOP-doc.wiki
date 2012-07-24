@@ -171,14 +171,16 @@ In order for a channel to be operational in Mirth Connect - it should be *Enable
   * update rest url before deployment
 
 ## Query Gateway
-  * version in github - not likely to be merged back into develop or master branch
-  * follow instructions on git hub
+We use a forked version of the query-gateway from hQuery. It can be found in the [[SCOOPHealth GitHub query-gateway repository | https://github.com/scoophealth/query-gateway]]. Ensure that you use the branch labeled `feature-scoop-it0`. 
 
+Follow the instructions for setting up the query-gateway at the [[Main Github README page for hquery/query-composer | https://github.com/hquery/query-composer]].
+
+To be consistent with the other configuration instructions, run this component on port 3001.
 
 ## Query Hub
-  * version in github
-  * update reference to health data standards libary
-  * follow instructions on github
+We used the hquery version of the query-composer found at [[hQuery GitHub query-composer repository | https://github.com/hquery/query-composer]]. Ensure that you use the branch labeled `master`. 
+
+Follow the instructions for setting up the query-composer at the [[Main Github README page for hquery/query-composer | https://github.com/hquery/query-composer]].
 
 ##  Advanced - Deployment to UBC / Heroku
 
