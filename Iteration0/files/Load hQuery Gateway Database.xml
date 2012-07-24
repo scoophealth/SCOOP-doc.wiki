@@ -1,0 +1,362 @@
+<channel>
+  <id>db9155b6-14a6-4dff-86cc-9f0723dd3969</id>
+  <name>Load hQuery Gateway Database</name>
+  <description></description>
+  <enabled>true</enabled>
+  <version>2.2.1.5861</version>
+  <lastModified>
+    <time>1341607526936</time>
+    <timezone>America/Vancouver</timezone>
+  </lastModified>
+  <revision>19</revision>
+  <sourceConnector>
+    <name>sourceConnector</name>
+    <properties>
+      <property name="DataType">Database Reader</property>
+      <property name="URL">jdbc:mysql://localhost:3306/Oscar12</property>
+      <property name="ack"></property>
+      <property name="ackScript"></property>
+      <property name="driver">com.mysql.jdbc.Driver</property>
+      <property name="host">query</property>
+      <property name="password">kzwp3743</property>
+      <property name="pollingFrequency">500000</property>
+      <property name="pollingType">interval</property>
+      <property name="processResultsInOrder">1</property>
+      <property name="query">SELECT demographic.demographic_no AS demographic_demographic_no, demographic.last_name AS demographic_last_name, demographic.first_name AS demographic_first_name, demographic.year_of_birth AS demographic_year_of_birth, demographic.month_of_birth AS demographic_month_of_birth, demographic.date_of_birth AS demographic_date_of_birth, demographic.hin AS demographic_hin, demographic.sex AS demographic_sex
+FROM demographic</property>
+      <property name="script"></property>
+      <property name="useAck">0</property>
+      <property name="useScript">0</property>
+      <property name="username">root</property>
+    </properties>
+    <transformer>
+      <steps>
+        <step>
+          <sequenceNumber>0</sequenceNumber>
+          <name>firstName</name>
+          <script>var mapping;try { mapping = msg[&apos;demographic_first_name&apos;].toString(); }catch (e) { logger.error(e);  mapping = &apos;&apos;;}channelMap.put(&apos;firstName&apos;, validate( mapping , &apos;&apos;, new Array()));</script>
+          <type>Mapper</type>
+          <data class="map">
+            <entry>
+              <string>Variable</string>
+              <string>firstName</string>
+            </entry>
+            <entry>
+              <string>DefaultValue</string>
+              <string></string>
+            </entry>
+            <entry>
+              <string>Mapping</string>
+              <string>msg[&apos;demographic_first_name&apos;].toString()</string>
+            </entry>
+            <entry>
+              <string>RegularExpressions</string>
+              <list/>
+            </entry>
+            <entry>
+              <string>isGlobal</string>
+              <string>channel</string>
+            </entry>
+          </data>
+        </step>
+        <step>
+          <sequenceNumber>1</sequenceNumber>
+          <name>lastName</name>
+          <script>var mapping;try { mapping = msg[&apos;demographic_last_name&apos;].toString(); }catch (e) { logger.error(e);  mapping = &apos;&apos;;}channelMap.put(&apos;lastName&apos;, validate( mapping , &apos;&apos;, new Array()));</script>
+          <type>Mapper</type>
+          <data class="map">
+            <entry>
+              <string>Variable</string>
+              <string>lastName</string>
+            </entry>
+            <entry>
+              <string>DefaultValue</string>
+              <string></string>
+            </entry>
+            <entry>
+              <string>Mapping</string>
+              <string>msg[&apos;demographic_last_name&apos;].toString()</string>
+            </entry>
+            <entry>
+              <string>RegularExpressions</string>
+              <list/>
+            </entry>
+            <entry>
+              <string>isGlobal</string>
+              <string>channel</string>
+            </entry>
+          </data>
+        </step>
+        <step>
+          <sequenceNumber>2</sequenceNumber>
+          <name>gender</name>
+          <script>var mapping;try { mapping = msg[&apos;demographic_sex&apos;].toString(); }catch (e) { logger.error(e);  mapping = &apos;&apos;;}channelMap.put(&apos;gender&apos;, validate( mapping , &apos;&apos;, new Array()));</script>
+          <type>Mapper</type>
+          <data class="map">
+            <entry>
+              <string>Variable</string>
+              <string>gender</string>
+            </entry>
+            <entry>
+              <string>DefaultValue</string>
+              <string></string>
+            </entry>
+            <entry>
+              <string>Mapping</string>
+              <string>msg[&apos;demographic_sex&apos;].toString()</string>
+            </entry>
+            <entry>
+              <string>RegularExpressions</string>
+              <list/>
+            </entry>
+            <entry>
+              <string>isGlobal</string>
+              <string>channel</string>
+            </entry>
+          </data>
+        </step>
+        <step>
+          <sequenceNumber>3</sequenceNumber>
+          <name>pid</name>
+          <script>var mapping;try { mapping = msg[&apos;demographic_hin&apos;].toString(); }catch (e) { logger.error(e);  mapping = &apos;&apos;;}channelMap.put(&apos;pid&apos;, validate( mapping , &apos;&apos;, new Array()));</script>
+          <type>Mapper</type>
+          <data class="map">
+            <entry>
+              <string>Variable</string>
+              <string>pid</string>
+            </entry>
+            <entry>
+              <string>DefaultValue</string>
+              <string></string>
+            </entry>
+            <entry>
+              <string>Mapping</string>
+              <string>msg[&apos;demographic_hin&apos;].toString()</string>
+            </entry>
+            <entry>
+              <string>RegularExpressions</string>
+              <list/>
+            </entry>
+            <entry>
+              <string>isGlobal</string>
+              <string>channel</string>
+            </entry>
+          </data>
+        </step>
+        <step>
+          <sequenceNumber>4</sequenceNumber>
+          <name>birthDate</name>
+          <script>var mapping;try { mapping = msg[&apos;demographic_year_of_birth&apos;].toString() + msg[&apos;demographic_month_of_birth&apos;].toString() + msg[&apos;demographic_date_of_birth&apos;].toString(); }catch (e) { logger.error(e);  mapping = &apos;&apos;;}channelMap.put(&apos;birthDate&apos;, validate( mapping , &apos;&apos;, new Array()));</script>
+          <type>Mapper</type>
+          <data class="map">
+            <entry>
+              <string>Variable</string>
+              <string>birthDate</string>
+            </entry>
+            <entry>
+              <string>DefaultValue</string>
+              <string></string>
+            </entry>
+            <entry>
+              <string>RegularExpressions</string>
+              <list/>
+            </entry>
+            <entry>
+              <string>Mapping</string>
+              <string>msg[&apos;demographic_year_of_birth&apos;].toString() + msg[&apos;demographic_month_of_birth&apos;].toString() + msg[&apos;demographic_date_of_birth&apos;].toString()</string>
+            </entry>
+            <entry>
+              <string>isGlobal</string>
+              <string>channel</string>
+            </entry>
+          </data>
+        </step>
+        <step>
+          <sequenceNumber>5</sequenceNumber>
+          <name>New birthDate Step</name>
+          <script>var year = msg[&apos;demographic_year_of_birth&apos;].toString();
+
+var month = msg[&apos;demographic_month_of_birth&apos;].toString();
+
+var day = msg[&apos;demographic_date_of_birth&apos;].toString();
+
+if (month.length == 1) {
+    month = &apos;0&apos; + month;
+}else if (month.length != 2){
+    logger.error(&apos;Patient with invalid birth month&apos;);
+}
+
+if (day.length == 1) {
+    day = &apos;0&apos; + day;
+}else if (month.length != 2){
+    logger.error(&apos;Patient with invalid birth day&apos;);
+}
+
+
+channelMap.put(&apos;birthDate2&apos;,year + month + day);</script>
+          <type>JavaScript</type>
+          <data class="map">
+            <entry>
+              <string>Script</string>
+              <string>var year = msg[&apos;demographic_year_of_birth&apos;].toString();
+
+var month = msg[&apos;demographic_month_of_birth&apos;].toString();
+
+var day = msg[&apos;demographic_date_of_birth&apos;].toString();
+
+if (month.length == 1) {
+    month = &apos;0&apos; + month;
+}else if (month.length != 2){
+    logger.error(&apos;Patient with invalid birth month&apos;);
+}
+
+if (day.length == 1) {
+    day = &apos;0&apos; + day;
+}else if (month.length != 2){
+    logger.error(&apos;Patient with invalid birth day&apos;);
+}
+
+
+channelMap.put(&apos;birthDate2&apos;,year + month + day);</string>
+            </entry>
+          </data>
+        </step>
+      </steps>
+      <inboundTemplate encoding="base64">PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+Cjxy
+ZXN1bHQ+CiAgICA8ZGVtb2dyYXBoaWNfZGVtb2dyYXBoaWNfbm8+dmFsdWU8L2RlbW9ncmFwaGlj
+X2RlbW9ncmFwaGljX25vPgogICAgPGRlbW9ncmFwaGljX2xhc3RfbmFtZT52YWx1ZTwvZGVtb2dy
+YXBoaWNfbGFzdF9uYW1lPgogICAgPGRlbW9ncmFwaGljX2ZpcnN0X25hbWU+dmFsdWU8L2RlbW9n
+cmFwaGljX2ZpcnN0X25hbWU+CiAgICA8ZGVtb2dyYXBoaWNfeWVhcl9vZl9iaXJ0aD52YWx1ZTwv
+ZGVtb2dyYXBoaWNfeWVhcl9vZl9iaXJ0aD4KICAgIDxkZW1vZ3JhcGhpY19tb250aF9vZl9iaXJ0
+aD52YWx1ZTwvZGVtb2dyYXBoaWNfbW9udGhfb2ZfYmlydGg+CiAgICA8ZGVtb2dyYXBoaWNfZGF0
+ZV9vZl9iaXJ0aD52YWx1ZTwvZGVtb2dyYXBoaWNfZGF0ZV9vZl9iaXJ0aD4KICAgIDxkZW1vZ3Jh
+cGhpY19oaW4+dmFsdWU8L2RlbW9ncmFwaGljX2hpbj4KICAgIDxkZW1vZ3JhcGhpY19zZXg+dmFs
+dWU8L2RlbW9ncmFwaGljX3NleD4KPC9yZXN1bHQ+Cg==</inboundTemplate>
+      <outboundTemplate encoding="base64"></outboundTemplate>
+      <inboundProtocol>XML</inboundProtocol>
+      <outboundProtocol>HL7V2</outboundProtocol>
+      <inboundProperties>
+        <property name="stripNamespaces">true</property>
+      </inboundProperties>
+      <outboundProperties>
+        <property name="convertLFtoCR">true</property>
+        <property name="handleRepetitions">false</property>
+        <property name="handleSubcomponents">false</property>
+        <property name="stripNamespaces">true</property>
+        <property name="useStrictParser">false</property>
+        <property name="useStrictValidation">false</property>
+      </outboundProperties>
+    </transformer>
+    <filter>
+      <rules/>
+    </filter>
+    <transportName>Database Reader</transportName>
+    <mode>SOURCE</mode>
+    <enabled>true</enabled>
+    <version>2.2.1.5861</version>
+  </sourceConnector>
+  <destinationConnectors>
+    <connector>
+      <name>Destination 1</name>
+      <properties>
+        <property name="DataType">HTTP Sender</property>
+        <property name="dispatcherAuthenticationType">Basic</property>
+        <property name="dispatcherCharset">UTF-8</property>
+        <property name="dispatcherContent">&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;?xml-stylesheet type=&quot;text/xsl&quot; href=&quot;CDA.xsl&quot;?&gt;
+&lt;!--
+Readers should be aware of the evolving &quot;Using SNOMED CT in HL7 Version 3&quot; implementation guide, currently in a draft state. The guide, co-developed by HL7 and the College of American Pathologists, will be balloted by HL7 as an Informative Document. Recommendations in the final published guide should usurp patterns of SNOMED CT usage found in this sample instance.
+--&gt;
+&lt;ClinicalDocument xmlns=&quot;urn:hl7-org:v3&quot; xmlns:voc=&quot;urn:hl7-org:v3/voc&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:schemaLocation=&quot;urn:hl7-org:v3 CDA.xsd&quot;&gt;
+	&lt;!-- 
+********************************************************
+  CDA Header
+********************************************************
+--&gt;
+	
+	&lt;effectiveTime value=&quot;20000407&quot;/&gt;
+	&lt;templateId root=&quot;scoop_basic&quot;/&gt;
+	&lt;recordTarget&gt;
+		&lt;patientRole&gt;
+			&lt;id extension=&quot;${pid}&quot; root=&quot;2.16.840.1.113883.19.5&quot;/&gt;
+			&lt;patient&gt;
+				&lt;name&gt;
+					&lt;given&gt;${firstName}&lt;/given&gt;
+					&lt;family&gt;${lastName}&lt;/family&gt;
+				&lt;/name&gt;
+				&lt;administrativeGenderCode code=&quot;${gender}&quot; codeSystem=&quot;2.16.840.1.113883.5.1&quot;/&gt;
+				&lt;birthTime value=&quot;${birthDate2}&quot;/&gt;
+			&lt;/patient&gt;
+		&lt;/patientRole&gt;
+	&lt;/recordTarget&gt;
+&lt;/ClinicalDocument&gt;
+</property>
+        <property name="dispatcherContentType">text/xml</property>
+        <property name="dispatcherHeaders">&lt;properties/&gt;</property>
+        <property name="dispatcherIncludeHeadersInResponse">0</property>
+        <property name="dispatcherMethod">post</property>
+        <property name="dispatcherMultipart">1</property>
+        <property name="dispatcherParameters">&lt;properties/&gt;</property>
+        <property name="dispatcherPassword"></property>
+        <property name="dispatcherReplyChannelId">sink</property>
+        <property name="dispatcherSocketTimeout">30000</property>
+        <property name="dispatcherUseAuthentication">0</property>
+        <property name="dispatcherUsername"></property>
+        <property name="host">http://localhost:3000/records/relay</property>
+        <property name="queuePollInterval">200</property>
+        <property name="reconnectMillisecs">10000</property>
+        <property name="rotateQueue">0</property>
+        <property name="usePersistentQueues">0</property>
+      </properties>
+      <transformer>
+        <steps/>
+        <inboundProtocol>HL7V2</inboundProtocol>
+        <outboundProtocol>HL7V2</outboundProtocol>
+        <inboundProperties>
+          <property name="convertLFtoCR">true</property>
+          <property name="handleRepetitions">false</property>
+          <property name="handleSubcomponents">false</property>
+          <property name="stripNamespaces">true</property>
+          <property name="useStrictParser">false</property>
+          <property name="useStrictValidation">false</property>
+        </inboundProperties>
+        <outboundProperties>
+          <property name="convertLFtoCR">true</property>
+          <property name="handleRepetitions">false</property>
+          <property name="handleSubcomponents">false</property>
+          <property name="stripNamespaces">true</property>
+          <property name="useStrictParser">false</property>
+          <property name="useStrictValidation">false</property>
+        </outboundProperties>
+      </transformer>
+      <filter>
+        <rules/>
+      </filter>
+      <transportName>HTTP Sender</transportName>
+      <mode>DESTINATION</mode>
+      <enabled>true</enabled>
+      <version>2.2.1.5861</version>
+    </connector>
+  </destinationConnectors>
+  <properties>
+    <property name="clearGlobalChannelMap">true</property>
+    <property name="dont_store_filtered">false</property>
+    <property name="encryptData">false</property>
+    <property name="error_messages_only">false</property>
+    <property name="initialState">started</property>
+    <property name="max_message_age">-1</property>
+    <property name="store_messages">true</property>
+    <property name="synchronous">true</property>
+    <property name="transactional">false</property>
+  </properties>
+  <preprocessingScript>// Modify the message variable below to pre process data
+return message;</preprocessingScript>
+  <postprocessingScript>// This script executes once after a message has been processed
+return;</postprocessingScript>
+  <deployScript>// This script executes once when the channel is deployed
+// You only have access to the globalMap and globalChannelMap here to persist data
+return;</deployScript>
+  <shutdownScript>// This script executes once when the channel is undeployed
+// You only have access to the globalMap and globalChannelMap here to persist data
+return;</shutdownScript>
+</channel>
