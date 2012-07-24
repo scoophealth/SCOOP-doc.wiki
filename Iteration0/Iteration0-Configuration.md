@@ -5,7 +5,7 @@ This document outlines how to configure SCOOP components to run on a single work
 
 [[images/architecture/IT0-Deployment.png]]
 
-All components have a web deployment platform. OSCAR runs on the Apache Tomcat web server. Mirth has the Jetty web server embedded. And the Rails based components - Mirth Rest Adaptor, Query Gateway, and Query Hub - are deployed locally on the WEBrick server (the web server bundled with rails for testing).
+All components have a web deployment platform. OSCAR runs on the Apache Tomcat web server. Mirth has the Jetty web server embedded. And the Rails based components - Mirth Rest Adaptor, Query Gateway, and Query Hub - are deployed locally on the WEBrick server (the web server bundled with rails for testing). Note - particularly for the Rails applications - this should not be considered production deployment instructions.
 
 ## Oscar
   We deployed the [[OSCAR 12 Release | http://sourceforge.net/projects/oscarmcmaster/files/Oscar%20McMaster%20Manual%20Install/12/oscar_mcmaster_12_release.tar.gz]] available on sourceforge. We followed deployment instructions very close to those described in the [[OSCAR Setup Guide | OSCAR-Setup-Guide]]. Note that these differ from the official setup instructions due to the use of the commercial OracleJDK v6u33. The requirement is due to OSCAR's incompatibility with OpenJDK v6 for a few features.
@@ -164,12 +164,6 @@ In order for a channel to be operational in Mirth Connect - it should be *Enable
   * [[Purge Records in hQuery Gateway.xml|/Iteration0/files/Purge Records in hQuery Gateway.xml]]
   * [[Load hQuery Gateway Database.xml| /Iteration0/files/Load hQuery Gateway Database.xml]]
 
-## Mirth Rest Adapter
-  * due to the way that mirth implements rest ws (can't name multipart form parame	ters)
-  * version in github
-  * get it
-  * update rest url before deployment
-
 ## Query Gateway
 We use a forked version of the query-gateway from hQuery. It can be found in the [[SCOOPHealth GitHub query-gateway repository | https://github.com/scoophealth/query-gateway]]. Ensure that you use the branch labeled `feature-scoop-it0`. 
 
@@ -182,5 +176,20 @@ We used the hquery version of the query-composer found at [[hQuery GitHub query-
 
 Follow the instructions for setting up the query-composer at the [[Main Github README page for hquery/query-composer | https://github.com/hquery/query-composer]].
 
-##  Advanced - Deployment to UBC / Heroku
+To be consistent with the other configuration instructions, run this component on port 3002.
 
+## Mirth Rest Adapter
+  Due to the way that mirth implements Restful web services, it can't connect directly to the query gateway. Each CDA document is attached as a parameter to a multipart form web service call. There is a web service call made for each patient record in OSCAR's database. The problem is that Mirth gives each CDA a randomly-generated UUID for a parameter name. The query-gateway fetches the CDA document by referencing a specific parameter name. Mirth does not support specific parameter naming for attachments to a restful web services call.
+
+  The *Mirth Rest Adapter* simply renames the CDA attachment on the web service call then forwards it to the query-gateway. The query-gateway is then able to retrieve the CDA document using the specific parameter name it is expecting.
+
+  It may be retrieved from the [[SCOOPHealth GitHub mirth-rest-adatper repository | https://github.com/scoophealth/mirth-rest-adapter]]. Ensure that you use the branch labeled `master`. 
+  
+  If you have previously deployed the *query-gateway* or the *query-composer* then your rails environment should be set up correctly. However, inside the *mirth-rest-adapter* application the URL to forward web service called to will need to be updated. This is set in the `records_controller.rb` file on this line ` url = URI.parse('http://localhost:3001/records/create')`.
+
+  To be consistent with the other configuration instructions, run this component on port 3000.
+
+  ```
+  bundle install
+  bundle exec rails server -p 3000
+  ```
