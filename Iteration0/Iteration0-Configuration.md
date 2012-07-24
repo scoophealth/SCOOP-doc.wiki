@@ -74,7 +74,7 @@ During the source transformation, each element from a source database record is 
         <td>0</td><td>firstName</td><td>msg['demographic_first_name'].toString()</td><td>Mapper</td><td>Channel Map</td>
     </tr>
     <tr>
-        <td>2</td><td>lastName</td><td>msg['demographic_last_name'].toString()</td><td>Mapper</td><td>Channel Map</td>
+        <td>1</td><td>lastName</td><td>msg['demographic_last_name'].toString()</td><td>Mapper</td><td>Channel Map</td>
     </tr>
     <tr>
         <td>2</td><td>gender</td><td>msg['demographic_sex'].toString()</td><td>Mapper</td><td>Channel Map</td>
@@ -165,14 +165,14 @@ In order for a channel to be operational in Mirth Connect - it should be *Enable
   * [[Load hQuery Gateway Database.xml| /Iteration0/files/Load hQuery Gateway Database.xml]]
 
 ## Query Gateway
-We use a forked version of the query-gateway from hQuery. It can be found in the [[SCOOPHealth GitHub query-gateway repository | https://github.com/scoophealth/query-gateway]]. Ensure that you use the branch labeled `feature-scoop-it0`. 
+We use a forked version of the query-gateway from hQuery. It can be found in the [[SCOOPHealth GitHub query-gateway repository | https://github.com/scoophealth/query-gateway]]. Ensure that you use the branch labeled `feature-scoop-it0`. Commit `405bf72`.
 
 Follow the instructions for setting up the query-gateway at the [[Main Github README page for hquery/query-composer | https://github.com/hquery/query-composer]].
 
 To be consistent with the other configuration instructions, run this component on port 3001.
 
 ## Query Hub
-We used the hquery version of the query-composer found at [[hQuery GitHub query-composer repository | https://github.com/hquery/query-composer]]. Ensure that you use the branch labeled `master`. 
+We used the hquery version of the query-composer found at [[hQuery GitHub query-composer repository | https://github.com/hquery/query-composer]]. Ensure that you use the branch labeled `master`. Commit `83bfb3e`.
 
 Follow the instructions for setting up the query-composer at the [[Main Github README page for hquery/query-composer | https://github.com/hquery/query-composer]].
 
@@ -183,12 +183,13 @@ To be consistent with the other configuration instructions, run this component o
 
   The *Mirth Rest Adapter* simply renames the CDA attachment on the web service call then forwards it to the query-gateway. The query-gateway is then able to retrieve the CDA document using the specific parameter name it is expecting.
 
-  It may be retrieved from the [[SCOOPHealth GitHub mirth-rest-adatper repository | https://github.com/scoophealth/mirth-rest-adapter]]. Ensure that you use the branch labeled `master`. 
+  It may be retrieved from the [[SCOOPHealth GitHub mirth-rest-adatper repository | https://github.com/scoophealth/mirth-rest-adapter]]. Ensure that you use the branch labeled `master`. Commit `813e986`.
   
   If you have previously deployed the *query-gateway* or the *query-composer* then your rails environment should be set up correctly. However, inside the *mirth-rest-adapter* application the URL to forward web service called to will need to be updated. This is set in the `records_controller.rb` file on this line ` url = URI.parse('http://localhost:3001/records/create')`.
 
   To be consistent with the other configuration instructions, run this component on port 3000.
 
+  These two command should be sufficient.
   ```
   bundle install
   bundle exec rails server -p 3000
