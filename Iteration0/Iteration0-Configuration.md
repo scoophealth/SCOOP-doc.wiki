@@ -34,6 +34,10 @@ The SCOOP version of the query-gateway includes a **DELETE** restful web service
 This is a bit of a hack. This channel uses a *Database Reader* connector type to retrieve a single record from the database. The contents of the record are not used. It is just needed to ensure that the destination of the channel is executed exactly once.
 [[/Iteration0/images/configuration/mc-channel1-source.jpg]]
 
+```sql
+SELECT demographic.hin AS demographic_hin
+FROM demographic WHERE demographic.hin=1
+```
 **Destination Tab**
 There is a single destination defined using the *HTTP Sender* connector type. Settings are documented in the screenshot below. Note the URL: `http://localhost:3001/records/destroy`.
 [[/Iteration0/images/configuration/mc-channel1-destinations.jpg]]
@@ -48,19 +52,43 @@ This Channel retrieves every demographic record from the OSCAR MySQL database
 [[/Iteration0/images/configuration/mc-channel2-summary.jpg]]
 
 **Source Tab**
+*Database Reader* connector type.
 [[/Iteration0/images/configuration/mc-channel2-source.jpg]]
 
-**Source Transformation 0**
+Query
+```sql
+SELECT demographic.demographic_no AS demographic_demographic_no, demographic.last_name AS demographic_last_name, demographic.first_name AS demographic_first_name, demographic.year_of_birth AS demographic_year_of_birth, demographic.month_of_birth AS demographic_month_of_birth, demographic.date_of_birth AS demographic_date_of_birth, demographic.hin AS demographic_hin, demographic.sex AS demographic_sex
+FROM demographic
+```
+**Source Transformations**
 [[/Iteration0/images/configuration/mc-channel2-source-trans0.jpg]]
 
-**Source Transformation 1**
-[[/Iteration0/images/configuration/mc-channel2-source-trans1.jpg]]
+During the source transformation, each element from a source database record is mapped to a channel variable in Mirth. The details of each variable mapping are documented in the table below.
 
-**Source Transformation 2**
-[[/Iteration0/images/configuration/mc-channel2-source-trans2.jpg]]
+<table>
+    <tr>
+        <td>Number</td><td>Variable</td><td>Mapping</td><td>Channel Type</td><td>Scope</td>
+    </tr>
+    <tr>
+        <td>0</td><td>firstName</td><td>msg['demographic_first_name'].toString()</td><td>Mapper</td><td>Channel Map</td>
+    </tr>
+    <tr>
+        <td>2</td><td>lastName</td><td>msg['demographic_last_name'].toString()</td><td>Mapper</td><td>Channel Map</td>
+    </tr>
+    <tr>
+        <td>2</td><td>gender</td><td>msg['demographic_sex'].toString()</td><td>Mapper</td><td>Channel Map</td>
+    </tr>
+    <tr>
+        <td>3</td><td>pid</td><td>msg['demographic_hin'].toString()</td><td>Mapper</td><td>Channel Map</td>
+    </tr>
+    <tr>
+        <td>4</td><td>birthDate2</td><td>See code bloack below</td><td>JavaScript</td><td>N/A</td>
+    </tr>
+</table>
 
-**Source Transformation 4**
-[[/Iteration0/images/configuration/mc-channel2-source-trans3.jpg]]
+The 4th source transformation is different. JavaScript is used to derive an HL7 representation of birthdate from three distict elements in the OSCAR database. JavaScript is included as a code block beneath the image.
+
+[[/Iteration0/images/configuration/mc-channel2-source-trans4.jpg]]
 
 ```javascript
 var year = msg['demographic_year_of_birth'].toString();
@@ -83,6 +111,41 @@ if (day.length == 1) {
 
 
 channelMap.put('birthDate2',year + month + day);
+```
+**Destination Tab**
+[[/Iteration0/images/configuration/mc-channel2-dest1.jpg]]
+
+[[/Iteration0/images/configuration/mc-channel2-dest2.jpg]]
+
+```xml
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="CDA.xsl"?>
+<!--
+Readers should be aware of the evolving "Using SNOMED CT in HL7 Version 3" implementation guide, currently in a draft state. The guide, co-developed by HL7 and the College of American Pathologists, will be balloted by HL7 as an Informative Document. Recommendations in the final published guide should usurp patterns of SNOMED CT usage found in this sample instance.
+-->
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:voc="urn:hl7-org:v3/voc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:hl7-org:v3 CDA.xsd">
+  <!-- 
+********************************************************
+  CDA Header
+********************************************************
+-->
+  
+  <effectiveTime value="20000407"/>
+  <templateId root="scoop_basic"/>
+  <recordTarget>
+    <patientRole>
+      <id extension="${pid}" root="2.16.840.1.113883.19.5"/>
+      <patient>
+        <name>
+          <given>${firstName}</given>
+          <family>${lastName}</family>
+        </name>
+        <administrativeGenderCode code="${gender}" codeSystem="2.16.840.1.113883.5.1"/>
+        <birthTime value="${birthDate2}"/>
+      </patient>
+    </patientRole>
+  </recordTarget>
+</ClinicalDocument>
 ```
 
 ### Channel Instructions
