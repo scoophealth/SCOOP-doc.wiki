@@ -113,10 +113,14 @@ if (day.length == 1) {
 channelMap.put('birthDate2',year + month + day);
 ```
 **Destination Tab**
+The *Mirth Rest Adapter* exposes a restful web service at the address `http://localhost:3000/records/relay`. Mirth connects to this address and sends each record as a CDA XML document. The *Mirth Rest Adapter* re-formats the web service call and forwards it to the query-gateway.
+
 [[/Iteration0/images/configuration/mc-channel2-dest1.jpg]]
 
+The connector type is *HTTP Sender*.
 [[/Iteration0/images/configuration/mc-channel2-dest2.jpg]]
 
+The output xml template.
 ```xml
 <?xml version="1.0"?>
 <?xml-stylesheet type="text/xsl" href="CDA.xsl"?>
