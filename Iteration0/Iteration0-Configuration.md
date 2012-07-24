@@ -8,7 +8,7 @@ This document outlines how to configure SCOOP components to run on a single work
 All components have a web deployment platform. OSCAR runs on the Apache Tomcat web server. Mirth has the Jetty web server embedded. And the Rails based components - Mirth Rest Adaptor, Query Gateway, and Query Hub - are deployed locally on the WEBrick server (the web server bundled with rails for testing).
 
 ## Oscar
-  We deployed the [[OSCAR 12 Release | http://sourceforge.net/projects/oscarmcmaster/files/Oscar%20McMaster%20Manual%20Install/12/oscar_mcmaster_12_release.tar.gz]] available on sourceforge. We followed deployment instructions very close to those described in the [[OSCAR Setup Guide | OSCAR-Setup-Guide]]. Note that these differ from the official setup instructions due to the use of the commercial OracleJDK v6u33. The requirement is due to OSCAR's incomabibility with OpenJDK v6 for a few features.
+  We deployed the [[OSCAR 12 Release | http://sourceforge.net/projects/oscarmcmaster/files/Oscar%20McMaster%20Manual%20Install/12/oscar_mcmaster_12_release.tar.gz]] available on sourceforge. We followed deployment instructions very close to those described in the [[OSCAR Setup Guide | OSCAR-Setup-Guide]]. Note that these differ from the official setup instructions due to the use of the commercial OracleJDK v6u33. The requirement is due to OSCAR's incompatibility with OpenJDK v6 for a few features.
 
   Because Mirth accesses the OSCAR MySQL database directly, it is only essential to have the database layer of OSCAR deployed in order for this prototype to be successful.
 
@@ -24,11 +24,29 @@ All components have a web deployment platform. OSCAR runs on the Apache Tomcat w
   [[/Iteration0/images/configuration/mc-channels.jpg]]
 
 ### Channel - Purge Records in hQuery Gateway
-Description
+
+The SCOOP version of the query-gateway includes a **DELETE** restful web service at `/records/destroy` in order to remove all records from the records collection in query-gateway's mongodb instance. This channel calls this service once.
+
+**Summary Tab**
+[[/Iteration0/images/configuration/mc-channel1-summary.jpg]]
+
+**Source Tab**
+This is a bit of a hack. This channel uses a *Database Reader* connector type to retrieve a single record from the database. The contents of the record are not used. It is just needed to ensure that the destination of the channel is executed exactly once.
+[[/Iteration0/images/configuration/mc-channel1-source.jpg]]
+
+**Destination Tab**
+There is a single destination defined using the *HTTP Sender* connector type. Settings are documented in the screenshot below.
+[[/Iteration0/images/configuration/mc-channel1-destinations.jpg]]
+
+**Scripts Tab**
+The scripts tab is not changed from default.
 
 ### Channel - Load hQuery Gateway Database
 Description
-  
+
+### Channel Instructions
+In order for a channel to be operational in Mirth Connect - it should be *Enabled*, then *Deployed*, then *Started*.
+
 ### Channel Exports
   For reference, the export file from each channel is available for download:
   * [[Purge Records in hQuery Gateway.xml|/Iteration0/files/Purge Records in hQuery Gateway.xml]]
