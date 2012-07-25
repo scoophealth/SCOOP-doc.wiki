@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 7/20/2012
+Written by Jeremy Ho. Last edited: 7/25/2012
 
 This setup guide creates an Ubuntu 10.04.4 LTS Virtual Machine with the latest development snapshot of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
@@ -28,53 +28,21 @@ Since OSCAR and Tomcat are built on Java, we require the Java JDK.
 
 _Note: We want to have the Java JDK released by Oracle, not the OpenJDK version._
 
-Go to [http://www.oracle.com/technetwork/java/javase/downloads/index.html](http://www.oracle.com/technetwork/java/javase/downloads/index.html) and select Java SE 6 Update 33 JDK. Click its download button. Accept the license, and download the "jdk-6u33-linux-x64.bin".
-
-_Note: these files will be in the format [java-version]-x64.bin. Select the newer versions should they exist._
-
-We then install the Oracle JDK
-
-`cd ~/Downloads`
-
-`chmod a+x jdk-6u33-linux-x64.bin`
-
-`sudo mkdir /usr/lib/jvm`
-
-`sudo mv jdk-6u33-linux-x64.bin /usr/lib/jvm/jdk-6u33-linux-x64.bin`
-
-`cd /usr/lib/jvm`
-
-`sudo ./jdk-6u33-linux-x64.bin`
-
-After it installs, remove the installer package.
-
-`sudo rm jdk-6u33-linux-x64.bin`
-
-Afterwards, we need to let Ubuntu know that we are using this version of Java.
-
-The following lets Ubuntu know of the existence of this Java installation.
-
 `cd ~`
 
-`sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.6.0_33/bin/java" 1`
+`wget https://github.com/flexiondotorg/oab-java6/raw/master/oab-java.sh -O oab-java6.sh`
 
-`sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.6.0_33/bin/javac" 1`
+`chmod +x oab-java6.sh`
 
-`sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/usr/lib/jvm/jdk1.6.0_33/bin/javaws" 1`
+`sudo ./oab-java6.sh`
+
+`sudo apt-get update && sudo apt-get install sun-java6-jdk`
 
 ### Supporting Packages
 
 [MySQL](http://www.mysql.com/) is used to store OSCAR's specific CMS data, profiles, and other information. You will be asked to create a password for the database. If you use symbols "#,!, &,*, (, ), / , \ and $" in this password (eg p&ss), make sure you escape them later when reentering the password (p\&ss).
 
 `sudo apt-get install mysql-server libmysql-java`
-
-After that is done, make sure Ubuntu knows which Java installation you want to use as default. Select the "jdk1.6.0_33" version that you installed in the menu that appears.
-
-`sudo update-alternatives --config java`
-
-`sudo update-alternatives --config javac`
-
-`sudo update-alternatives --config javaws`
 
 OSCAR's web interface depends on [Tomcat](http://tomcat.apache.org/), the compilation of OSCAR is managed by [Maven](http://maven.apache.org/), and OSCAR's version control system is done through [Git](https://github.com/).
 
@@ -339,3 +307,47 @@ _Note: Remember to update your login credentials as they will expire in a month!
 # Security Hardening
 
 Should you wish to secure the OSCAR installation, refer to: http://www.oscarmanual.org/oscar_emr_12/developers/installation/security-hardening
+
+# Alternative Oracle JDK Installation Notes
+
+Go to [http://www.oracle.com/technetwork/java/javase/downloads/index.html](http://www.oracle.com/technetwork/java/javase/downloads/index.html) and select Java SE 6 Update 33 JDK. Click its download button. Accept the license, and download the "jdk-6u33-linux-x64.bin".
+
+_Note: these files will be in the format [java-version]-x64.bin. Select the newer versions should they exist._
+
+We then install the Oracle JDK
+
+`cd ~/Downloads`
+
+`chmod a+x jdk-6u33-linux-x64.bin`
+
+`sudo mkdir /usr/lib/jvm`
+
+`sudo mv jdk-6u33-linux-x64.bin /usr/lib/jvm/jdk-6u33-linux-x64.bin`
+
+`cd /usr/lib/jvm`
+
+`sudo ./jdk-6u33-linux-x64.bin`
+
+After it installs, remove the installer package.
+
+`sudo rm jdk-6u33-linux-x64.bin`
+
+Afterwards, we need to let Ubuntu know that we are using this version of Java.
+
+The following lets Ubuntu know of the existence of this Java installation.
+
+`cd ~`
+
+`sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.6.0_33/bin/java" 1`
+
+`sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.6.0_33/bin/javac" 1`
+
+`sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/usr/lib/jvm/jdk1.6.0_33/bin/javaws" 1`
+
+After that is done, make sure Ubuntu knows which Java installation you want to use as default. Select the "jdk1.6.0_33" version that you installed in the menu that appears.
+
+`sudo update-alternatives --config java`
+
+`sudo update-alternatives --config javac`
+
+`sudo update-alternatives --config javaws`
