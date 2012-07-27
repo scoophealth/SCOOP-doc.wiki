@@ -59,11 +59,13 @@ Then to check for Ruby requirements, the following command will let you know whi
 
 `rvm requirements`
 
-The following command below is an example of the packages that may be need to be installed. Make sure you look through your own requirements and install those.
+The following command below is an example of the packages that may be need to be installed. Make sure you look through your own requirements and install those. the \ at the end of some lines are used to continue the single command.
 
-`sudo apt-get install build-essential openssl libreadline6 libreadline6-dev curl git-core zlib1g zlib1g-dev libssl-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt-dev autoconf libc6-dev ncurses-dev automake libtool bison subversion`
+`sudo apt-get install build-essential openssl libreadline6 libreadline6-dev curl git-core zlib1g \`  
+`zlib1g-dev libssl-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt-dev autoconf \`  
+`libc6-dev ncurses-dev automake libtool bison subversion`
 
-We want Ruby version 1.9.2 so the following installs that.
+We want Ruby version 1.9.2 so the following installs that version.
 
 `rvm install 1.9.2`
 
@@ -99,14 +101,20 @@ Update Ubuntu's repository to also pick up the new repository data, and then ins
 
 `sudo apt-get install mongodb-10gen`
 
+# SCOOP Components
+
+SCOOP Components will either reside on the Gateway Server (under the practitioner's control), or the Hub Server (under the researcher's control). For reference, the port numbers for all the components can be found here:
+
+**Component Port Numbers**
+* Query Gateway | 3001
+* Mirth Rest Adapter  | 3000
+* Query Composer  | 3002
+
+## SCOOP Gateway Install
+
 ### Mirth Install
 
-_Note: If you are installing the SCOOP Hub, you may skip this section_
-
-Install Mirth Connect v2.2.1.5861. (As of 7/24/2012). This is available for download from 
-
-http://www.mirthcorp.com/community/downloads
-
+Install Mirth Connect v2.2.1.5861. (As of 7/24/2012). This is available for download from [http://www.mirthcorp.com/community/downloads](http://www.mirthcorp.com/community/downloads)  
 Select the Installer entry under the Linux table. Alternatively, you may do the following to download directly:
 
 `cd ~`
@@ -121,60 +129,112 @@ Afterwards, extract Mirth Connect, go into the Mirth Connect directory, and star
 
 `./mcservice start`
 
-Connect to http://localhost:8080 to start the Java Applet.
+Connect to http://localhost:8080 to start the Java Applet and begin configuration.
 
 Configuration instructions for Mirth may be found by going to [IT0 Configuration](https://github.com/scoophealth/SCOOP-doc/wiki/Iteration0-Configuration) or to the respective Iteration Configuration you want to implement.
 
+**OSCAR MySQL Access Update**
 
+Since you are going to be accessing OSCAR's database directly, you need to let the database know to allow your SCOOP Gateway access. On the OSCAR Server, do the following:
 
+Backup the MySQL configuration for safety
 
+`sudo cp /etc/mysql/my.cnf /etc/mysql/my.cnf.bak`
 
-Query Gateway
+Then open up the file:
+
+`sudo vi /etc/mysql/my.cnf`
+
+Comment out this line by adding a # before the following line:
+
+> bind-address = 127.0.0.1
+
+Save and then restart the MySQL server
+
+`sudo /etc/init.d/mysql restart`
+
+Log into the MySQL database and do the following where "mirth" is the user, "host" is your server hostname or IP, and xxxx is the database password:
+
+`grant all privileges on *.* to mirth@host identified by "xxxx";`
+
+Make MySQL update the privileges:
+
+`flush privileges;`
+
+### Query Gateway Install
+
+First we need to get the source code for the gateway. We do this with the following:
+
+`cd ~`
 
 `git clone -b feature-scoop-it0 git://github.com/scoophealth/query-gateway.git`
 
-bundle install
-bundle exec rake db:seed
+Afterwards, you will want to go into the new directory, install, seed, and start the server.
 
-mkdir -p tmp/pids
+`cd query-gateway`
 
-bundle exec script/delayed_job start
-bundle exec rails server -p 3001
+`bundle install`
 
-Mirth Rest Adapter
+`bundle exec rake db:seed`
+
+`mkdir -p tmp/pids`
+
+`bundle exec script/delayed_job start`
+
+The following command starts the server. If you want, you may create a bash script that automates this for you.
+
+`bundle exec rails server -p 3001`
+
+### Mirth Rest Adapter
+
+First we need to get the source code for the rest adapter. We do this with the following:
 
 cd ~
 
 `git clone git://github.com/scoophealth/mirth-rest-adapter.git`
 
-cd mirth-rest-adapter
+Afterwards, you will want to go into the new directory, install, configure, and start the server.
 
-vi ~/mirth-rest-adapter/app/controllers/records_controller.rb
+`cd mirth-rest-adapter`
 
-Update this line:
+We need to update a line in the configuration file "records_controller.rb". You can open it with this command:
 
-url = URI.parse('http://localhost:3001/records/create')
+`vi ~/mirth-rest-adapter/app/controllers/records_controller.rb`
 
-bundle install
+Update this line to reflect this:
 
-bundle exec rails server -p 3000
+> url = URI.parse('http://localhost:3001/records/create')
 
+Save, and then install this component.
 
+`bundle install`
 
-OSCAR Mysql stuff
+The following command starts the server. If you want, you may create a bash script that automates this for you.
 
-sudo cp /etc/mysql/my.cnf /etc/mysql/my.cnf.bak
+`bundle exec rails server -p 3000`
 
-vi /etc/mysql/my.cnf
+## SCOOP Hub Install
 
-Comment out this line:
+### Query Composer (Hub) Install
 
-bind-address = 127.0.0.1
+_Note: This section is untested - there may be connection issues with MongoDB since it's not installed on the Hub Server_
 
-sudo /etc/init.d/mysql restart
+First we need to get the source code for the gateway. We do this with the following:
 
-Log into mysql database and do the following:
+`cd ~`
 
-grant all privileges on *.* to mirth@192.168.56.102 identified by "oscardb";
+`git clone git://github.com/hquery/query-composer.git`
 
-flush privileges;
+Afterwards, you will want to go into the new directory, install, and start the server.
+
+`cd query-composer`
+
+`bundle install`
+
+`mkdir -p tmp/pids`
+
+`bundle exec script/delayed_job start`
+
+The following command starts the server. If you want, you may create a bash script that automates this for you.
+
+`bundle exec rails server -p 3002`
