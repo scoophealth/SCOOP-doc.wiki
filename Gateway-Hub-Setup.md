@@ -226,11 +226,11 @@ Find this line: `gem 'bundler', '1.2.0.pre.1'` and add the following lines after
 
 Then change the following line:
 
-gem 'bundler', '1.2.0.pre.1'
+> gem 'bundler', '1.2.0.pre.1'
 
 to the following (this removes the version requirement):
 
-gem 'bundler'
+> gem 'bundler'
 
 The following command starts the server. If you want, you may create a bash script that automates this for you.
 
