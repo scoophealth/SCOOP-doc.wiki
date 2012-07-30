@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 7/27/2012
+Written by Jeremy Ho. Last edited: 7/30/2012
 
 This setup guide creates an Ubuntu 10.04.4 LTS Virtual Machine with either the SCOOP Gateway components or SCOOP Hub components. Although this guide is designed to help a user quickly get the SCOOP machines set up, this is by no means the only way to install the components.
 
@@ -88,8 +88,6 @@ Lastly, we require Rails to run some of the server instances.
 `gem install rails -v 3.2.6`
 
 ### MongoDB Install
-
-_Note: If you are installing for the SCOOP Hub, you may skip this section_
 
 The SCOOP components use MongoDB to store the data. In order to install this, we must let Ubuntu know of another repository by inserting a line into the sources.list file. You will need root rights for this.
 
