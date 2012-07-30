@@ -4,7 +4,7 @@ This wiki page describes the eventual architecture of the system as it evolves t
 
 Basic context 
 
-[[images/architecture/IT0-Context-Small.png]]
+[[images/architecture/LT-Context-Small.png]]
 
 Provider Researcher
 maybe even researcher develops question with the collaborator
