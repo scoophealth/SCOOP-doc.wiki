@@ -4,7 +4,7 @@ This wiki page describes the eventual architecture of the system as it evolves t
 
 Basically, a research network is an organized way for providers to answer their own questions about practice. The illustration below shows a Provider Researcher (e.g. faculty member of a Department of Family Practice) sending a question out to other providers that have agreed to collaborate from their practice.
 
-The collaborating providers stand at the border of the network - protecting individual identity and confidential details. The collaborators review the practice records to answer the question then send the aggregate answer back to the researcher.
+The collaborating providers stand at the border of the network - protecting individual identity and confidential details. The collaborators review the practice records to answer the question then send the aggregate response back to the researcher.
 
 
 [[images/architecture/LT-Context-Small.png]]
