@@ -2,20 +2,28 @@ This wiki page describes the eventual architecture of the system as it evolves t
 
 ## Context
 
-Basic context 
+Basically, a research network is an organized way for providers to answer their own questions about practice. The illustration below shows a Provider Researcher (e.g. faculty member of a Department of Family Practice) sending a question out to other providers that have agreed to collaborate from their practice.
+
+The collaborating providers stand at the border of the network - protecting individual identity and confidential details. The collaborators review the practice records to answer the question then send the aggregate answer back to the researcher.
+
 
 [[images/architecture/LT-Context-Small.png]]
 
-Provider Researcher
-maybe even researcher develops question with the collaborator
-ask question - get answer
-answer is aggregated information - no specifics, completely anonymous
 
-provider collaborator
- -  stands at the border of the network. acts as a steward for individual information - protect identity and confidential details
- - the research network could operate in the fashion. Each time the provider collaborator received a research question - they could manual review each chart, aggregate the answers to the question, then return the answer to the provider researcher. However, 
+### Opportunity 1 - Reduce work for Collaborator
 
-electronic medical records + information standards + data governance rules + trust = dramatic reduction in work for provider collaborator
+electronic medical records + information standards + data governance rules + trust
+
+Gateway description
+
+### Opportunity 2 - Scale the network in terms of sub-networks
+
+- diagram
+
+### Opportunity 3 - Scale a research network in terms of super-networks
+
+- diagram
+
 
 [[images/architecture/LT-Context.png]]
 
