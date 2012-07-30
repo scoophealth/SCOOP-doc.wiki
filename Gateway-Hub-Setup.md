@@ -77,6 +77,12 @@ We also need a packager for Ruby to run some things.
 
 `gem install bundler`
 
+We also require some packages to support some of our SCOOP components.
+
+`gem install execjs`
+
+`gem install therubyracer`
+
 Lastly, we require Rails to run some of the server instances.
 
 `gem install rails -v 3.2.6`
@@ -210,6 +216,23 @@ Update this line to reflect this:
 Save, and then install this component.
 
 `bundle install`
+
+We also need to update the Gemfile to add execjs and therubyracer.
+
+`vi Gemfile`
+
+Find this line: `gem 'bundler', '1.2.0.pre.1'` and add the following lines after it:
+
+> gem 'execjs'  
+> gem 'therubyracer'
+
+Then change the following line:
+
+gem 'bundler', '1.2.0.pre.1'
+
+to the following (this removes the version requirement):
+
+gem 'bundler'
 
 The following command starts the server. If you want, you may create a bash script that automates this for you.
 
