@@ -47,6 +47,8 @@ Since the SCOOP components depend on Ruby, Rails, and MongoDB, we will need to m
 
 The following instructions offer the least painful method of rapidly getting an installation of Ruby and Rails installed.
 
+`sudo apt-get install curl`
+
 `bash -s stable < <(curl -s https://raw.github.com/wayneeseguin/rvm/master/binscripts/rvm-installer )`
 
 `echo '[[ -s "$HOME/.rvm/scripts/rvm" ]] && . "$HOME/.rvm/scripts/rvm" # Load RVM function' >> ~/.bashrc`
@@ -238,3 +240,9 @@ Afterwards, you will want to go into the new directory, install, and start the s
 The following command starts the server. If you want, you may create a bash script that automates this for you.
 
 `bundle exec rails server -p 3002`
+
+You can access this server's page by going to http://localhost:3002. There you must create an account. Fill out the new user form and submit it. Afterwards, we need to activate the account as an admin. We do that with the following command:
+
+`bundle exec rake hquery:users:grant_admin USER_ID=<USERNAME>`
+
+Where <USERNAME> is replaced by the username you used to sign up.
