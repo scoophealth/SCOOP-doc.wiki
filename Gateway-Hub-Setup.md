@@ -191,7 +191,7 @@ The following command starts the server. If you want, you may create a bash scri
 
 First we need to get the source code for the rest adapter. We do this with the following:
 
-cd ~
+`cd ~`
 
 `git clone git://github.com/scoophealth/mirth-rest-adapter.git`
 
