@@ -63,9 +63,9 @@ Then to check for Ruby requirements, the following command will let you know whi
 
 The following command below is an example of the packages that may be need to be installed. Make sure you look through your own requirements and install those. the \ at the end of some lines are used to continue the single command.
 
-`sudo apt-get install build-essential openssl libreadline6 libreadline6-dev curl git-core zlib1g \`  
-`zlib1g-dev libssl-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt-dev autoconf \`  
-`libc6-dev ncurses-dev automake libtool bison subversion`
+    sudo apt-get install build-essential openssl libreadline6 libreadline6-dev curl git-core zlib1g \
+    zlib1g-dev libssl-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt-dev autoconf \
+    libc6-dev ncurses-dev automake libtool bison subversion
 
 We want Ruby version 1.9.2 so the following installs that version.
 
@@ -185,11 +185,10 @@ Afterwards, you will want to go into the new directory, install, seed, and start
 
 `mkdir -p tmp/pids`
 
-`bundle exec script/delayed_job start`
+The following commands starts the server. If you want, you may create a bash script that automates this for you.
 
-The following command starts the server. If you want, you may create a bash script that automates this for you.
-
-`bundle exec rails server -p 3001`
+    bundle exec script/delayed_job start
+    bundle exec rails server -p 3001
 
 ### Mirth Rest Adapter
 
@@ -256,11 +255,10 @@ Afterwards, you will want to go into the new directory, install, and start the s
 
 `mkdir -p tmp/pids`
 
-`bundle exec script/delayed_job start`
-
 The following command starts the server. If you want, you may create a bash script that automates this for you.
 
-`bundle exec rails server -p 3002`
+    bundle exec script/delayed_job start
+    bundle exec rails server -p 3002
 
 You can access this server's page by going to http://localhost:3002. There you must create an account. Fill out the new user form and submit it. Afterwards, we need to activate the account as an admin. We do that with the following command:
 
