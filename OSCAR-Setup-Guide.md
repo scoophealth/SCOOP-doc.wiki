@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 7/25/2012
+Written by Jeremy Ho. Last edited: 7/31/2012
 
 This setup guide creates an Ubuntu 10.04.4 LTS Virtual Machine with the latest development snapshot of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
@@ -70,11 +70,11 @@ _Note: 'vi' is a classic unix editor. If you don't like using that, you may use 
 
 Append the following lines to the file:
 
-> JAVA_HOME="/usr/lib/jvm/jdk1.6.0_33"  
-> CATALINA_HOME="/usr/share/tomcat6"  
-> CATALINA_BASE="/var/lib/tomcat6"  
-> ANT_HOME="/usr/share/ant"  
-> export JAVA_HOME CATALINA_HOME CATALINA_BASE ANT_HOME
+    JAVA_HOME="/usr/lib/jvm/jdk1.6.0_33"  
+    CATALINA_HOME="/usr/share/tomcat6"  
+    CATALINA_BASE="/var/lib/tomcat6"  
+    ANT_HOME="/usr/share/ant"  
+    export JAVA_HOME CATALINA_HOME CATALINA_BASE ANT_HOME
 
 Afterwards, to update your current terminal session with these new environment variables, have it reread that file with source.
 
@@ -269,10 +269,10 @@ OSCAR needs a drug database loaded. To do that we will download the latest versi
 
 Add the following into the file and remember to replace xxxx with your own:
 
-> db_user=root  
-> db_password=xxxx  
-> db_url=jdbc:mysql://127.0.0.1:3306/drugref  
-> db_driver=com.mysql.jdbc.Driver
+    db_user=root  
+    db_password=xxxx  
+    db_url=jdbc:mysql://127.0.0.1:3306/drugref  
+    db_driver=com.mysql.jdbc.Driver
 
 Then we need to create a new database to hold the drugref. Remember to replace xxxx with your own defined password.
 
