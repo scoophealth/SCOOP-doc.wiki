@@ -27,11 +27,13 @@ Recently, new software technologies are emerging from the Query Health initiativ
 
 [[images/architecture/LT-Context-hQuery.png]]
 
-The application of query health technologies represents a well-time opportunity for practice-based research network tools. The context for a query-based solution could look like this.
+The application of query health technologies represents a well-timed opportunity for practice-based research network tools. The context for a query-based solution could look like this.
 
 [[images/architecture/LT-Context-Newer.png]]
 
 ## Functional View
+
+[[images/architecture/LT-Functional.png]]
 
 ## Constraints
 
