@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 7/31/2012
+Written by Jeremy Ho. Last edited: 8/28/2012
 
 This setup guide creates an Ubuntu 10.04.4 LTS Virtual Machine with the latest development snapshot of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
@@ -216,6 +216,7 @@ Search for, uncomment and edit the values to the following:
 > CASEMANAGEMENT=all  
 > DOCUMENT_DIR = /var/lib/tomcat6/webapps/OscarDocument/oscar_mcmaster/document/  
 > eform_image = /var/lib/tomcat6/webapps/OscarDocument/oscar_mcmaster/eform/images
+> TMP_DIR: /var/lib/tomcat6/webapps/OscarDocument/oscar_mcmaster/export/
 
 For BC users edit the following. Once again, replace xxxx with your own defined password:
 
