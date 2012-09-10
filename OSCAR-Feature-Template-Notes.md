@@ -12,7 +12,7 @@ You now have a copy of the OSCAR repo. However, we want to also be in sync with 
 
 `git remote add upstream ssh://<user>@source.oscartools.org:29418/oscar`
 
-Note that you need to replace <user> with your username on Gerrit. Then to check if it's set up correctly, do
+Note that you need to replace user with your username on Gerrit. Then to check if it's set up correctly, do
 
 `git remote -v show`
 
