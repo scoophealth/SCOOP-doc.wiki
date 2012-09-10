@@ -1,0 +1,36 @@
+This page is to document how the temporary repo OSCAR-feature-template should be accessed/handled.
+
+The main intention for this repo's existence is to provide the SCOOP team with a repository to upload progressive commits to creating the feature "[Patient Demographic Export for Other Provinces - ID: 3563797](http://sourceforge.net/tracker/?func=detail&aid=3563797&group_id=66701&atid=515435)". We intend to have a branch within this repo with our changes, and have a daily update from the official OSCAR repo to keep things up to date. To this end, the following are instructions on how to set up your local repo to contribute.
+
+# Instructions
+
+`git clone git@github.com:scoophealth/oscar-feature-template.git`
+
+`cd oscar-feature-template`
+
+You now have a copy of the OSCAR repo. However, we want to also be in sync with the official OSCAR repo and not only with this copy, so we need to define the upstream source.
+
+`git remote add upstream ssh://<user>@source.oscartools.org:29418/oscar`
+
+Note that you need to replace <user> with your username on Gerrit. Then to check if it's set up correctly, do
+
+`git remote -v show`
+
+And you should expect to see two things: origin pointing to git@github.com:scoophealth/oscar-feature-template.git and upstream pointing to ssh://<user>@source.oscartools.org:29418/oscar.
+
+Next, we need to streamline the update and pull process to keep things in sync.
+
+`vi .git/config`
+
+In the config file, add the following:
+
+    [alias]
+    	pu = !"git fetch origin -v; git fetch upstream -v; git merge upstream/master"
+
+With this, you can now do `git pu` and it will fetch the origin, fetch the stream, and merge the upstream updates to your local master branch. You can then do `git push origin master` to update our local repository on github with the new changes.
+
+# Building
+
+To build our feature, we will branch from master and commit our additions to the branch "feature-template". As we continue to add commits, we will on a daily basis update the master branch to keep it up to date, and attempt to rebase our branch to the latest changes on master. Short of that, we will be merging the changes from master into the feature-template branch we are working on.
+
+When we reach a point where we are ready to commit back to the upstream, we will squash all of our feature-template commits to one commit, rebase to the most recent master branch commit, and push that upstream to submit our changes. Specifics on how to do this are still pending.
