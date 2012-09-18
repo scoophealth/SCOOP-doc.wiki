@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 8/28/2012
+Written by Jeremy Ho. Last edited: 9/13/2012
 
 This setup guide creates an Ubuntu 10.04.4 LTS Virtual Machine with the latest development snapshot of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
@@ -27,6 +27,8 @@ Direct Link:	[http://www.oscarmanual.org/oscar_emr_12/developers/installation/ba
 Since OSCAR and Tomcat are built on Java, we require the Java JDK.
 
 _Note: We want to have the Java JDK released by Oracle, not the OpenJDK version._
+
+_Note 2: If this section's installation procedure does not work, refer to the Alternative Oracle JDK Installation Notes.
 
 `cd ~`
 
@@ -70,7 +72,7 @@ _Note: 'vi' is a classic unix editor. If you don't like using that, you may use 
 
 Append the following lines to the file:
 
-    JAVA_HOME="/usr/lib/jvm/jdk1.6.0_33"  
+    JAVA_HOME="/usr/lib/jvm/jdk1.6.0_35"  
     CATALINA_HOME="/usr/share/tomcat6"  
     CATALINA_BASE="/var/lib/tomcat6"  
     ANT_HOME="/usr/share/ant"  
@@ -319,19 +321,19 @@ We then install the Oracle JDK
 
 `cd ~/Downloads`
 
-`chmod a+x jdk-6u33-linux-x64.bin`
+`chmod a+x jdk-6u35-linux-x64.bin`
 
 `sudo mkdir /usr/lib/jvm`
 
-`sudo mv jdk-6u33-linux-x64.bin /usr/lib/jvm/jdk-6u33-linux-x64.bin`
+`sudo mv jdk-6u35-linux-x64.bin /usr/lib/jvm/jdk-6u35-linux-x64.bin`
 
 `cd /usr/lib/jvm`
 
-`sudo ./jdk-6u33-linux-x64.bin`
+`sudo ./jdk-6u35-linux-x64.bin`
 
 After it installs, remove the installer package.
 
-`sudo rm jdk-6u33-linux-x64.bin`
+`sudo rm jdk-6u35-linux-x64.bin`
 
 Afterwards, we need to let Ubuntu know that we are using this version of Java.
 
@@ -339,11 +341,11 @@ The following lets Ubuntu know of the existence of this Java installation.
 
 `cd ~`
 
-`sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.6.0_33/bin/java" 1`
+`sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.6.0_35/bin/java" 1`
 
-`sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.6.0_33/bin/javac" 1`
+`sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.6.0_35/bin/javac" 1`
 
-`sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/usr/lib/jvm/jdk1.6.0_33/bin/javaws" 1`
+`sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/usr/lib/jvm/jdk1.6.0_35/bin/javaws" 1`
 
 After that is done, make sure Ubuntu knows which Java installation you want to use as default. Select the "jdk1.6.0_33" version that you installed in the menu that appears.
 
