@@ -16,20 +16,20 @@ There is only one practice being simulated in this iteration (i.e. one endpoint)
 
 There are a number of architectural changes planned for this iteration of SCOOP.
 
-** 1. We are enhancing OSCAR to export the patient summary document**, either for a single individual or by batch for all individuals with a record in the EMR
+**1. We are enhancing OSCAR to export the patient summary document**, either for a single individual or by batch for all individuals with a record in the EMR
 
-** 2. The data transfer format** will be an emerging Canadian standard, the E2E developed by the BC PITO program. It is an HL7 CDA-based XML document. Because we are enhancing an open source Canadian EMR – it only makes sense to support a Canadian standard.
+**2. The data transfer format** will be an emerging Canadian standard, the E2E developed by the BC PITO program. It is an HL7 CDA-based XML document. Because we are enhancing an open source Canadian EMR – it only makes sense to support a Canadian standard.
 
-** 3. The middleware (Mirth)** will play a much smaller role in this design. It will simply transfer individual summary documents between the EMR and the hQuery Gateway. It will not perform any aggregation or transformation.
+**3. The middleware (Mirth)** will play a much smaller role in this design. It will simply transfer individual summary documents between the EMR and the hQuery Gateway. It will not perform any aggregation or transformation.
 
-** 4. hQuery Gateway ** will be enhanced to support the import of E2E patient summary documents. This is not a complex change because it is CDA-based and extremely similar to the already supported C32 document.
+**4. hQuery Gateway** will be enhanced to support the import of E2E patient summary documents. This is not a complex change because it is CDA-based and extremely similar to the already supported C32 document.
 
 ## Constraints
-** Privacy ** Individual information never leaves the practice. Early feedback from discussions with the faculty physicians UBC highlighted their stewardship of patient information as a serious matter. There’s a genuine concern that anonymous data collected may be used for unintended research purposes in the future. Several are concerned by the risks of data aggregation, even when the data is de-identified.
+**Privacy** Individual information never leaves the practice. Early feedback from discussions with the faculty physicians UBC highlighted their stewardship of patient information as a serious matter. There’s a genuine concern that anonymous data collected may be used for unintended research purposes in the future. Several are concerned by the risks of data aggregation, even when the data is de-identified.
 
-** Open Source ** As SCOOP development is sponsered with public funds it will be released as open source for any one to use. In addition, SCOOP will only rely on free, open source components so that its use is accessible to any public group.
+**Open Source** As SCOOP development is sponsered with public funds it will be released as open source for any one to use. In addition, SCOOP will only rely on free, open source components so that its use is accessible to any individual/group.
 
-** OSCAR ** In addition to being open source, OSCAR is the EMR used by many faculty physicians at UBC. A few of these faculty members will the initial SCOOP users. For this reason, OSCAR will be the first supported EMR.
+**OSCAR** In addition to being open source, OSCAR is the EMR used by many faculty physicians at UBC. A few of these faculty members will the initial SCOOP users. For this reason, OSCAR will be the first supported EMR.
 
 ## Design View
 *Placeholder* Software design of the new export feature in OSCAR
