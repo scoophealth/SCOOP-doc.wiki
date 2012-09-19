@@ -33,6 +33,16 @@ With this, you can now do `git pu` and it will fetch the origin, fetch the strea
 
 To build our feature, we will branch from master and commit our additions to the branch "feature-template". As we continue to add commits, we will on a daily basis update the master branch to keep it up to date, and attempt to keep our branch updated to the latest changes on master by merging the new changes periodically.
 
+To do this, we will do this in sequence:
+
+    git checkout master
+    git pu
+    git push origin master
+    git checkout feature-template
+    git pull --rebase origin master
+
+This will let our changes appear as if they started on the most recent master change. Doing the rebase repeatedly however introduces some issues. Since we are rewriting history on our feature-template branch consistently, we will be forcing the feature-template branch on our github repo to be overwritten instead of merging on top of it.
+
 When we reach a point where we are ready to commit back to the upstream, we will squash all of our feature-template commits to one commit, rebase to the most recent master branch commit, and push that upstream to submit our changes. Specifics on how to do this are still pending.
 
 [[images/architecture/FeatureTemplateDiagram.png]]
