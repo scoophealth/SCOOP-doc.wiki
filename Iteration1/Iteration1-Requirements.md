@@ -18,7 +18,7 @@ Non-functional Requirements
 1. Export format is HL7 CDA standard-based, specifically the "E2E" format created by the BC Physician Information Technology Office program.
 2. For this iteration, E2E content sections must include individual demographics (gender, birthdate) plus coded medication data.
 3. Export must perform in a timely manner - while a user waits (10 minutes)
-4. Export feature save summary document(s) in a folder on the same workstation that the user initiated the request from.
+4. Export feature saves summary document(s) in a folder on the same workstation that the user initiated the request from.
 5. Export format is customizable for users that adopt a different document standard.
 
 Mirth Component Requirements
