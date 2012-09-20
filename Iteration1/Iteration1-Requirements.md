@@ -43,7 +43,7 @@ Non-functional Requirements
 2. support polling of a directly location
 3. support sending documents as an attachemnt to a rest web service API
 
-Mirth Rest Adapter
+Mirth Rest Adapter Component Requirements
 ===========
 The component is only necessary because Mirth randomly names an attachment to a rest web service call. hQuery expects the patient summary record as an attachment with a specific name.
 
@@ -56,10 +56,11 @@ Non-functional Requirements
 ----------
 1. component can accept calls as fast as Mirth can send them without any degradation in reliability.
 
-hQuery Gateway
+hQuery Gateway Component Requirements
 ============
 Assumption that this wiki page only outlines new features for hQuery Gateway.
 
 Non-functional Requirement
 ------------
 1. Imports records in the E2E patient summary document format.
+2. Component accept records as fast as Mirth processes them without degrading reliability.
