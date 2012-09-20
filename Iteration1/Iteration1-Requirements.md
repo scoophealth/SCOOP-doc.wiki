@@ -60,7 +60,7 @@ hQuery Gateway Component Requirements
 ============
 Assumption that this wiki page only outlines new features for hQuery Gateway.
 
-Non-functional Requirement
+Non-functional Requirements
 ------------
 1. Imports records in the E2E patient summary document format.
 2. Component accept records as fast as Mirth processes them without degrading reliability.
