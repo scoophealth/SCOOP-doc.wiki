@@ -1,4 +1,4 @@
-This wiki page covers the outline of how the system and components for SCOOP Iteration1 will be tested.
+This wiki page covers the outline of how the system and components for SCOOP Iteration1 will be tested. This component and system testing is in addition to any unit tests authored during the development process.
 
 As a prerequisite we'll need to create an Oracle. This can be accomplished by loading the test data in a database, then characterizing it by a set of metics.For example, how many males? how many females? how many instances of certain medication codees? etc. 
 
