@@ -1,6 +1,6 @@
 Overall system functional requirements are documented on the [[Feature List|Iteration 1 Feature List]] wiki page.
 
-System Non-functional Requirements
+System Non-Functional Requirements
 =============
 * Processes 10,000 individual records in a timely manner (e.g. less than one hour running after practice hours)
 
@@ -25,7 +25,7 @@ Mirth Component Requirements
 =============
 Mirth is the middleware component that loads the patient summary documents into the hQuery gateway. See [[IT1 Architecture | Iteration1-Architecture]] for more details.
 
-Assumption that this project will not implement new features (but may contribute minor bug fixes as needed). But because Mirth is a multi-purpous tool, functional requirements are included to ensure that it supports SCOOP needs.
+Assumption that this project will not implement new features (but may contribute minor bug fixes as needed). But because Mirth is a multipurpose tool, functional requirements are included to ensure that it supports SCOOP needs.
 
 Functional Requirements
 ----------
@@ -41,7 +41,7 @@ Non-functional Requirements
 -----------
 1. Should process 10,000 patient records in less than 1 hour (presuming it operates during the night)
 2. support polling of a directly location
-3. support sending documents as an attachemnt to a rest web service API
+3. support sending documents as an attachment to a rest web service API
 
 Mirth Rest Adapter Component Requirements
 ===========
