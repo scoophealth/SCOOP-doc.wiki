@@ -1,13 +1,24 @@
-# Iteration 4 - Deeper Medication Analysis
+# Iteration 2 - Deeper Medication Analysis
 
 ## Question(s) Being Answered:
 
-What are the rates of prescribing of inappropriate medication prescriptions in the elderly?
+From [[Polypharmacy Rates in the Elderly|http://scoop.leadlab.ca/prototypical-questions/polypharmacy-rates-in-the-elderly]] Prototypical Question 1, this iteration will answer the question:
+
+    What classes of medications are commonly prescribed in BC?
+
+The details of this question are described in the question page.
 
 ## Rationale:
 
-This iteration is about getting SCOOP to do more analysis with what we have. Here we are asking about assessing appropriateness of medications. We will, for this iteration, use the new Beers' Criteria
+We are still building the architecture in the lab, learning about EMR data limits and building our knowledge. So we are continuing with medications. 
 
-## Features:
+There are many reasons that this question is a good next choice from a design perspective. 
+- This question is observational, so there is no need to simulate a prospective trial. 
+- The data set remains limited and the data should be fairly well structured, compared to other data we will encounter. 
+- It gets us "kicking the tires" a bit more on the query side of the design. We need to move from specific medication data and abstract to ATC classes.
 
-2-01: 
+It is also an important question to several of our stakeholders in the divisions of family practice. Finally, current medications and demographics will be foundational to asking other questions in the future.
+
+## See:
+
+[[Features for Iteration02|Iteration02 Feature List]]
