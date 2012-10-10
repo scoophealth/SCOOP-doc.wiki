@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 9/13/2012
+Written by Jeremy Ho. Last edited: 10/10/2012
 
 This setup guide creates an Ubuntu 10.04.4 LTS Virtual Machine with the latest development snapshot of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
@@ -306,6 +306,45 @@ Oscar should be ready to enter. Go to [http://localhost:8080/oscar12](http://loc
 Then click on Pref and then "Set To Use Rx3" and check it in and apply.
 
 _Note: Remember to update your login credentials as they will expire in a month!_
+
+_Note 2: At this point, you are done installing and setting up OSCAR. The following sections are supplemental addenums that may be helpful.
+
+# Remote Deployment
+
+Should you wish to remotely redeploy oscar12 in the future to the Tomcat server, you can do so with Tomcat's Manager feature. Please bear in mind that you will need to harden the security of Tomcat should you wish to do this on a production server.
+
+You will need Tomcat6-admin and curl for this section to work.
+
+`sudo apt-get install tomcat6-admin curl`
+
+After they are installed, go to your tomcat-users.xml file in your Tomcat installation to enable a user to access the manager.
+
+`sudo vi $CATALINA_BASE/conf/tomcat-users.xml`
+
+Add the following lines inside the <tomcat-users> tag:
+
+   <role rolename="manager"/>
+   <user username="USER" password="PASS" roles="manager"/>
+
+Where USER is your new username and PASS is your new password. Afterwards, restart your tomcat to have the changes come into effect.
+
+`sudo /etc/init.d/tomcat6 restart`
+
+After the restart, visit [http://localhost:8080/manager/html](http://localhost:8080/manager/html) and login with the credentials you made earlier. What you should expect to see is a page giving you the overall status of the Tomcat server. You should see our drugref2 and oscar12 applications installed and running. Here you can manage them, undeploy, and/or redeploy oscar12 with a newer .war file.
+
+Should you wish to do this in command line, you may also do so with curl.
+
+This command undeploys (uninstalls) oscar12 from the Tomcat server. This is required in order to install a newer version of OSCAR onto the server.
+
+`curl http://USER:PASS@localhost:8080/manager/undeploy?path=/oscar12`
+
+This command deploys the new OSCAR onto the server based on the oscar-1.0-SNAPSHOT.war file. Make sure your terminal is in the same directory as your war file for this to work. Our instructions will typically have you find the war file at `~/workspace/oscar/target`.
+
+`curl --upload-file oscar-1.0-SNAPSHOT.war http://USER:PASS@localhost:8080/manager/deploy?path=/oscar12`
+
+Performing these two commands will hot swap your OSCAR installation to the new version without having to restart the tomcat server.
+
+_Note: Doing this hot swapping many times however will appear to cause memory leaks and strange CPU usage spikes. It is advised to restart your tomcat server periodically if you intend to hot swap very often.
 
 # Security Hardening
 
