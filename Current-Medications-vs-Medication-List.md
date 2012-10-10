@@ -3,12 +3,19 @@ In the BC E2E document specification (HL7 CDA), there are two related sections:
 1. Current Medications
 2. History of Medication Use
 
-hQuery's internal record only has a single medication list per individual record. Which E2E section maps to this structure?
+> hQuery's internal record only has a single medication list per individual record. Which E2E section maps to this structure?
 
+### Recommendation Summary and Rationale
+As the queries can be asked at any time, the "current medication" list can be derived from the history of medication use. The history of medication use contains more information, allowing for a greater range of questions. It is also closer in concept to medication list.
+
+Thus, if only one concept is supported, the history of medication use is the more robust section.
+
+
+## Notes
 _This question was posed to the scoophealth list on 2 Oct 2012 and received the following responses. They are preserved here on the wiki because the issue is fundamental to answer the initial research questions for scoop._
 
-From Glen
--------
+###From Glen
+
 >SHORT ANSWER. I recommend that the E2E exports that we generate from OSCAR should not contain a "Current Medications" section, just a "Medications & Prescriptions section" which corresponds to the complete Medication List History as captured in OSCAR.
 
 >LONG ANSWER:
@@ -44,8 +51,7 @@ From Glen
 >My conclusion: based on (1) above I'm comfortable excluding Current Medications in our E2E exports provided that the Medication List History is included. We really should pick an E2E template - EMR conversion contains the strongest imperatives for information inclusion.
 
 
-From Morgan
---------
+### From Morgan
 
 >I would agree with Glen's statements and probably add a few comments for context
 
