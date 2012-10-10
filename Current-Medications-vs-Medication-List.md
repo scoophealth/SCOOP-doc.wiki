@@ -1,76 +1,75 @@
-In the E2E, there are two related sections:
+In the BC E2E document specification (HL7 CDA), there are two related sections:
 
-1) Current Medications
-2) History of Medication Use
+1. Current Medications
+2. History of Medication Use
 
 hQuery's internal record only has a single medication list per individual record. Which E2E section maps to this structure?
 
->>>>>>>>>>Response from Glen>>>>>>>>>>>>>>
-SHORT ANSWER. I recommend that the E2E exports that we generate from OSCAR should not contain a "Current Medications" section, just a "Medications & Prescriptions section" which corresponds to the complete Medication List History as captured in OSCAR.
+From Glen
+-------
+>SHORT ANSWER. I recommend that the E2E exports that we generate from OSCAR should not contain a "Current Medications" section, just a "Medications & Prescriptions section" which corresponds to the complete Medication List History as captured in OSCAR.
 
-LONG ANSWER:
+>LONG ANSWER:
 
-Two quotes from the E2E spec:
-1) "The Current Medications Section is a summary view of the patient’s active medications and will include only the current medications that the patient is on as at a set date. Only medications with a Record Status set to Active should be included in this section and consequently, it is only relevant to the Episodic Documents use case when historical medications are not of interest and not appropriate to be used in the EMR Conversion or Patient Transfer use cases. This section may be referred to as the “Useful Medication List” and includes the date that the list was generated as accurate. This section may be used to communicate the current medications when it is not appropriate or desired to send the entire medication list history."
+>Two quotes from the E2E spec:
+>1. "The Current Medications Section is a summary view of the patient’s active medications and will include only the current medications that the patient is on as at a set date. Only medications with a Record Status set to Active should be included in this section and consequently, it is only relevant to the Episodic Documents use case when historical medications are not of interest and not appropriate to be used in the EMR Conversion or Patient Transfer use cases. This section may be referred to as the “Useful Medication List” and includes the date that the list was generated as accurate. This section may be used to communicate the current medications when it is not appropriate or desired to send the entire medication list history."
 
 
-2) "The Medications & Prescriptions section provides the detailed medication history for the patient. This section will include both active and historical medications and prescriptions along with any dispensing and administering information available." 
+>2. "The Medications & Prescriptions section provides the detailed medication history for the patient. This section will include both active and historical medications and prescriptions along with any dispensing and administering information available." 
 
------
-Also, the C32 document does not contain a "Current Medications" section. 
------
 
-In addition, the four E2E templates put slightly stronger wording on including the Medication List section. More from the spec:
+>Also, the C32 document does not contain a "Current Medications" section. 
 
-EMR CONVERSION
-- SHALL NOT include a Current Medications section
-- SHALL include one Medications & Prescriptions - Medication List section
 
-GENERIC EPISODIC DOCUMENT
-- MAY include one Current Medications section
-- MAY include one Medications & Prescriptions - Medication List section
+> In addition, the four E2E templates put slightly stronger wording on including the Medication List section. More from the spec:
 
-PATIENT TRANSFER
-- MAY include one Current Medications section
-- SHOULD include one Medications & Prescriptions - Medication List section
+>EMR CONVERSION
+>* SHALL NOT include a Current Medications section
+>* SHALL include one Medications & Prescriptions - Medication List section
 
-UNSTRUCTURED DOCUMENT
-- nothing
+>GENERIC EPISODIC DOCUMENT
+>* MAY include one Current Medications section
+>* MAY include one Medications & Prescriptions - Medication List section
 
-Interestingly enough, the example PITO E2E document does not include a template ID that it conforms to - which I guess means that it isn't any one of these four types.
+>PATIENT TRANSFER
+>* MAY include one Current Medications section
+>* SHOULD include one Medications & Prescriptions - Medication List section
 
-My conclusion: based on (1) above I'm comfortable excluding Current Medications in our E2E exports provided that the Medication List History is included. We really should pick an E2E template - EMR conversion contains the strongest imperatives for information inclusion.
+>UNSTRUCTURED DOCUMENT
+>* nothing
 
-<<<<<<<<<<<<End<<<<<<<<<<<<<<<<<<
+>Interestingly enough, the example PITO E2E document does not include a template ID that it conforms to - which I guess means that it isn't any one of these four types.
 
->>>>>>>>>>>Response from Morgan>>>>>>>>>>>
+>My conclusion: based on (1) above I'm comfortable excluding Current Medications in our E2E exports provided that the Medication List History is included. We really should pick an E2E template - EMR conversion contains the strongest imperatives for information inclusion.
 
-I would agree with Glen's statements and probably add a few comments for context
 
-Yes - current medications are exactly that --> what is being taken currently.
+From Morgan
+--------
 
-In my clinical head, they are not prescriptions, but concepts of meds you are taking. That is: In one sense, I don't care if your prescription is a week long or 6 months long, I just want to know what you are taking right now. So it is time dependent in the context of the current time. A referral document or a review in the Emerg, current meds is important. Current meds could include things that are not prescribed as well.
+>I would agree with Glen's statements and probably add a few comments for context
 
-When prescribing, the prescription history becomes more important:
-- do you need more meds soon
-- are you using them too quickly?
-- are you not using them quickly enough (e.g. missing doses)
-- etc
+>Yes - current medications are exactly that --> what is being taken currently.
 
-In OSCAR, we looked through this and there is not really a concept of a current medication list. It is somewhat derived in two ways:
-- by prescription start / end
-- by the boolean flag "ongoing medication" (which is similar, useful, but not the same)
+>In my clinical head, they are not prescriptions, but concepts of meds you are taking. That is: In one sense, I don't care if your prescription is a week long or 6 months long, I just want to know what you are taking right now. So it is time dependent in the context of the current time. A referral document or a review in the Emerg, current meds is important. Current meds could include things that are not prescribed as well.
 
-An ongoing medication is something that I would expect that the patient would continue until we decided to change it (i.e. longer than a single prescription). Other medications I would assume would stop at the end of the prescription. I may, based on clinical indications change my mind (represcribe a short term med or stop an ongoing med, of course).
+>When prescribing, the prescription history becomes more important:
+>* do you need more meds soon
+>* are you using them too quickly?
+>* are you not using them quickly enough (e.g. missing doses)
+>* etc
 
-The Medications and Prescriptions section aligns more closely with OSCAR's prescribing-centric data model.
+>In OSCAR, we looked through this and there is not really a concept of a current medication list. It is somewhat derived in two ways:
+>* by prescription start / end
+>* by the boolean flag "ongoing medication" (which is similar, useful, but not the same)
 
-We can derive which prescriptions we think should be "current medications" from the end dates of prescriptions, although this will be fuzzy in several ways:
-- if med utilization rates are not equal to prescribed we can be off
-- if meds are stopped due to side effects or loss
-- if a med is taken that is not prescribed
-- if a med is prescribed / changed by someone outside of OSCAR
+>An ongoing medication is something that I would expect that the patient would continue until we decided to change it (i.e. longer than a single prescription). Other medications I would assume would stop at the end of the prescription. I may, based on clinical indications change my mind (represcribe a short term med or stop an ongoing med, of course).
 
-Now, you've answered the question, but the above context will be important in our future.
+>The Medications and Prescriptions section aligns more closely with OSCAR's prescribing-centric data model.
 
-<<<<<<<<<End<<<<<<<<<
+>We can derive which prescriptions we think should be "current medications" from the end dates of prescriptions, although this will be fuzzy in several ways:
+>* if med utilization rates are not equal to prescribed we can be off
+>* if meds are stopped due to side effects or loss
+>* if a med is taken that is not prescribed
+>* if a med is prescribed / changed by someone outside of OSCAR
+
+>Now, you've answered the question, but the above context will be important in our future.
