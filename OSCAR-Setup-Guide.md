@@ -323,8 +323,9 @@ After they are installed, go to your tomcat-users.xml file in your Tomcat instal
 
 Add the following lines inside the <tomcat-users> tag:
 
-   <role rolename="manager"/>
-   <user username="USER" password="PASS" roles="manager"/>
+`<role rolename="manager"/>`
+
+`<user username="USER" password="PASS" roles="manager"/>`
 
 Where USER is your new username and PASS is your new password. Afterwards, restart your tomcat to have the changes come into effect.
 
