@@ -50,3 +50,11 @@ When we reach a point where we are ready to commit back to the upstream, we will
 The diagram above gives an idea of what we want to accomplish. Gerrit 1 represents the original main repository from gerrit where we pulled from originally. Github 1 is our local scoophealth repository where we will put our work at. As we create commits such as E and F, we will periodically merge in the new changes from master into the feature-template branch.
 
 Once we are happy with the feature-template branch and are ready to commit back to gerrit upstream, we will squash all of the feature-template branch into one commit as shown on Github 2, and then we will merge that to the master branch on node H. What this will look like for Gerrit in Gerrit 2 is that we made a bunch of changes in one commit, and then merged them back into master. This way, we will be able to track all our development changes, and when we are done, submit the feature as one nice commit to the OSCAR community.
+
+# Design
+
+Below is the current design for the E2E Template Export feature. This diagram may change as development continues.
+
+[[Iteration1/images/architecture/IT1-Template-UML.png]]
+
+We will attempt to stay true to the MVC design. Velocity based templating requires both a template and a data model. We have opted to make the Patient object draw on all the pre-existing DAOs and models and have Patient group up the relevant fields for easy velocity access. Most of the heavy code work will be found in E2EVelocityExport.java and DemographicExportAction4.java acts as the Event Handler and file management for the export function.

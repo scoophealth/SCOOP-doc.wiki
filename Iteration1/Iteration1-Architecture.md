@@ -32,9 +32,13 @@ There are a number of architectural changes planned for this iteration of SCOOP.
 **OSCAR** In addition to being open source, OSCAR is the EMR used by many faculty physicians at UBC. A few of these faculty members will the initial SCOOP users. For this reason, OSCAR will be the first supported EMR.
 
 ## Design View
-*Placeholder* Software design of the new export feature in OSCAR
+**Software design of the new export feature in OSCAR**
 
-*Placeholder* Software design for new hquery enhancements
+[[images/architecture/IT1-Template-UML.png]]
+
+We will attempt to stay true to the MVC design. Velocity based templating requires both a template and a data model. We have opted to make the Patient object draw on all the pre-existing DAOs and models and have Patient group up the relevant fields for easy velocity access. Most of the heavy code work will be found in E2EVelocityExport.java and DemographicExportAction4.java acts as the Event Handler and file management for the export function.
+
+*Placeholder* **Software design for new hquery enhancements**
 
 ## Data View
 introduction to E2E
@@ -50,7 +54,6 @@ statement of scope of content for the iteration
 **Mirth Rest Adaptor** This is an open source piece of middleware developeed by the SCOOP project. Mirth does not fully support restful web services. Specifically it does not allow naming of attachments to web service calls. For this reason, hQuery gateway cannot find the patient summary document when Mirth calls it directly. This component can be thought of as a restful web service relay that renames a single attachment (patient summary document) before forwarding the call.
 
 **hQuery gateway** The query gateway is a web based application that provides the back end for executing queries. The query gateway which exposes a query API, accepts queries, runs those queries against the patient data, and returns the results of the query back to the query composer.
-
 
 **hQuery composer** The query composer is a web based application that provides the front end for creating, managing, and executing queries. Those queries are executed against the query gateway which exposes a query API, accepts queries, runs those queries against the patient data, and returns the results of the query back to the query composer.
 
