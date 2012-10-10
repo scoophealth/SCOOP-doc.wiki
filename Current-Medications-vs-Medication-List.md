@@ -5,6 +5,8 @@ In the BC E2E document specification (HL7 CDA), there are two related sections:
 
 hQuery's internal record only has a single medication list per individual record. Which E2E section maps to this structure?
 
+_This question was posed to the scoophealth list on 2 Oct 2012 and received the following responses. They are preserved here on the wiki because the issue is fundamental to answer the initial research questions for scoop._
+
 From Glen
 -------
 >SHORT ANSWER. I recommend that the E2E exports that we generate from OSCAR should not contain a "Current Medications" section, just a "Medications & Prescriptions section" which corresponds to the complete Medication List History as captured in OSCAR.
