@@ -12,7 +12,7 @@
 - [[SCOOP Actors|Actors]]
 - [[Personas|Personas]]
 - [[Prototypical Questions|http://scoop.leadlab.ca/prototypical-questions]]
-- [[Current Meds vs Med List|Meds-Current-Vs-List]]
+- [[Current Meds vs Med List|Current-Medications-vs-Medication-List]]
 - [[OSCAR Setup|OSCAR-Setup-Guide]]
 
 ## Previous Iteration: 0
