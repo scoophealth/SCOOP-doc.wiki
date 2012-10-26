@@ -6,31 +6,44 @@ There is a set of example question / answer pairs below
 
 ### [[Feature 02-01|02-01AskQuestion.feature]]: Ask a Question of the Network
 
-In order to
-WHO should be able to 
-DOTHIS 
+In order to ask the question "What classes of medications are commonly prescribed in BC?"
+
+the question encoder should be able to 
+
+Formulate a question in JavaScript that will return sufficient information about medications, by ATC class, to determine the most common medication classes prescribed in the network.  
 
 ### [[Feature 02-02|02-02ReviewQuestions.feature]]: Review Questions
 
-In order to
-WHO should be able to 
-DOTHIS
+No change from previous iteration
 
 
 ### [[Feature 02-03|02-03AnswerQuestion.feature]]: Answer Question
-
+In order to Answer a question within a clinic (EMR instance)
+The End Point should be able to
+Compile an answer for the clinic back to the questioner (Hub) with sufficient information to allow aggregation.    
+ 
 
 ### [[Feature 02-04|02-04SubmitAnswer.feature]]: Submit an Answer
+
+No change from previous iteration
 
 
 ### [[Feature 02-05|02-05CollectAnswer.feature]]: Collect Answer
 
+No change from previous iteration
+
 
 ### [[Feature 02-06|02-06AggregateAnswers.feature]]: Aggregate Answers
 
+In order to complete the question answering
+The Questioning Hub should be able to
+Aggregate set of answers as they arrive back to the Hub, such that data provides the collective answer.
 
 ### [[Feature 02-07|02-07InterpretAnswer.feature]]: Interpret Answer
 
+In order to complete the question answering
+The Question Manager should be able to
+Review the aggregated answers and sufficient meta data to describe quality of response to make a meaningful interpretation of the answer.
 
 ## Example Parameters and Output
 
