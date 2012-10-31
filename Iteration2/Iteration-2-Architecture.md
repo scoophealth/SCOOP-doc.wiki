@@ -4,7 +4,7 @@ This wiki page describes the architecture for Iteration2 of the SCOOP project.
 
 The architecture context is basically the same as the previous iteration; however, we are looking at how to enrich the medication data in order to answer this iteration's question..
 
-[[/images/architecture/IT1-Context.png]]
+[[/iteration1/images/architecture/IT1-Context.png]]
 
 This iteration is being deployed to a laboratory environment (non production) at UVic.
 
@@ -12,7 +12,7 @@ There is only one practice being simulated in this iteration (i.e. one endpoint)
 
 ## Logical View
 
-[[/images/architecture/IT1-Systems.png]]
+[[/iteration1/images/architecture/IT1-Systems.png]]
 
 There are a number of architectural changes planned for this iteration of SCOOP.
 
