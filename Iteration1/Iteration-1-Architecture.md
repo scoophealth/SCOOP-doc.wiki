@@ -4,7 +4,7 @@ This wiki page describes the architecture for Iteration1 of the SCOOP project.
 
 The architecture context is basically the same as the previous iteration although the way that this is realized has changed.
 
-[[iteration1/images/architecture/IT1-Context.png]]
+[[/iteration1/images/architecture/IT1-Context.png]]
 
 This iteration is being deployed to a laboratory environment (non production) at UVic.
 
@@ -12,7 +12,7 @@ There is only one practice being simulated in this iteration (i.e. one endpoint)
 
 ## Logical View
 
-[[iteration1/images/architecture/IT1-Systems.png]]
+[[/iteration1/images/architecture/IT1-Systems.png]]
 
 There are a number of architectural changes planned for this iteration of SCOOP.
 
@@ -34,7 +34,7 @@ There are a number of architectural changes planned for this iteration of SCOOP.
 ## Design View
 **Software design of the new export feature in OSCAR**
 
-[[iteration1/images/architecture/IT1-Template-UML.png]]
+[[/iteration1/images/architecture/IT1-Template-UML.png]]
 
 We will attempt to stay true to the MVC design. Velocity based templating requires both a template and a data model. We have opted to make the Patient object draw on all the pre-existing DAOs and models and have Patient group up the relevant fields for easy velocity access. Most of the heavy code work will be found in E2EVelocityExport.java and DemographicExportAction4.java acts as the Event Handler and file management for the export function.
 
