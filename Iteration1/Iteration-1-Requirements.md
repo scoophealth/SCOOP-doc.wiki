@@ -6,7 +6,7 @@ System Non-Functional Requirements
 
 OSCAR Component Requirements
 ============
-OSCAR is the test EMR supported for this iteration.
+* OSCAR is the test EMR supported for this iteration.
 
 Functional Requirements
 ------------
@@ -23,7 +23,7 @@ Non-functional Requirements
 
 Mirth Component Requirements
 =============
-Mirth is the middleware component that loads the patient summary documents into the hQuery gateway. See [[IT1 Architecture | Iteration1-Architecture]] for more details.
+Mirth is the middleware component that loads the patient summary documents into the hQuery gateway. See [[IT1 Architecture | Iteration-1-Architecture]] for more details.
 
 Assumption that this project will not implement new features (but may contribute minor bug fixes as needed). But because Mirth is a multipurpose tool, functional requirements are included to ensure that it supports SCOOP needs.
 
