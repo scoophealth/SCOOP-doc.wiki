@@ -6,7 +6,6 @@ Feature: Submit an Answer
     The End Point should be able to 
     Connect to the questioning Hub and submit the completed answers.
 
-
 Scenario: Submit Answer
     Given One or more completed answer
     And the Practitioner has reviewed and approved the answer(s) or previously agreed to automatically submit the answer(s)

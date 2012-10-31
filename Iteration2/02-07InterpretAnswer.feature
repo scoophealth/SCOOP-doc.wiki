@@ -2,10 +2,9 @@
 # Date Modified: 06-May-2012
 
 Feature: Interpret Answer
-
-In order to complete the question answering
-The Question Manager should be able to
-Review the aggregated answers and sufficient meta data to describe quality of response to make a meaningful interpretation of the answer.
+    In order to complete the question answering
+    The Question Manager should be able to
+    Review the aggregated answers and sufficient meta data to describe quality of response to make a meaningful interpretation of the answer.
     
 Scenario: Display Response Rates
     Given an active question

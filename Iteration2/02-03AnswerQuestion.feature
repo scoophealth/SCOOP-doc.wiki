@@ -6,7 +6,6 @@ Feature: Answer a Question
     The End Point should be able to 
     Compile an answer for the clinic based on data replicated from the EMR.
 
-
 Scenario: Answer Successfully
     Given A valid question that was submitted to the End Point
     And it has been accepted by the Practitioner
@@ -21,8 +20,6 @@ Examples: Question
  |  A   |     70    |      300    |
  |  B   |     40    |      200    |
  |  C   |    202    |      500    |
-
-
 
  Scenario: Fail to Answer
     Given A valid question that was submitted to the End Point

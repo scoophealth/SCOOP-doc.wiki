@@ -6,7 +6,6 @@ Feature: Collect an Answer
     The Hub should be able to  
     Receive an answer (of some kind) from each End Point it submitted a question to.
 
-
 Scenario: Valid Answer Received
     Given a question has been asked of one or more endpoints
     And the practitioner has agreed to answer the question
@@ -14,13 +13,11 @@ Scenario: Valid Answer Received
     When the end point is ready to submit an answer
     Then the Questioning Hub will receive and track the response
 
-
 Scenario: Question Rejection Received
     Given a question has been asked of one or more endpoints
     But the practitioner has agreed to answer the question
     When the End Point is ready to submit its response
     Then the Questioning Hub will receive and track the response
-
 
 Scenario: End Point Does not Respond
     Given a question that has been submitted from the hub to an End Point
