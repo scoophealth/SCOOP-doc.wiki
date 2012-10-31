@@ -6,11 +6,10 @@
 - [[Test Plan|Iteration-2-Test-Plan]]
 
 ## General Topics
-- [[SCOOP Overall Design|SCOOP Design]] 
+- [[SCOOP Overall Design|SCOOP Design]]
+- [[SCOOP Actors|Actors]]
 - [[System Architecture|Long-Term-Architecture]]
 - [[Development Process|Development-Process]]
-- [[SCOOP Actors|Actors]]
-- [[Personas|Personas]]
 - [[Prototypical Questions|http://scoop.leadlab.ca/prototypical-questions]]
 - [[Current Meds vs Med List|Current-Medications-vs-Medication-List]]
 

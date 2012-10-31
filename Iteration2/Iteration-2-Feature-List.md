@@ -18,6 +18,7 @@ No change from previous iteration
 
 
 ### [[Feature 02-03|02-03AnswerQuestion.feature]]: Answer Question
+
 In order to Answer a question within a clinic (EMR instance)
 The End Point should be able to
 Compile an answer for the clinic back to the questioner (Hub) with sufficient information to allow aggregation.    
@@ -45,7 +46,7 @@ In order to complete the question answering
 The Question Manager should be able to
 Review the aggregated answers and sufficient meta data to describe quality of response to make a meaningful interpretation of the answer.
 
-## Example Parameters and Output
+### Example Parameters and Output
 
 NOTE: for this iteration we are using a single end point.
 
