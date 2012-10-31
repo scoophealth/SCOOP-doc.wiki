@@ -30,6 +30,6 @@ Department of Family Practice at UBC and potentially the PDC of BC are the custo
 Ability to provide their members a trustworthy and flexible solution for reflection on practice and engaging easily in clinical research.
 
 
-# Potential Downside
+## Potential Downside
 
 Cost to develop. Cost to deploy. Ongoing maintenance. 
