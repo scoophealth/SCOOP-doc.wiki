@@ -1,6 +1,7 @@
 Target Audience
 
 # What market segment is this product in?
+
 SCOOP supports physicians, collaborative health planners, and researchers.
 
 # What is the target market for SCOOP?
@@ -8,12 +9,11 @@ SCOOP supports physicians, collaborative health planners, and researchers.
 The main market for SCOOP are those primary care providers who are interested in reflective practice in order to generate new knowledge or to make improvements in primary care (or both). They are also EMR users.
 
 # What is the size of the total available market?
+
 Initially, a few dozen providers in BC who are interested, engaged with the Univeristy, and are using OSCAR.
 
 
 Working with divisions on structured QI activities, this number may increase as divisions coordinate their members.
-
-
 
 # What are some other customer options or leading products that address the same needs?
 
