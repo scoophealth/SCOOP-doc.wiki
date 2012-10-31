@@ -22,5 +22,3 @@ In the context of the system it is noteworthy that there are no new software app
 ## Functional View
 
 ## Constraints
-
-..etc..
