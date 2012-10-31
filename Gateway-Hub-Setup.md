@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 7/30/2012
+Written by Jeremy Ho. Last edited: 10/31/2012
 
 This setup guide creates an Ubuntu 10.04.4 LTS Virtual Machine with either the SCOOP Gateway components or SCOOP Hub components. Although this guide is designed to help a user quickly get the SCOOP machines set up, this is by no means the only way to install the components.
 
@@ -173,7 +173,7 @@ First we need to get the source code for the gateway. We do this with the follow
 
 `cd ~`
 
-`git clone -b feature-scoop-it0 git://github.com/scoophealth/query-gateway.git`
+`git clone -b feature-scoop-it1 git://github.com/scoophealth/query-gateway.git`
 
 Afterwards, you will want to go into the new directory, install, seed, and start the server.
 
