@@ -3,7 +3,7 @@
 - [[Feature List|Iteration-2-Feature-List]]
 - [[Architecture|Iteration-2-Architecture]]
 - [[Requirements|Iteration-2-Requirements]]
-- [[Test Plan|Iteration-2-TestPlan]]
+- [[Test Plan|Iteration-2-Test-Plan]]
 
 ## General Topics
 - [[SCOOP Overall Design|SCOOP Design]] 
@@ -24,7 +24,7 @@
 - [[Feature List|Iteration-1-Feature-List]]
 - [[Architecture|Iteration-1-Architecture]]
 - [[Requirements|Iteration-1-Requirements]]
-- [[Test Plan|Iteration-1-TestPlan]]
+- [[Test Plan|Iteration-1-Test-Plan]]
 
 ## Previous Iteration: 0
 - [[Iteration Overview|Iteration-0]]
