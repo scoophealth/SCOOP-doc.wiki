@@ -1,8 +1,6 @@
-This wiki page covers the outline of how the system and components for SCOOP Iteration02 will be tested. This component and system testing is in addition to any unit tests authored during the development process.
+This wiki page covers the outline of how the system and components for SCOOP Iteration 2 will be tested. This component and system testing is in addition to any unit tests authored during the development process.
 
-As a prerequisite we'll need to create an Oracle. This can be accomplished by loading the test data in a database, then characterizing it by a set of metics. For example, how many males? how many females? how many instances of certain medication codes? etc. 
-
-** The content on this page needs to be updated for IT2 **
+As a prerequisite we'll need to create an Oracle. This can be accomplished by loading the test data in a database, then characterizing it by a set of metrics. For example, how many males? how many females? how many instances of certain medication codes? etc. 
 
 OSCAR Component Testing
 -------------
