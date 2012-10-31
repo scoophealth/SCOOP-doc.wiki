@@ -1,25 +1,34 @@
 ## Current Iteration: 2
 - [[Iteration Overview|Iteration-2]]
 - [[Feature List|Iteration-2-Feature-List]]
+- [[Architecture|Iteration-2-Architecture]]
+- [[Requirements|Iteration-2-Requirements]]
+- [[Test Plan|Iteration-2-TestPlan]]
 
-## General Topics / Links
+## General Topics
 - [[SCOOP Overall Design|SCOOP Design]] 
-- [[System Architecture|Long-Term-Architecture]] 
+- [[System Architecture|Long-Term-Architecture]]
+- [[Development Process|Development-Process]]
 - [[SCOOP Actors|Actors]]
 - [[Personas|Personas]]
 - [[Prototypical Questions|http://scoop.leadlab.ca/prototypical-questions]]
 - [[Current Meds vs Med List|Current-Medications-vs-Medication-List]]
-- [[OSCAR Setup|OSCAR-Setup-Guide]]
 
+## Resources
+- [[OSCAR Setup|OSCAR-Setup-Guide]]
+- [[Gateway & Hub Setup|Gateway-Hub-Setup]]
+
+---
 ## Previous Iteration: 1
 - [[Iteration Overview|Iteration-1]]
 - [[Feature List|Iteration-1-Feature-List]]
-- [[IT1 Requirements|Iteration-1-Requirements]]
-- [[IT1 Architecture|Iteration-1-Architecture]]
-- [[IT1 Test Plan|Iteration-1-TestPlan]]
+- [[Architecture|Iteration-1-Architecture]]
+- [[Requirements|Iteration-1-Requirements]]
+- [[Test Plan|Iteration-1-TestPlan]]
 
 ## Previous Iteration: 0
 - [[Iteration Overview|Iteration-0]]
 - [[Feature List|Iteration-0-Feature-List]]
-- [[IT0 Architecture|Iteration-0-Architecture]]
-- [[IT0 Configuration|Iteration-0-Configuration]]
+- [[Architecture|Iteration-0-Architecture]]
+- [[Component View|Iteration-0-Component-View]]
+- [[Configuration|Iteration-0-Configuration]]
