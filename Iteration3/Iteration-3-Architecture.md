@@ -1,4 +1,4 @@
-This wiki page describes the architecture for Iteration 2 of the SCOOP project. 
+This wiki page describes the architecture for Iteration 3 of the SCOOP project. 
 
 _This needs to be updated for IT3_
 
