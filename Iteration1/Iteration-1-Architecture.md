@@ -42,6 +42,87 @@ We will attempt to stay true to the MVC design. Velocity based templating requir
 
 In order for hQuery to handle incoming E2E documents, its import library Health Data Standards had to be updated. We created a new E2E section of the import code and modeled it as closely as possible to the existing C32 importer code as that both E2E and C32 are both CDA documents and share similar document design. Updating this library alone would be sufficient enough to populate its database with the required information.
 
+**Query Design**
+
+Since hQuery follows the map-reduce paradigm for gathering and returning results, we will also be mapping and reducing with design.
+
+_Map_
+
+The goal here is to emit every result in which there is a patient that is over a specified age limit, drug limit during a specified date in time. This is done by checking if the specified time is between the start and end date for each drug. If it is, and there are more of these drugs for one patient than the specified drug limit, and the patient is older than the age limit, we expect to have this patient be mapped in the results.
+
+To deal with the potential overcounting of drugs, for each patient we store an array of all drug codes (in this case DIN numbers) that are encountered. Should we encounter the same exact drug again within our search, it will skip over that when adding together the total amount of current active drugs a patient has. Below is the Javascript query for the map phase used in hQuery.
+
+    function map(patient) {
+      var ageLimit = 65;
+      var drugLimit = 5;
+      var time = new Date();
+
+      var drugList = patient.medications();
+      var currentDrugs = findCurrentDrugs(drugList, time);
+
+      emit('total_population', 1);
+      if (patient.age(time) > ageLimit) {
+        emit('sampled_number', 1);
+
+        // Adds patient to count if over ageLimit & over drugLimit
+        if (currentDrugs > drugLimit) {
+          emit('polypharmacy_number', 1);
+        }
+      }
+    }
+
+    // Returns count of "active" drugs that are between start & end date
+    // Also checks for the same "active" drug and doesn't overcount
+    function findCurrentDrugs(drugs, time) {
+      var now = time.getTime();
+      var count = 0;
+      var seenDrugs = [];
+
+      for(var i = 0; i < drugs.length; i++) {
+        var repeat = false;
+        var drugStart = drugs[i].indicateMedicationStart().getTime();
+        var drugEnd = drugs[i].indicateMedicationStop().getTime();
+
+        // Check if drug is within the right time
+        if(drugEnd >= now && drugStart <= now) {
+          // Check if this entry is a repeat of same drug (codesystem agnostic)
+          var codes = drugs[i].medicationInformation().codedProduct();
+
+          for (var j = 0; j < codes.length; j++) {
+            var code = codes[j].code();
+
+            if(seenDrugs.indexOf(code) == -1) {
+              seenDrugs.push(code);
+            }
+            else {
+              repeat = true;
+            }
+          }
+
+          // Increment count if not a repeat
+          if(!repeat) {
+            count++;
+          }
+        }
+      }
+      
+      return count;
+    }
+
+_Reduce_
+
+The goal here is to gather all the emitted data from the map phase and sum them together in each respective category to yield a useful answer to the researcher. This is done with a straight-forward summation function. Below is the Javascript query for the reduce phase used in hQuery.
+
+    function reduce(key, values) {
+      var result = 0;
+
+      while (values.hasNext()) {
+        result += values.next();
+      }
+
+      return result;
+    }
+
 ## Data View
 **Introduction to E2E**
 E2E, or EMR to EMR, is a CDA specification being developed by BC's PITO organization. Its main purpose is to create a standard in which EMR data can be transmitted to other Canadian EMRs in a standardized way.
