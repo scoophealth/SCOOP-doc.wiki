@@ -27,7 +27,7 @@ There are a number of architectural changes planned for this iteration of SCOOP.
 ## Constraints
 **Privacy** Individual information never leaves the practice. Early feedback from discussions with the faculty physicians UBC highlighted their stewardship of patient information as a serious matter. There’s a genuine concern that anonymous data collected may be used for unintended research purposes in the future. Several are concerned by the risks of data aggregation, even when the data is de-identified.
 
-**Open Source** As SCOOP development is sponsered with public funds it will be released as open source for any one to use. In addition, SCOOP will only rely on free, open source components so that its use is accessible to any individual/group.
+**Open Source** As SCOOP development is sponsored with public funds it will be released as open source for any one to use. In addition, SCOOP will only rely on free, open source components so that its use is accessible to any individual/group.
 
 **OSCAR** In addition to being open source, OSCAR is the EMR used by many faculty physicians at UBC. A few of these faculty members will the initial SCOOP users. For this reason, OSCAR will be the first supported EMR.
 
@@ -38,12 +38,18 @@ There are a number of architectural changes planned for this iteration of SCOOP.
 
 We will attempt to stay true to the MVC design. Velocity based templating requires both a template and a data model. We have opted to make the Patient object draw on all the pre-existing DAOs and models and have Patient group up the relevant fields for easy velocity access. Most of the heavy code work will be found in E2EVelocityExport.java and DemographicExportAction4.java acts as the Event Handler and file management for the export function.
 
-*Placeholder* **Software design for new hquery enhancements**
+**Software design for new hQuery enhancements**
+
+In order for hQuery to handle incoming E2E documents, its import library Health Data Standards had to be updated. We created a new E2E section of the import code and modeled it as closely as possible to the existing C32 importer code as that both E2E and C32 are both CDA documents and share similar document design. Updating this library alone would be sufficient enough to populate its database with the required information.
 
 ## Data View
-introduction to E2E
-Overview of E2E sections (including image)
-statement of scope of content for the iteration
+**Introduction to E2E**
+E2E, or EMR to EMR, is a CDA specification being developed by BC's PITO organization. Its main purpose is to create a standard in which EMR data can be transmitted to other Canadian EMRs in a standardized way.
+
+**Overview of E2E sections** (including image)
+
+**Scope of content for Iteration 1**
+In order to sufficiently answer our polypharmacy question, we would require demographic information such as name and age of birth, as well as all current medication data. The medication data required would be when it was prescribed, how long its duration is, and what drug it is. Information such as the name and what type of drug would only be used for differentiating between records and to prevent overcounting and would not be a factor in the results of the query.
 
 ## Technology Selection
 
@@ -62,4 +68,4 @@ statement of scope of content for the iteration
 **SCOOP Hub** This is the application that the researcher uses to ask a "question" of the Research Network. This includes features for query management, policy enforcement, privacy management, and security. Currently, hQuery composer is the only software system in the hub - but more design and enhancements are needed.
 
 
-- libraries: template
+- Libraries: template
