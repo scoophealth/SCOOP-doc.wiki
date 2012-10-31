@@ -18,14 +18,14 @@ Functional Requirements
 Non-functional Requirements
 ------------
 1. Export format is HL7 CDA standard-based, specifically the "E2E" format created by the BC Physician Information Technology Office program.
-2. For this iteration, E2E content sections must include individual demographics (gender, birthdate) plus coded medication data.
+2. For this iteration, E2E content sections must include individual demographics (gender, birthdate) plus coded medication data (drug, and drug class).
 3. Export must perform in a timely manner - while a user waits (10 minutes)
 4. Export feature saves summary document(s) in a folder on the same workstation that the user initiated the request from.
 5. Export format is customizable for users that adopt a different document standard.
 
 Mirth Component Requirements
 =============
-Mirth is the middleware component that loads the patient summary documents into the hQuery gateway. See [[IT1 Architecture | Iteration-1-Architecture]] for more details.
+Mirth is the middleware component that loads the patient summary documents into the hQuery gateway. See [[IT3 Architecture | Iteration-3-Architecture]] for more details.
 
 Assumption that this project will not implement new features (but may contribute minor bug fixes as needed). But because Mirth is a multipurpose tool, functional requirements are included to ensure that it supports SCOOP needs.
 
@@ -56,7 +56,7 @@ Functional requirements
 
 Non-functional Requirements
 ----------
-1. component can accept calls as fast as Mirth can send them without any degradation in reliability.
+1. Component can accept calls as fast as Mirth can send them without any degradation in reliability.
 
 hQuery Gateway Component Requirements
 ============
