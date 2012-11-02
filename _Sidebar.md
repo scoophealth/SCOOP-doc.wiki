@@ -1,9 +1,9 @@
 ## Current Iteration: 3
 - [[Iteration Overview|Iteration-3]]
 - Feature List
-- Architecture
-- Requirements
-- Test Plan
+- [[Architecture|Iteration-3-Architecture]]
+- [[Requirements|Iteration-3-Requirements]]
+- [[Test Plan|Iteration-3-Test-Plan]]
 
 ## General Topics
 - [[SCOOP Overall Design|SCOOP Design]]

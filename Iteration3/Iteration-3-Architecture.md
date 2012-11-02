@@ -1,10 +1,8 @@
-This wiki page describes the architecture for Iteration 3 of the SCOOP project. 
-
-_This needs to be updated for IT3_
+This wiki page describes the architecture for Iteration 3 of the SCOOP project.
 
 ## Context
 
-The architecture context is basically the same as the previous iteration; however, we are looking at how to enrich the medication data in order to answer this iteration's question..
+The architecture context is basically the same as the previous iteration; however, we are looking at enriching the EMR exporter to contribute back to the community.
 
 [[/iteration1/images/architecture/IT1-Context.png]]
 
@@ -22,7 +20,7 @@ There are a number of architectural changes planned for this iteration of SCOOP.
 
 **2. The middleware (Mirth)** will play a much smaller role in this design. It will simply transfer individual summary documents between the EMR and the hQuery Gateway. It will not perform any aggregation or transformation.
 
-**3. hQuery Gateway** will be enhanced to support the enrichment of patient summary data. Specifically, we will be adding the ability to classify medications by ATC code. This will be serving as a model for use of future mappings / classification / terminology services.
+**3. hQuery Hub** will be investigated as to how we can extend the reporting functionality of the resultant queries. This will allow for future iterations to have a more meaningful result for the researcher by providing a better view of the information.
 
 ## Constraints
 **Privacy** Individual information never leaves the practice. Early feedback from discussions with the faculty physicians UBC highlighted their stewardship of patient information as a serious matter. There’s a genuine concern that anonymous data collected may be used for unintended research purposes in the future. Several are concerned by the risks of data aggregation, even when the data is de-identified.
@@ -40,23 +38,19 @@ We will attempt to stay true to the MVC design. Velocity based templating requir
 
 **Software design for new hQuery enhancements**
 
-As that Iteration 1 already added E2E document support, adding support for ATC codes into the E2E specification only required verifying that the E2E specification supported it, updating the export template, and updating hQuery's importer to handle incoming ATC codes. The data structure within hQuery's database already supports multiple drug codes so no modification is required there.
+As we are not changing our question, the hQuery tool remains the same as the previous iteration.
 
 **Query Design**
 
-Since hQuery follows the map-reduce paradigm for gathering and returning results, we will also be mapping and reducing with design.
+Since hQuery follows the map-reduce paradigm for gathering and returning results, we will also be using a mapping and reducing design.
 
 _Map_
 
-The goal here is to emit every drug's class. To do that, it will check each patient's record for recorded medications, and emit the drug's class in ATC format. Below is the Javascript query for the map phase used in hQuery.
-
-    Insert code here
+As we are not changing our question, our map function remains the same as the previous iteration.
 
 _Reduce_
 
-The goal here is to gather all the emitted data from the map phase and sum them together in each respective category to yield a useful answer to the researcher. This is done with a straight-forward summation function. Below is the Javascript query for the reduce phase used in hQuery.
-
-    Insert code here
+As we are not changing our question, our reduce function remains the same as the previous iteration.
 
 ## Data View
 **Introduction to E2E**
@@ -64,8 +58,8 @@ E2E, or EMR to EMR, is a CDA specification being developed by BC's PITO organiza
 
 **Overview of E2E sections** (including image)
 
-**Scope of content for Iteration 2**
-In order to sufficiently answer our question, we would require demographic information such as name and age of birth, as well as all current medication data. The medication data required would be when it was prescribed, how long its duration is, and what drug it is as well as its class. The only information being directly used in the query would be the drug's class information. All other data fields are not used explicitly to answer the query but are there to support previous iterations.
+**Scope of content for Iteration 3**
+In order to sufficiently return value back to the OSCAR community, we need to implement a minimally functional full E2E exporter. As such, our scope includes all sections and content that is defined as required by the E2E specification.
 
 ## Technology Selection
 
