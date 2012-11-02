@@ -1,14 +1,19 @@
-# Iteration 3 - Labs Glorious Labs
+# Iteration 3 - Enhancing Exporting & Exploring Reporting
 
 ## Question(s) Being Answered:
 
-> What is the rate of monitoring for metabolic complications for those patients on atypical antipsychotics in the network? Specifically, we will be answering:
-> What is the prevalence of patients on olanzapine who have had a fasting glucose test in the last year.
-> What is the prevalence of patients on olanzapine who have had a fasting cholesterol test in the last year.
+As that this iteration is intended to expand the functionality of the E2E Exporter in OSCAR as well as exploring various methods of reporting data, there is no new "question" being asked in this iteration.
+
+## Purpose:
+
+- To complete the minimum E2E export feature in OSCAR
+  - We want to accelerate the development of the E2E Export feature in order to contribute our changes back to the OSCAR community.
+- To assess ways of enhancing the range and UX of reporting in the Hub
+  - We want to research what is out there in terms of restful interfaces vs frameworks that we could embed into hQuery
 
 ## Rationale:
 
-This iteration is about getting SCOOP to import laboratory results data from the EMR. On one hand lab data is easy to handle: results are typically quite structured with values, units, normal ranges, etc all coming from the laboratory equipment; LOINC is well defined; and the information is all point in time observations. On the other hand, laboratory results are complex: there are multiple laboratories providing results and there are a lot of similar results with different codes depending on the specific source system (e.g. there are multiple a1c tests with different codes beccause they use different machines / reagents). To be clinically meaningful, SCOOP will need compare potentially similar tests. By focusing this iteration solely on adding labs, we add a useful chunk of functionality.
+By focusing this iteration mainly on enhancing the exporter, we add a useful chunk of functionality as well as open up future questions and resources we can draw on for future iterations. As well, by exploring the options we have for parsing the query responses and displaying them in a more human interpretable format, we can add functionality into the system as well as allow for richer queries.
 
 ## Features:
 

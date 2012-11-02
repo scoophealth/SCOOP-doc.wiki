@@ -1,9 +1,9 @@
-## Current Iteration: 2
-- [[Iteration Overview|Iteration-2]]
-- [[Feature List|Iteration-2-Feature-List]]
-- [[Architecture|Iteration-2-Architecture]]
-- [[Requirements|Iteration-2-Requirements]]
-- [[Test Plan|Iteration-2-Test-Plan]]
+## Current Iteration: 3
+- [[Iteration Overview|Iteration-3]]
+- Feature List
+- Architecture
+- Requirements
+- Test Plan
 
 ## General Topics
 - [[SCOOP Overall Design|SCOOP Design]]
@@ -19,6 +19,13 @@
 - [[Gateway & Hub Setup|Gateway-Hub-Setup]]
 
 ---
+## Previous Iteration: 2
+- [[Iteration Overview|Iteration-2]]
+- [[Feature List|Iteration-2-Feature-List]]
+- [[Architecture|Iteration-2-Architecture]]
+- [[Requirements|Iteration-2-Requirements]]
+- [[Test Plan|Iteration-2-Test-Plan]]
+
 ## Previous Iteration: 1
 - [[Iteration Overview|Iteration-1]]
 - [[Feature List|Iteration-1-Feature-List]]
