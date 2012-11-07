@@ -2,12 +2,12 @@
 
 ## Question(s) Being Answered:
 
-As that this iteration is intended to expand the functionality of the E2E Exporter in OSCAR as well as exploring various methods of reporting data, there is no new "question" being asked in this iteration.
+This iteration is intended to expand the functionality of the E2E Exporter in OSCAR and explore various methods of reporting data. There is no new "question" being asked in this iteration.
 
 ## Purpose:
 
 - To complete the minimum E2E export feature in OSCAR
-  - We want to accelerate the development of the E2E Export feature in order to contribute our changes back to the OSCAR community.
+  - We want to accelerate the development of the E2E Export feature in order to contribute our changes back to the OSCAR community and increase our hands-on knowledge on the breadth of the specification.
 - To assess ways of enhancing the range and UX of reporting in the Hub
   - We want to research what is out there in terms of restful interfaces vs frameworks that we could embed into hQuery
 
