@@ -1,20 +1,24 @@
-Written by Jeremy Ho. Last edited: 10/10/2012
+Written by Jeremy Ho. Last edited: 1/22/2013
 
-This setup guide creates an Ubuntu 10.04.4 LTS Virtual Machine with the latest development snapshot of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
+This setup guide creates an Ubuntu 12.04.1 LTS Virtual Machine with the RELEASE 12.1 version of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
 In order to be successful with this guide, it is assumed that you are comfortable working with Linux, the command line, and text editor. Any text that appears inside a lightly colored box is a command that needs to be executed in the terminal. Remember that although copy is Ctrl+C, to paste in the terminal (at least for Ubuntu) you need to do Shift+Ctrl+V in order to paste. Anything that is in italics is an installation related note, and anything that is in an indented bullet is a comment.
 
+Also note that at the time of writing, the 4.2.7 guide no longer exists, but most of the relevant installation material exists on this page already.
+
 # Environment Setup
 
-Download and install VirtualBox 4.1.18-78361 from [virtualbox.org](https://www.virtualbox.org/wiki/Downloads)
+Download and install VirtualBox from [virtualbox.org](https://www.virtualbox.org/wiki/Downloads)
 
 Create a new Virtual Machine and set Virtual Machine to 2GB RAM, 200GB HD.
 * Select the VDMK format if you think you may transfer this VM to VMWare down the road. Otherwise the VDI format works as well.
 
-Download and install the Ubuntu 10.04.4 LTS x64 Desktop Operating System.
-* You can get the iso from [releases.ubuntu.com/lucid/](http://releases.ubuntu.com/lucid/ubuntu-10.04.4-desktop-amd64.iso). Select the ubuntu-10.04.4-desktop-amd64.iso image from their site.
+Download and install the Ubuntu 12.04.1 LTS x64 Desktop Operating System.
+* You can get the iso from [releases.ubuntu.com/12.04.1/](http://releases.ubuntu.com/12.04.1/ubuntu-12.04.1-desktop-amd64.iso). Select the ubuntu-12.04.1-desktop-amd64.iso image from their site.
 
 ### OSCAR Manual
+
+_Note:_ The 4.2.7 page no longer exists at time of writing.
 
 Go to [oscarmanual.org](http://www.oscarmanual.org/) and click on "OSCAR EMR version 12". Under "Table of Content", Click on "4.0 Developers Only". Click on "4.2 Installation 11/12". Under "Title", Click on "4.2.7 Building Oscar 12 from Source".
 
@@ -22,7 +26,7 @@ Direct Link:	[http://www.oscarmanual.org/oscar_emr_12/developers/installation/ba
 
 # Infrastructure Installation
 
-### Oracle Java 6
+### Oracle Java 6/7
 
 Since OSCAR and Tomcat are built on Java, we require the Java JDK.
 
@@ -30,15 +34,31 @@ _Note: We want to have the Java JDK released by Oracle, not the OpenJDK version.
 
 _Note 2: If this section's installation procedure does not work, refer to the Alternative Oracle JDK Installation Notes.
 
-`cd ~`
+Add an external repository to Ubuntu
 
-`wget https://github.com/flexiondotorg/oab-java6/raw/master/oab-java.sh -O oab-java6.sh`
+`sudo add-apt-repository ppa:webupd8team/java`
 
-`chmod +x oab-java6.sh`
+`sudo apt-get update`
 
-`sudo ./oab-java6.sh`
+Install Oracle Java 7 (or 6 - just change the number)
 
-`sudo apt-get update && sudo apt-get install sun-java6-jdk`
+`sudo apt-get install oracle-jdk7-installer`
+
+Verify that Java is installed correctly
+
+`update-alternatives -display java`
+
+`java -version`
+
+`javac -version`
+
+Add JAVA_HOME to your environment
+
+`sudo vi /etc/environment`
+
+Append this line to the end of the file and save:
+
+`JAVA_HOME=/usr/lib/jvm/java-7-oracle`
 
 ### Supporting Packages
 
@@ -72,11 +92,10 @@ _Note: 'vi' is a classic unix editor. If you don't like using that, you may use 
 
 Append the following lines to the file:
 
-    JAVA_HOME="/usr/lib/jvm/jdk1.6.0_35"  
     CATALINA_HOME="/usr/share/tomcat6"  
     CATALINA_BASE="/var/lib/tomcat6"  
     ANT_HOME="/usr/share/ant"  
-    export JAVA_HOME CATALINA_HOME CATALINA_BASE ANT_HOME
+    export CATALINA_HOME CATALINA_BASE ANT_HOME
 
 Afterwards, to update your current terminal session with these new environment variables, have it reread that file with source.
 
@@ -165,7 +184,19 @@ If you did not use Eclipse or an alternative IDE to checkout the master branch o
 
 `cd ~/workspace`
 
-`git clone git://oscarmcmaster.git.sourceforge.net/gitroot/oscarmcmaster/oscar`
+Depending on where you want to get the OSCAR source from, you have a few options. Sourceforge is static and easy to access, but is only recommended if you are deploying.
+
+`git clone -b RELEASE_12_1 git://oscarmcmaster.git.sourceforge.net/gitroot/oscarmcmaster/oscar`
+
+An alternative is to clone OSCAR from the SCOOP github repository which is closely synced with the gerrit repository and has some features SCOOP is working on.
+
+`git clone -b e2e-exporter git@github.com:scoophealth/oscar.git`
+
+Or you may refer to the Eclipse instructions on how to create your own gerrit account and access the official source code directly.
+
+`git clone -b RELEASE_12_1 ssh://xxxx@source.oscartools.org:29418/oscar`
+
+xxxx is your Gerrit username.
 
 # Compile & Deploy OSCAR to Tomcat
 
