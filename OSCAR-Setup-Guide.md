@@ -1,10 +1,24 @@
-Written by Jeremy Ho. Last edited: 1/22/2013
+Written by Jeremy Ho. Last edited: 1/23/2013
 
 This setup guide creates an Ubuntu 12.04.1 LTS Virtual Machine with the RELEASE 12.1 version of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
 In order to be successful with this guide, it is assumed that you are comfortable working with Linux, the command line, and text editor. Any text that appears inside a lightly colored box is a command that needs to be executed in the terminal. Remember that although copy is Ctrl+C, to paste in the terminal (at least for Ubuntu) you need to do Shift+Ctrl+V in order to paste. Anything that is in italics is an installation related note, and anything that is in an indented bullet is a comment.
 
 Also note that at the time of writing, the 4.2.7 guide no longer exists, but most of the relevant installation material exists on this page already.
+
+# Major Software Packages & Versions
+
+At the time of writing, these are the software versions we are currently using and know should work.
+
+* Ubuntu 12.04.1 LTS x64
+* VirtualBox 4.2.6 r82870
+* OSCAR EMR Release 12.1
+* Sun/Oracle Java 6 r38 (Java 7 is not fully supported yet)
+* Tomcat 6
+* MySQL 5.5.29
+* Maven 3.0.4 (Maven 2.x may encounter bugs)
+* Git 1.7.9.5
+* Eclipse Juno
 
 # Environment Setup
 
@@ -34,8 +48,6 @@ _Note: We want to have the Java JDK released by Oracle, not the OpenJDK version.
 
 _Note 2: If this section's installation procedure does not work, refer to the Alternative Oracle JDK Installation Notes.
 
-**Java 6**
-
 `cd ~`
 
 `wget https://github.com/flexiondotorg/oab-java6/raw/master/oab-java.sh -O oab-java6.sh`
@@ -45,34 +57,6 @@ _Note 2: If this section's installation procedure does not work, refer to the Al
 `sudo ./oab-java6.sh`
 
 `sudo apt-get update && sudo apt-get install sun-java6-jdk`
-
-**Java 7**
-
-Add an external repository to Ubuntu
-
-`sudo add-apt-repository ppa:webupd8team/java`
-
-`sudo apt-get update`
-
-Install Oracle Java 7 (or 6 - just change the number)
-
-`sudo apt-get install oracle-jdk7-installer`
-
-Verify that Java is installed correctly
-
-`update-alternatives -display java`
-
-`java -version`
-
-`javac -version`
-
-Add JAVA_HOME to your environment
-
-`sudo vi /etc/environment`
-
-Append this line to the end of the file and save:
-
-`JAVA_HOME=/usr/lib/jvm/java-7-oracle`
 
 ### Supporting Packages
 
@@ -84,7 +68,7 @@ OSCAR's web interface depends on [Tomcat](http://tomcat.apache.org/), the compil
 
 `sudo apt-get install tomcat6`
 
-`sudo apt-get install maven2`
+`sudo apt-get install maven`
 
 `sudo apt-get install git-core`
 
@@ -92,28 +76,34 @@ If you wish to use the Eclipse IDE, do the following optional command.
 
 _Optional:_ `sudo apt-get install eclipse`
 
-Afterwards, restart your Virtual Machine
-
-`sudo shutdown -r now`
-
 ### Configuring Packages
 
 For OSCAR to work correctly, we need to set a few environment variables.
 
 _Note: 'vi' is a classic unix editor. If you don't like using that, you may use alternatives such as 'nano' if you are in a terminal environment, or 'gedit' if you are using a GUI. If using an alternative editor, replace 'vi' with your alternate text editor in the commands._
 
-`sudo vi /etc/profile`
+`sudo vi /etc/environment`
 
 Append the following lines to the file:
 
+    JAVA_HOME=/usr/lib/jvm/java-6-sun  
     CATALINA_HOME="/usr/share/tomcat6"  
     CATALINA_BASE="/var/lib/tomcat6"  
-    ANT_HOME="/usr/share/ant"  
-    export CATALINA_HOME CATALINA_BASE ANT_HOME
+    ANT_HOME="/usr/share/ant"
 
-Afterwards, to update your current terminal session with these new environment variables, have it reread that file with source.
+Because of the order in which we installed the packages, it is likely that Ubuntu has changed the default Java from our manually installed Oracle version back to the OpenJDK version. To correct that, we do the following:
 
-`source /etc/profile`
+`sudo update-alternatives --config java`
+
+`sudo update-alternatives --config javac`
+
+`sudo update-alternatives --config javaws`
+
+In all 3 of the above, select the "java-6-sun" option if applicable.
+
+Afterwards, restart your Virtual Machine
+
+`sudo shutdown -r now`
 
 # Development Environment Setup
 
@@ -194,7 +184,7 @@ Direct Link:	http://www.oscarmanual.org/oscar_emr_12/developers/installation/bas
 
 If you did not use Eclipse or an alternative IDE to checkout the master branch of OSCAR, do the following commands to get a copy of OSCAR's source code:
 
-`mkdir -p ~/workspace/oscar`
+`mkdir ~/workspace`
 
 `cd ~/workspace`
 
@@ -202,11 +192,15 @@ Depending on where you want to get the OSCAR source from, you have a few options
 
 `git clone -b RELEASE_12_1 git://oscarmcmaster.git.sourceforge.net/gitroot/oscarmcmaster/oscar`
 
-An alternative is to clone OSCAR from the SCOOP github repository which is closely synced with the gerrit repository and has some features SCOOP is working on.
+An alternative is to clone OSCAR from the SCOOP github repository which is closely synced with the gerrit repository and has some features SCOOP is working on. Be sure to have set up an ssh_id key before proceeding for this option.
 
 `git clone -b e2e-exporter git@github.com:scoophealth/oscar.git`
 
-Or you may refer to the Eclipse instructions on how to create your own gerrit account and access the official source code directly.
+If you just want read-only access to the SCOOP github repository version, use the following.
+
+`git clone -b e2e-exporter git://github.com/scoophealth/oscar.git`
+
+Or you may refer to the Eclipse instructions on how to create your own gerrit account and access the official source code directly. Be sure to have set up an ssh_id key before proceeding for this option.
 
 `git clone -b RELEASE_12_1 ssh://xxxx@source.oscartools.org:29418/oscar`
 
@@ -230,31 +224,31 @@ _Note: If you are using Eclipse, then click Window > Preferences > Java > Build 
 
 After a successful compilation, we deploy OSCAR by copying the generated war file into Tomcat's directory.
 
-`sudo cp $HOME/workspace/oscar/target/*.war $CATALINA_BASE/webapps/oscar12.war`
+`sudo cp ~/workspace/oscar/target/*.war $CATALINA_BASE/webapps/oscar12.war`
 
 Then we need to get the OSCAR documents checked out, compiled, and deployed to Tomcat.
 
-`cd $HOME/workspace/`
+`cd ~/workspace/`
 
 `git clone git://oscarmcmaster.git.sourceforge.net/gitroot/oscarmcmaster/oscar_documents`
 
-`cd $HOME/workspace/oscar_douments`
+`cd ~/workspace/oscar_douments`
 
 `mvn -Dmaven.test.skip=true clean package`
 
-`sudo cp $HOME/workspace/oscar_documents/target/*.war $CATALINA_BASE/webapps/OscarDocument.war`
+`sudo cp ~/workspace/oscar_documents/target/*.war $CATALINA_BASE/webapps/OscarDocument.war`
 
 Afterwards, we will set up the database that OSCAR will use.
 
-`cd $HOME/workspace/oscar/database/mysql`
+`cd ~/workspace/oscar/database/mysql`
 
 Replace "xxxx" with the password you set up originally in MySQL.
 
-`./createdatabase_bc.sh root xxxx oscar_12`
+`./createdatabase_bc.sh root xxxx oscar_12_1`
 
 Then the OSCAR environment needs to be set up in Tomcat
 
-`sudo cp $HOME/workspace/oscar/src/main/resources/oscar_mcmaster.properties $CATALINA_HOME/oscar12.properties`
+`sudo cp ~/workspace/oscar/src/main/resources/oscar_mcmaster.properties $CATALINA_HOME/oscar12.properties`
 
 `sudo vi $CATALINA_HOME/oscar12.properties`
 
@@ -262,12 +256,12 @@ Search for, uncomment and edit the values to the following:
 
 > CASEMANAGEMENT=all  
 > DOCUMENT_DIR = /var/lib/tomcat6/webapps/OscarDocument/oscar_mcmaster/document/  
-> eform_image = /var/lib/tomcat6/webapps/OscarDocument/oscar_mcmaster/eform/images
+> eform_image = /var/lib/tomcat6/webapps/OscarDocument/oscar_mcmaster/eform/images  
 > TMP_DIR: /var/lib/tomcat6/webapps/OscarDocument/oscar_mcmaster/export/
 
 For BC users edit the following. Once again, replace xxxx with your own defined password:
 
-> db_name = oscar_12  
+> db_name = oscar_12_1  
 > db_password=xxxx  
 > visitlocation = 00|VANCOUVER  
 > dataCenterId = 00000  
@@ -289,13 +283,13 @@ Find the following section and configure/edit to match what is below:
 
 We then need to tweak the MySQL server
 
-`cd $HOME/workspace/oscar/database/mysql`
+`cd ~/workspace/oscar/database/mysql`
 
 `java -cp .:$CATALINA_BASE/webapps/oscar12/WEB-INF/lib/mysql-connector-java-3.0.11.jar importCasemgmt $CATALINA_HOME/oscar12.properties`
 
 Remember to change "xxxx" to your own password.
 
-`mysql -uroot -pxxxx oscar_12`
+`mysql -uroot -pxxxx oscar_12_1`
 
 `mysql> insert into issue (code,description,role,update_date,sortOrderId) select icd9.icd9, icd9.description, "doctor", now(), '0' from icd9;`
 
@@ -352,7 +346,9 @@ Then click on Pref and then "Set To Use Rx3" and check it in and apply.
 
 _Note: Remember to update your login credentials as they will expire in a month!_
 
-_Note 2: At this point, you are done installing and setting up OSCAR. The following sections are supplemental addenums that may be helpful.
+_Note 2_: At this point, you are done installing and setting up OSCAR. The following sections are supplemental addendum that may be helpful.
+
+***
 
 # Remote Deployment
 
@@ -398,7 +394,9 @@ Should you wish to secure the OSCAR installation, refer to: http://www.oscarmanu
 
 # Alternative Oracle JDK Installation Notes
 
-Go to [http://www.oracle.com/technetwork/java/javase/downloads/index.html](http://www.oracle.com/technetwork/java/javase/downloads/index.html) and select Java SE 6 Update 33 JDK. Click its download button. Accept the license, and download the "jdk-6u33-linux-x64.bin".
+**Manual Install**
+
+Go to [http://www.oracle.com/technetwork/java/javase/downloads/index.html](http://www.oracle.com/technetwork/java/javase/downloads/index.html) and select Java SE 6 Update 38 JDK. Click its download button. Accept the license, and download the "jdk-6u38-linux-x64.bin".
 
 _Note: these files will be in the format [java-version]-x64.bin. Select the newer versions should they exist._
 
@@ -406,19 +404,19 @@ We then install the Oracle JDK
 
 `cd ~/Downloads`
 
-`chmod a+x jdk-6u35-linux-x64.bin`
+`chmod a+x jdk-6u38-linux-x64.bin`
 
 `sudo mkdir /usr/lib/jvm`
 
-`sudo mv jdk-6u35-linux-x64.bin /usr/lib/jvm/jdk-6u35-linux-x64.bin`
+`sudo mv jdk-6u38-linux-x64.bin /usr/lib/jvm/jdk-6u38-linux-x64.bin`
 
 `cd /usr/lib/jvm`
 
-`sudo ./jdk-6u35-linux-x64.bin`
+`sudo ./jdk-6u38-linux-x64.bin`
 
 After it installs, remove the installer package.
 
-`sudo rm jdk-6u35-linux-x64.bin`
+`sudo rm jdk-6u38-linux-x64.bin`
 
 Afterwards, we need to let Ubuntu know that we are using this version of Java.
 
@@ -426,16 +424,46 @@ The following lets Ubuntu know of the existence of this Java installation.
 
 `cd ~`
 
-`sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.6.0_35/bin/java" 1`
+`sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.6.0_38/bin/java" 1`
 
-`sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.6.0_35/bin/javac" 1`
+`sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.6.0_38/bin/javac" 1`
 
-`sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/usr/lib/jvm/jdk1.6.0_35/bin/javaws" 1`
+`sudo update-alternatives --install "/usr/bin/javaws" "javaws" "/usr/lib/jvm/jdk1.6.0_38/bin/javaws" 1`
 
-After that is done, make sure Ubuntu knows which Java installation you want to use as default. Select the "jdk1.6.0_33" version that you installed in the menu that appears.
+After that is done, make sure Ubuntu knows which Java installation you want to use as default. Select the "jdk1.6.0_38" version that you installed in the menu that appears.
 
 `sudo update-alternatives --config java`
 
 `sudo update-alternatives --config javac`
 
 `sudo update-alternatives --config javaws`
+
+**Java 7**
+
+_Note_: Should OSCAR move over to Java 7, these instructions will become relevant.
+
+Add an external repository to Ubuntu
+
+`sudo add-apt-repository ppa:webupd8team/java`
+
+`sudo apt-get update`
+
+Install Oracle Java 7
+
+`sudo apt-get install oracle-jdk7-installer`
+
+Verify that Java is installed correctly
+
+`update-alternatives -display java`
+
+`java -version`
+
+`javac -version`
+
+Add JAVA_HOME to your environment
+
+`sudo vi /etc/environment`
+
+Append this line to the end of the file and save:
+
+`JAVA_HOME=/usr/lib/jvm/java-7-oracle`
