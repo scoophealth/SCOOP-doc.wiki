@@ -3,7 +3,7 @@
 - Feature List
 - [[Architecture|Iteration-3-Architecture]]
 - [[Requirements|Iteration-3-Requirements]]
-- [[Test Plan|Iteration-3-Test-Plan]]
+- [[Test Specification|Iteration-3-Test-Specification]]
 
 ## General Topics
 - [[SCOOP Overall Design|SCOOP Design]]
