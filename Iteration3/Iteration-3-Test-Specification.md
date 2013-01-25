@@ -38,7 +38,7 @@ See [this article for more explanation](http://www.easterbrook.ca/steve/?p=2030)
 
 #### Verification ####
 
-* _Oscar F1_
+* __Oscar F1__
 	1. Testing
 * _Oscar F2_
 * _Oscar NF1_
