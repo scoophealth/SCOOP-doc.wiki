@@ -24,8 +24,8 @@ Major Constraints
 Test Plan
 =========
 Testing is outlined in accordance with the [[requirements|Iteration-3-Requirements]]. Testing is oriented by two different kinds of analysis:
-# Validation - Are we building the right system? Validation is concerned with checking that the system will meet the customer’s actual needs. 
-# Verification - Are we building the system right? Verification is concerned with whether the system is well-engineered, error-free, and so on.
+* Validation - Are we building the right system? Validation is concerned with checking that the system will meet the customer’s actual needs. 
+* Verification - Are we building the system right? Verification is concerned with whether the system is well-engineered, error-free, and so on.
 
 "Verification will help to determine whether the software is of high quality, but it will not ensure that the system is useful."
 
