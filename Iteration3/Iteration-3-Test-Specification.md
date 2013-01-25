@@ -39,7 +39,7 @@ See [this article for more explanation](http://www.easterbrook.ca/steve/?p=2030)
 #### Verification ####
 
 * _Oscar F1_
-** Testing format
+	1. Testing
 * _Oscar F2_
 * _Oscar NF1_
 * _Oscar NF2_
