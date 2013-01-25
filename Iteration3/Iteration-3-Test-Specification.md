@@ -2,20 +2,19 @@ This wiki page covers the outline of how the system and components for SCOOP Ite
 
 Introduction
 --------
-This project supports practitioners and groups of practitioners to engage in reflective practice. it does so by leveraging the use of standardized EMR data across multiple practices while the patient data stays in the control of the practice. A secure network hub can ask questions of the practices with sufficient rigor to support quality improvement and research.
+See the [[SCOOP Overview|SCOOP-Design]] for an introduction to the project. Further matierial can be found on the [project website](http://scoop.leadlab.ca/scoop-overview).
 
-This project will develop the infrastructure needed for networking EMR practices together to robustly answer a range of clinical questions without data leaving the control of the provider.
+Specifically this iteration is focus on enhancing an EMR (OSCAR) to better support interaction with an EMR adapter.
 
 ### Goals and Objectives ###
 
-* Reusable set of components that can be used to connect EMR practices into a question answering network.
-* Infrastructure can support multiple sub-networks asking different questions.
-* Infrastructure will work with existing standards.
-* Infrastructure will be secure and trustworthy.
+Overall project goals are outlined clearly on the [project website](http://scoop.leadlab.ca/scoop-overview).
+
+Objectives for this iteration are detailed in the [[Iteration 3 Requirements|Iteration-3-Requirements]].
 
 ### Statement of Scope ###
 
-The scope of iteration 3 is to add support in OSCAR for exporting template-based documents. This feature will be the primary target of testing activities outlined in this document.
+The scope of iteration 3 is to add support in OSCAR for exporting template-based documents. This feature will be the target of testing activities outlined in this document.
 
 ### Major Constraints ###
 
@@ -31,17 +30,32 @@ See [this article for more explanation](http://www.easterbrook.ca/steve/?p=2030)
 
 ### Software to be Tested ###
 
-OSCAR
+* OSCAR EMR
 
-#### Testing Strategy ####
+### Testing Strategy ###
 
 
-#### Verification - Unit Testing ####
 
-#### Verification - Integration Testing ####
+#### Verification ####
 
-#### Validation Testing ####
+* _Oscar F1_
+** Testing format
+* _Oscar F2_
+* _Oscar NF1_
+* _Oscar NF2_
+* _Oscar NF3_
+* _Oscar NF4_
+* _Oscar NF5_
 
+#### Validation ####
+
+* _Oscar F1_
+* _Oscar F2_
+* _Oscar NF1_
+* _Oscar NF2_
+* _Oscar NF3_
+* _Oscar NF4_
+* _Oscar NF5_
 
 Test Procedure
 --------------
