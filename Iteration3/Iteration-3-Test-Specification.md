@@ -39,24 +39,24 @@ See [this article for more explanation](http://www.easterbrook.ca/steve/?p=2030)
 #### Verification ####
 
 * __Oscar F1__
-	1. Automated Acceptance Test Framework (Selenium). Need to populate a test database - then export the e2e record for a specifed patient. The presence of an e2e file in a known location indicated the functional requirement is met. File should be removed at the end of the test. Test database should be purged at the end of the test.  
+	1. _Automated Acceptance Test Framework (Selenium)_. Need to populate a test database - then export the e2e record for a specifed patient. The presence of an e2e file in a known location indicated the functional requirement is met. File should be removed at the end of the test. Test database should be purged at the end of the test.  
 * __Oscar F2__
-	1. Automated Acceptance Test Framework (Selenium). Need to populate a test database - then export the e2e record for all patients. The presence of the correct number of e2e files in a known location indicates the functional requirement is met. Files should be removed at the end of the test. Test database should be purged at the end of the test.
+	1. _Automated Acceptance Test Framework (Selenium)_. Need to populate a test database - then export the e2e record for all patients. The presence of the correct number of e2e files in a known location indicates the functional requirement is met. Files should be removed at the end of the test. Test database should be purged at the end of the test.
 * __Oscar NF1__
-	1. Automated Unit Testing Framework (JUnit) / Automated Mocking Framework (Mockito)
+	1. _Automated Unit Testing Framework (JUnit) / Automated Mocking Framework (Mockito)_
 		* Ensure xml schema validation via boolean assertion
 		* Ensure schematron validation via boolean assertion
-	2. Manual Test Scenarios
+	2. _Manual Test Scenarios_
 		* Ensure more complex conformance conditions
 * __Oscar NF2__
 	* If NF1 is verified, meaning that E2E is fully-supported, then NF2 must be true as well. Meaning the document contains the minimum data in order to be considered xml valid.
 * __Oscar NF3__
-	1. Automated Unit Testing Framework (JUnit) / Automated Mocking Framework (Mockito). This is more of a constraint on Oscar F2(export all patients). Can use the unit testing framework to time the export - the have a boolean assertion to ensure it is less than the time limit.
+	1. _Automated Unit Testing Framework (JUnit) / Automated Mocking Framework (Mockito)_. This is more of a constraint on Oscar F2(export all patients). Can use the unit testing framework to time the export - the have a boolean assertion to ensure it is less than the time limit.
 		* Dependency on having sufficient number of test patients.
 * __Oscar NF4__
-	1. Manual Test Scenario.
+	1. _Manual Test Scenario_.
 * __Oscar NF5__
-	1. Manual Test Scenario. Could implement a template for the OntarioMD data portability spec - then compare the output from this feature to the output from the existing feature in Oscar.
+	1. _Manual Test Scenario_. Could implement a template for the OntarioMD data portability spec - then compare the output from this feature to the output from the existing feature in Oscar.
 
 #### Validation ####
 
@@ -64,13 +64,13 @@ This is somewhat subjective. High-level ideas for validation could include user 
 
 For non-functional requirements perhaps validation could be performed via code walk-throughs.
 
-* _Oscar F1_
-* _Oscar F2_
-* _Oscar NF1_
-* _Oscar NF2_
-* _Oscar NF3_
-* _Oscar NF4_
-* _Oscar NF5_
+* __Oscar F1__
+* __Oscar F2__
+* __Oscar NF1__
+* __Oscar NF2__
+* __Oscar NF3__
+* __Oscar NF4__
+* __Oscar NF5__
 
 Test Procedure
 --------------
