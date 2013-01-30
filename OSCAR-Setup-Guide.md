@@ -145,8 +145,6 @@ This will take a while and you can ignore the warnings from the compiler. Expect
 
 * In the event the build fails, make sure you are in the correct directory before Maven compiling. If Maven has attempted to compile already in the wrong directory, do `mvn clean` to clear the Maven repository before trying to recompile again.
 
-_Note: If you are using Eclipse, then click Window > Preferences > Java > Build Path > Classpath Variables > [New...] and add "M2_REPO" and "/home/ubuntu/.m2/repository" to the Classpath_
-
 After a successful compilation, we deploy OSCAR by copying the generated war file into Tomcat's directory.
 
 `sudo cp ~/workspace/oscar/target/*.war $CATALINA_BASE/webapps/oscar12.war`
@@ -369,6 +367,26 @@ Should you wish to compile and deploy directly to your Tomcat server, you can ch
     </plugin>
 
 You will want to add this section inside the <plugins> element.
+
+As well, you need to configure Maven to have knowledge of a server. To do that, create a new settings.xml file in the .m2 folder:
+
+`sudo vi ~/.m2/settings.xml`
+
+In that file, copy the following into it and save it.
+
+    <settings>
+        <servers>
+        <server>
+            <id>myserver</id>
+            <username>USER</username>
+            <password>PASS</password>
+        </server>
+        </servers>
+    </settings>
+
+Where USER and PASS are the fields you specified when you set up Tomcat Manager for remote management. You can find instructions to install Tomcat Manager in the Remote Tomcat Deployment section below.
+
+With those files set up, you should be able to do a `mvn -Dmaven.test.skip=true tomcat:deploy` or tomcat:redeploy and it will compile and automatically place it onto the running server.
 
 ### Remote Tomcat Debugging
 
