@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 1/23/2013
+Written by Jeremy Ho. Last edited: 1/29/2013
 
 This setup guide creates an Ubuntu 12.04.1 LTS Virtual Machine with the RELEASE 12.1 version of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
@@ -105,82 +105,7 @@ Afterwards, restart your Virtual Machine
 
 `sudo shutdown -r now`
 
-# Development Environment Setup
-
-_Note: If you only require a deployment of OSCAR and have no intentions of developing OSCAR code, skip to the "Command Line Setup" section._
-
-### Gerrit Setup
-
-_Note: Current OSCAR development goes through Gerrit, a tracking system for Git. Should you wish to participate in the development, it is recommended that you set yourself up to use Gerrit._
-
-At this point, we swap over to 4.2.5 IDE Install of OSCAR. If you are installing by command line, you may skip the Eclipse steps.
-
-Direct Link:	[http://www.oscarmanual.org/oscar_emr_12/developers/installation/ide-install-of-oscar](http://www.oscarmanual.org/oscar_emr_12/developers/installation/ide-install-of-oscar)
-
-Since we want to eventually engage with the development of OSCAR, we need to register on Gerrit. Gerrit is the main web based code review system used by the developers of OSCAR.
-
-Direct Link:	[https://source.oscartools.org:8080/](https://source.oscartools.org:8080/)
-
-Go ahead and make an account on the site. If you encounter an untrusted certificate warning, it is normal because their certificate is self signed.
-
-Create or Use an existing SSH key. If you have an SSH key already, just copy and paste the contents of your id_rsa.pub into their field and click add.
-
-If you do not have an SSH key, you will need to generate a key pair. This can be done in command line.
-
-`ssh-keygen -t rsa`
-
-> Generating public/private rsa key pair.  
-> Enter file in which to save the key (/home/user/.ssh/id_rsa):  
-> Enter passphrase (empty for no passphrase):  
-> Enter same passphrase again:  
-> Your identification has been saved in /home/user/.ssh/id_rsa.  
-> Your public key has been saved in /home/user/.ssh/id_rsa.pub.
-
-Now copy and paste the contents of your id_rsa.pub into their field and click add.
-
-### IDE Setup (Eclipse)
-
-_Note: Skip this section if you're doing it by command line_
-
-Eclipse by default does not have Git support. We need to get a plugin called EGit installed into Eclipse for it to have access to the OSCAR repository.
-
-Open Eclipse and click on Help > Install New Software...
-
-Add in `http://download.eclipse.org/egit/updates` in the "Work with:" field
-
-Select Eclipse Git Team Provider, hit next twice, then accept the license agreements
-
-Hit finish to install EGit to Eclipse and restart it
-
-Click Window > Preferences > Team > Git > Configuration
-
-Click Add entry… and add in your user.email from your Git settings
-
-Click Add entry… and add in your user.name from your Git settings
-
-Exit out of the settings menu and click File > Import… > Projects from Git, then next
-
-Select URI then next
-
-Use `ssh://xxxx@source.oscartools.org:29418/oscar` where xxxx is your Gerrit username. The password is not necessary.
-
-_Optional:_ Uncheck "Store in Secure Store" so you don't need to sign in every time Eclipse opens
-
-Accept the RSA key if it appears and hit next.
-
-Select the "master" branch then hit next. Accept the default settings unless a previous OSCAR directory exists already.
-
-Let Eclipse download from the repository.
-
-Select Import existing projects and click next.
-
-Make sure OSCAR is checked in and Click Finish.
-
-Swap back to the 4.2.7 document
-
-Direct Link:	http://www.oscarmanual.org/oscar_emr_12/developers/installation/basic-manual-oscar-install
-
-### Command Line Setup
+### Cloning OSCAR
 
 If you did not use Eclipse or an alternative IDE to checkout the master branch of OSCAR, do the following commands to get a copy of OSCAR's source code:
 
@@ -200,11 +125,11 @@ If you just want read-only access to the SCOOP github repository version, use th
 
 `git clone -b e2e-exporter git://github.com/scoophealth/oscar.git`
 
-Or you may refer to the Eclipse instructions on how to create your own gerrit account and access the official source code directly. Be sure to have set up an ssh_id key before proceeding for this option.
+Or you may refer to the Development Environment Setup towards the end of this page on how to create your own gerrit account and access the official source code directly. Be sure to have set up an ssh_id key before proceeding for this option.
 
 `git clone -b RELEASE_12_1 ssh://xxxx@source.oscartools.org:29418/oscar`
 
-xxxx is your Gerrit username.
+where xxxx is your Gerrit username.
 
 # Compile & Deploy OSCAR to Tomcat
 
@@ -350,7 +275,87 @@ _Note 2_: At this point, you are done installing and setting up OSCAR. The follo
 
 ***
 
-# Remote Deployment
+# Development Environment Setup
+
+In order to have a reliable development environment for working on OSCAR, we need to make sure we have the following:
+
+* Personal SSH Key
+* Gerrit Account
+* Eclipse Juno
+* Maven Integration Setup
+* Remote Tomcat Debugging
+* Remote Tomcat Deployment
+
+Please note that before you read and perform this section, we assume that you know what you are getting yourself into for development and that you have already compiled and deployed OSCAR at least once on your development platform via command line.
+
+### SSH Key
+
+If you do not have your own ssh key yet, you can generate a new key-pair. This can be done in command line.
+
+`ssh-keygen -t rsa`
+
+> Generating public/private rsa key pair.  
+> Enter file in which to save the key (/home/user/.ssh/id_rsa):  
+> Enter passphrase (empty for no passphrase):  
+> Enter same passphrase again:  
+> Your identification has been saved in /home/user/.ssh/id_rsa.  
+> Your public key has been saved in /home/user/.ssh/id_rsa.pub.
+
+If you already do have an ssh key-pair, you can place your id_rsa and id_rsa.pub files in your local .ssh folder.
+
+### Gerrit Setup
+
+_Note: Current OSCAR development goes through Gerrit, a tracking system for Git. Should you wish to participate in the development, it is strongly recommended that you set yourself up to use Gerrit._
+
+At this point, we swap over to 4.2.5 IDE Install of OSCAR.
+
+Direct Link:	[http://www.oscarmanual.org/oscar_emr_12/developers/installation/ide-install-of-oscar](http://www.oscarmanual.org/oscar_emr_12/developers/installation/ide-install-of-oscar)
+
+Since we want to eventually engage with the development of OSCAR, we need to register on Gerrit. Gerrit is the main web based code review system used by the developers of OSCAR.
+
+Direct Link:	[https://source.oscartools.org:8080/](https://source.oscartools.org:8080/)
+
+Go ahead and make an account on the site. If you encounter an untrusted certificate warning, it is normal because their certificate is self signed.
+
+Use the existing SSH key that you just set up. If you have an SSH key already, just copy and paste the contents of your id_rsa.pub into their field and click add. You can do this multiple ways, one of which could be
+
+`cat ~/.ssh/id_rsa.pub`
+
+which will print out that file. Select and copy that to Gerrit.
+
+### Eclipse IDE Setup
+
+At the time of writing, we are currently using Eclipse IDE for Java Developers, Version Juno Service Release 1. This build now contains Git and Maven integration by default, so we no longer have to set up those plugins manually.
+
+We will not be using the version of Eclipse that comes with Ubuntu 12.04. Instead, we will use the version of Eclipse found on their website.
+
+Direct Link:	[http://eclipse.org/downloads/packages/eclipse-ide-java-developers/junosr1](http://eclipse.org/downloads/packages/eclipse-ide-java-developers/junosr1)
+
+Once you download the appropriate version of the IDE, unpack the zip to wherever you want to deploy it at, and start the program.
+
+By default, Eclipse will create and look for your "workspace" at ~/workspace, which is why we downloaded the OSCAR git repo into that directory. To import that project into Eclipse, select File > Import.. and then select Existing Projects into Workspace under the General folder. From there, select the ~/workspace/oscar directory, and you should be able to finish. Eclipse will then import the project, and then Eclipse should be set up.
+
+### Maven Integration Setup
+
+In order to have Eclipse be able to compile with Maven, the m2e plugin needs to know where to find the external Maven tool. If you were following the installation guide from earlier, you should have Maven 3.0.4 installed at /usr/share/maven.
+
+With Eclipse open, select Window > Preferences. Then go to Maven > Installations. You should see an embedded Maven version which is ultimately not what we want.
+
+Click the Add button, and navigate through to /usr/share/maven and click OK. Eclipse should now autopopulate the settings.xml field and you should be able to have Maven build directly within Eclipse.
+
+To have our OSCAR project use the external Maven tool, we will want it to know what Maven goal we are targetting. As that we typically compile with `mvn -Dmaven.test.skip=true verify`, that means our goal is to verify, and to skip any tests.
+
+Click on Run > Run Configurations… . Then right click on the Maven Build entry, and select New. Specify the base directory to be your oscar root folder (i.e. `/home/oscar/workspace/oscar`), the Goals to be `verify` and check in Skip Tests. Make sure you have the Maven Runtime pointed to your external one, save, and run. If everything works, you should see the familiar Maven output in Eclipse console and it should compile OSCAR as expected.
+
+### Remote Tomcat Debugging
+
+To be added...
+
+### Remote Tomcat Deployment
+
+To be added...
+
+# Tomcat Remote Deployment
 
 Should you wish to remotely redeploy oscar12 in the future to the Tomcat server, you can do so with Tomcat's Manager feature. Please bear in mind that you will need to harden the security of Tomcat should you wish to do this on a production server.
 
@@ -387,6 +392,8 @@ This command deploys the new OSCAR onto the server based on the oscar-1.0-SNAPSH
 Performing these two commands will hot swap your OSCAR installation to the new version without having to restart the tomcat server.
 
 _Note: Doing this hot swapping many times however will appear to cause memory leaks and strange CPU usage spikes. It is advised to restart your tomcat server periodically if you intend to hot swap very often.
+
+***
 
 # Security Hardening
 
@@ -467,3 +474,43 @@ Add JAVA_HOME to your environment
 Append this line to the end of the file and save:
 
 `JAVA_HOME=/usr/lib/jvm/java-7-oracle`
+
+# Old Eclipse Instructions
+
+Eclipse by default does not have Git support. We need to get a plugin called EGit installed into Eclipse for it to have access to the OSCAR repository.
+
+Open Eclipse and click on Help > Install New Software...
+
+Add in `http://download.eclipse.org/egit/updates` in the "Work with:" field
+
+Select Eclipse Git Team Provider, hit next twice, then accept the license agreements
+
+Hit finish to install EGit to Eclipse and restart it
+
+Click Window > Preferences > Team > Git > Configuration
+
+Click Add entry… and add in your user.email from your Git settings
+
+Click Add entry… and add in your user.name from your Git settings
+
+Exit out of the settings menu and click File > Import… > Projects from Git, then next
+
+Select URI then next
+
+Use `ssh://xxxx@source.oscartools.org:29418/oscar` where xxxx is your Gerrit username. The password is not necessary.
+
+_Optional:_ Uncheck "Store in Secure Store" so you don't need to sign in every time Eclipse opens
+
+Accept the RSA key if it appears and hit next.
+
+Select the "master" branch then hit next. Accept the default settings unless a previous OSCAR directory exists already.
+
+Let Eclipse download from the repository.
+
+Select Import existing projects and click next.
+
+Make sure OSCAR is checked in and Click Finish.
+
+Swap back to the 4.2.7 document
+
+Direct Link:	http://www.oscarmanual.org/oscar_emr_12/developers/installation/basic-manual-oscar-install
