@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 1/29/2013
+Written by Jeremy Ho. Last edited: 1/30/2013
 
 This setup guide creates an Ubuntu 12.04.1 LTS Virtual Machine with the RELEASE 12.1 version of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
@@ -333,31 +333,68 @@ Direct Link:	[http://eclipse.org/downloads/packages/eclipse-ide-java-developers/
 
 Once you download the appropriate version of the IDE, unpack the zip to wherever you want to deploy it at, and start the program.
 
-By default, Eclipse will create and look for your "workspace" at ~/workspace, which is why we downloaded the OSCAR git repo into that directory. To import that project into Eclipse, select File > Import.. and then select Existing Projects into Workspace under the General folder. From there, select the ~/workspace/oscar directory, and you should be able to finish. Eclipse will then import the project, and then Eclipse should be set up.
+By default, Eclipse will create and look for your "workspace" at `~/workspace`, which is why we downloaded the OSCAR git repo into that directory.
+
+To import that project into Eclipse, select File > Import.. and then select Existing Projects into Workspace under the General folder.
+
+Select the `~/workspace/oscar` directory, and you should be able to finish. Eclipse will then import the project, and then Eclipse should be set up.
 
 ### Maven Integration Setup
 
-In order to have Eclipse be able to compile with Maven, the m2e plugin needs to know where to find the external Maven tool. If you were following the installation guide from earlier, you should have Maven 3.0.4 installed at /usr/share/maven.
+**Basic Maven Integration**
+
+In order to have Eclipse be able to compile with Maven, the m2e plugin needs to know where to find the external Maven tool. If you were following the installation guide from earlier, you should have Maven 3.0.4 installed at `/usr/share/maven`.
 
 With Eclipse open, select Window > Preferences. Then go to Maven > Installations. You should see an embedded Maven version which is ultimately not what we want.
 
-Click the Add button, and navigate through to /usr/share/maven and click OK. Eclipse should now autopopulate the settings.xml field and you should be able to have Maven build directly within Eclipse.
+Click the Add button, and navigate through to `/usr/share/maven` and click OK. Eclipse should now autopopulate the settings.xml field and you should be able to have Maven build directly within Eclipse.
 
 To have our OSCAR project use the external Maven tool, we will want it to know what Maven goal we are targetting. As that we typically compile with `mvn -Dmaven.test.skip=true verify`, that means our goal is to verify, and to skip any tests.
 
 Click on Run > Run Configurations… . Then right click on the Maven Build entry, and select New. Specify the base directory to be your oscar root folder (i.e. `/home/oscar/workspace/oscar`), the Goals to be `verify` and check in Skip Tests. Make sure you have the Maven Runtime pointed to your external one, save, and run. If everything works, you should see the familiar Maven output in Eclipse console and it should compile OSCAR as expected.
 
+**Full Maven to Tomcat Integration**
+
+Should you wish to compile and deploy directly to your Tomcat server, you can change the Maven goal to `tomcat:deploy` or `tomcat:redeploy` from `verify` if you add the following section to the pom.xml file in the OSCAR root directory:
+
+    <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>tomcat-maven-plugin</artifactId>
+        <version>1.1</version>
+        <configuration>
+            <server>myserver</server>
+            <url>http://localhost:8080/manager</url>
+            <path>/oscar12</path>
+        </configuration>
+    </plugin>
+
+You will want to add this section inside the <plugins> element.
+
 ### Remote Tomcat Debugging
 
-To be added...
+Tomcat can support remote debugging if the server starts with the proper settings.
+
+To enable this feature, do the following:
+
+`sudo vi /etc/default/tomcat6`
+
+Look for the JAVA_OPTS= line you edited before and add the following arguments:
+
+`-Xdebug -Xrunjdwp:transport=dt_socket,address=8000,server=y,suspend=n`
+
+So for example, the line could look something like this:
+
+`JAVA_OPTS="-Djava.awt.headless=true -Xmx1024m -Xms1024m -XX:MaxPermSize=512m -server -XX:+UseConcMarkSweepGC -Xdebug -Xrunjdwp:transport=dt_socket,address=8000,server=y,suspend=n"`
+
+Save the file, and perform a `sudo /etc/init.d/tomcat6 restart` to reboot the Tomcat server.
+
+In order to take advantage of this in Eclipse, we need to let Eclipse know where to connect.
+
+Go to Run > Debug Configurations… and then right click Remote Java Application and create a new entry. By default, it should set the project as oscar, the host as localhost, and port as 8000. If they aren't set like that, make sure you change them appropriately. Save this configuration, and you should be able to debug a running Tomcat instance of OSCAR and add breakpoints and trace as you see fit.
 
 ### Remote Tomcat Deployment
 
-To be added...
-
-# Tomcat Remote Deployment
-
-Should you wish to remotely redeploy oscar12 in the future to the Tomcat server, you can do so with Tomcat's Manager feature. Please bear in mind that you will need to harden the security of Tomcat should you wish to do this on a production server.
+Tomcat's Manager feature allows remote access to the Tomcat server for deployment and management of server packages. Please bear in mind that you will need to harden the security of Tomcat should you wish to do this on a production server.
 
 You will need Tomcat6-admin and curl for this section to work.
 
@@ -395,11 +432,15 @@ _Note: Doing this hot swapping many times however will appear to cause memory le
 
 ***
 
-# Security Hardening
+# Extra Notes
 
-Should you wish to secure the OSCAR installation, refer to: http://www.oscarmanual.org/oscar_emr_12/developers/installation/security-hardening
+This section contains extra procedures and notes that you may be useful. However, they may not be up to date and are kept here for archival reasons.
 
-# Alternative Oracle JDK Installation Notes
+### Security Hardening
+
+Should you wish to secure the OSCAR installation, refer to: [http://www.oscarmanual.org/oscar_emr_12/developers/installation/security-hardening](http://www.oscarmanual.org/oscar_emr_12/developers/installation/security-hardening)
+
+### Alternative Oracle JDK Installation Notes
 
 **Manual Install**
 
@@ -447,7 +488,7 @@ After that is done, make sure Ubuntu knows which Java installation you want to u
 
 **Java 7**
 
-_Note_: Should OSCAR move over to Java 7, these instructions will become relevant.
+_Note_: Should OSCAR move over to Java 7, these instructions will become relevant. At the time of writing, Java 7 is still somewhat incompatible with OSCAR.
 
 Add an external repository to Ubuntu
 
@@ -475,7 +516,7 @@ Append this line to the end of the file and save:
 
 `JAVA_HOME=/usr/lib/jvm/java-7-oracle`
 
-# Old Eclipse Instructions
+### Old Eclipse Instructions
 
 Eclipse by default does not have Git support. We need to get a plugin called EGit installed into Eclipse for it to have access to the OSCAR repository.
 
