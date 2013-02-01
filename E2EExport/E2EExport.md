@@ -7,4 +7,4 @@ EMR2EMR - or E2E - is a CDA based specification developed in BC for transferring
 ## Mapping Documentation
 Here are some pages about mapping E2E and OSCAR.
 
-[[Medications|medication]]
+[[Medications|Medication-Mapping-OSCAR-to-E2E]]
