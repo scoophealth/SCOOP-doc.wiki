@@ -1,20 +1,26 @@
 # E2E Mapping Demographics Section
 
-## ISSUE 1:
-- E2E has concept of Medication Event with 0..n to Prescription Events (plus dispensing and administration events).
-- OSCAR currently only has prescription events.
-    - There are additional flags such as longterm medication that could be useful, but do not map to medication event.
+The E2E Demographics section contains data pertaining to the specific patient that the record represents. Data such as name, age, gender, HIN, and birth date should be expected.
 
-### Options:
-- Map OSCAR Prescriptions 1:1 to E2E Medication Events (with additional details in the Prescription event mapped). This would result in a 1:1
-- Derive E2E Medication Events from DINs prescribed in OSCAR
+## General Assumptions
 
-### Decision:
-**Team meeting 01-Feb-2013**
+The concept of a demographic or a patient is relatively straightforward because the data involved uniquely identifies the patient represented in the record. We can assume that one E2E document represents one patient demographic, and that each demographic will have unique information associated with them for identification.
 
-In the E2E export we will derive Medication Events from active DIN# on OSCAR prescriptions. Then cluster those prescriptions in the E2E export as prescription events under a single Medication Event. This will result in a 1…n mapping a medication event to prescription events.
+## Issues
 
-No DIN coded in OSCAR (i.e. custom med) will not be grouped but will show up as 1:1 medication event to prescribing event.
+### Issue 1
 
+- HINs, or Health Identification Numbers can be entered by the user in OSCAR but isn't considered a mandatory field. It is possible for a patient to have a record without the HIN documented.
+- E2E requires a HIN to be populated - the field cannot be left empty
 
+**Decision**
 
+- The HIN field in E2E will be populated with "000000000" should the HIN not be defined within OSCAR.
+
+### Issue 2
+
+- Birth Date within OSCAR is saved separately as day, month and year fields. E2E specifies birthdate as one field.
+
+**Decision**
+
+- The year, month and date are manually concatenated to create the expected E2E date output.
