@@ -27,6 +27,8 @@ The concept of a demographic or a patient is relatively straightforward because 
 
 ## Mapping
 
+Relevant OSCAR DB Tables: demographic
+
 Format: [OSCAR field] - [E2E field]
 
 * HIN > id extension
