@@ -24,3 +24,14 @@ The concept of a demographic or a patient is relatively straightforward because 
 **Decision**
 
 - The year, month and date are manually concatenated to create the expected E2E date output.
+
+## Mapping
+
+Format: [OSCAR field] - [E2E field]
+
+* HIN > id extension
+* firstName > given name
+* lastName > family name
+* gender > gender
+* genderDesc > gender description
+* birthyear, birthmonth, birthdate > birthTime
