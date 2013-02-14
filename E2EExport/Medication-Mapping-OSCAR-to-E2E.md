@@ -4,6 +4,10 @@ The E2E Medications section contains data pertaining to the specific patient's a
 
 ## General Assumptions
 
+- We assume that the provider of OSCAR will be using the Rx3 prescription feature for recording prescriptions.
+- The provider will search for the drug they intend to prescribe to the patient and select the closest match whenever possible.
+- The provider will mark drugs as longterm when the drug is a recurring prescription
+
 ## Issues
 
 ### Issue 1
@@ -34,10 +38,41 @@ _Team meeting 01-Feb-2013_
 - Move the status to each Prescription event and record it there
 - Check the latest prescription's status for the drug and base the field off of that
 
-**Decision**
+**Decision**  
 _Team meeting 08-Feb-2013_
 
 - We decided that the best course of action would be to check the most recent prescription for the drug. If it was flagged as longterm, it would be active irregardless of whether there is an active prescription at the time. If it wasn't flagged longterm, it would be flagged as active only if the prescription is still currently active.
 - We could take advantage of the ordering of prescriptions OSCAR has - by reversing the order and sorting by DIN, we would have the same drugs sequentially in the list, and the order reversal would guarantee that the first encounter of the drug would be the most recent prescription recorded.
 
+### Issue 3
+
+- E2E requires a field called e2e:formCode which represents the "strength" of the drug based on what the DIN code specifies.
+- Although defined in the specification document, it has problems passing through the XSD validator
+
+**Options**
+
+- Omit the field from the export and leave it as a nullFlavor
+- Tweak the XSD to handle the field as close to the written specification as possible as interim solution
+
+**Decision**
+
+- We modified the XSD validator for the E2E document in order to satisfy the Strength data requirement. For now, the field is a strength element containing the strength value as well as the unit of measurement
+- This will need to be revisited when an updated specification is released
+
+### Issue 4
+
+- E2E defines drug frequency as a numerator/denominator/unit field while OSCAR defines frequency based on codes such as QAM, Q1-2H, and BID.
+
+**Options**
+
+- Omit the frequency field from export and leave it as a nullFlavor
+- Change the data field to store the frequency codes provided by OSCAR into E2E
+- Create a frequency numerator/denominator to code mapping for translation of intention
+
+**Decision**
+
+- A mapping will be done for frequency to relate the two different field types and the translation table will be hardcoded into the export feature
+
 ## Mapping
+
+Relevant OSCAR DB Tables: drugs
