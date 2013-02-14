@@ -1,4 +1,4 @@
-# E2E Mapping Medication Section
+# E2E Mapping Demographics Section
 
 ## ISSUE 1:
 - E2E has concept of Medication Event with 0..n to Prescription Events (plus dispensing and administration events).
