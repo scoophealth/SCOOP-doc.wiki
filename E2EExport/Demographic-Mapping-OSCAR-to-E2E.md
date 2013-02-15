@@ -6,7 +6,7 @@ The E2E Demographics section contains data pertaining to the specific patient th
 
 **User Assumptions**
 
-- We assume that each demographic in OSCAR represents one unique patient
+- Each demographic in OSCAR represents one unique patient
 - Each demographic will be independent of another
 
 **Data Assumptions**

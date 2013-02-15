@@ -6,14 +6,14 @@ The E2E Medications section contains data pertaining to the specific patient's a
 
 **User Assumptions**
 
-- We assume that the provider of OSCAR will be using the Rx3 prescription feature for recording prescriptions.
-- The provider will search for the drug they intend to prescribe to the patient and select the closest match whenever possible.
-- The provider will mark drugs as longterm when the drug is a recurring prescription
+- The provider of OSCAR will only use the Rx3 prescription feature for recording prescriptions.
+- The provider will search for the drug they intend to prescribe to the patient and select the closest match when available.
+- The provider will mark drugs as longterm when the drug is a recurring prescription.
 
 **Data Assumptions**
 
-- Any non-custom drug entered into OSCAR will have a DIN number associated with it
-- Non-custom drug information will be centrally tied to the DIN number - the data associated with the drug itself should map to the DIN number
+- Any non-custom drug entered into OSCAR will have a DIN number associated with it.
+- Non-custom drug information will be centrally tied to the DIN number - the data associated with the drug itself should map to the DIN number.
 
 ## Issues
 
