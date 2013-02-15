@@ -4,7 +4,15 @@ The E2E Demographics section contains data pertaining to the specific patient th
 
 ## General Assumptions
 
-The concept of a demographic or a patient is relatively straightforward because the data involved uniquely identifies the patient represented in the record. We can assume that one E2E document represents one patient demographic, and that each demographic will have unique information associated with them for identification.
+**User Assumptions**
+
+- We assume that each demographic in OSCAR represents one unique patient
+- Each demographic will be independent of another
+
+**Data Assumptions**
+
+- Each demographic will map to exactly one E2E record in the export
+- There are no other constructs within OSCAR which models or represents a patient
 
 ## Issues
 
