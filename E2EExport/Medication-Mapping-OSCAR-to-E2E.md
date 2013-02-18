@@ -32,6 +32,7 @@ _Team meeting 01-Feb-2013_
 
 - In the E2E export we derive Medication Events from active DIN numbers on OSCAR prescriptions. We then cluster those prescriptions in the E2E export as prescription events under a single Medication Event. This will result in a 1:n mapping a medication event to prescription events.
 - No DIN coded in OSCAR (i.e. custom med) entries will not be grouped but will show up as 1:1 medication event to prescribing event.
+- **Consider** raising this with OSCAR in case this could be helpful in a future redesign.
 
 ### Issue 2
 
@@ -65,6 +66,7 @@ _Team meeting 08-Feb-2013_
 
 - We modified the XSD validator for the E2E document in order to satisfy the Strength data requirement. For now, the field is a strength element containing the strength value as well as the unit of measurement
 - This will need to be revisited when an updated specification is released
+- flagged with E2E specification holders.
 
 ### Issue 4
 
@@ -79,6 +81,7 @@ _Team meeting 08-Feb-2013_
 **Decision**
 
 - A mapping will be done for frequency to relate the two different field types and the translation table will be hardcoded into the export feature
+- Flag with E2E specification holders.
 
 ## Mapping
 
