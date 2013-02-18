@@ -66,7 +66,7 @@ _Team meeting 08-Feb-2013_
 
 - We modified the XSD validator for the E2E document in order to satisfy the Strength data requirement. For now, the field is a strength element containing the strength value as well as the unit of measurement
 - This will need to be revisited when an updated specification is released
-- flagged with E2E specification holders.
+- Flagged with E2E specification holders.
 
 ### Issue 4
 
@@ -81,6 +81,20 @@ _Team meeting 08-Feb-2013_
 **Decision**
 
 - A mapping will be done for frequency to relate the two different field types and the translation table will be hardcoded into the export feature
+- Flag with E2E specification holders.
+
+### Issue 5
+
+- E2E defines its own code for describing drug form, whereas OSCAR draws based on Drugref/DPD's drug form terminology.
+- The canadian DPD and Drugref use the same terminology.
+
+**Options**
+- Override E2E's definition and use DPD terminology in the drug form field.
+- Create a mapping between E2E form and DPD form codes
+
+**Decision**
+- A mapping between the canadian DPD and E2E's terms will be done.
+- Not all mappings align. There is a possibility we must consider the route of entry to match more terms.
 - Flag with E2E specification holders.
 
 ## Mapping
