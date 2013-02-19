@@ -1,8 +1,48 @@
 # PDC-SCOOP Inception User Stories
 
-This is a summary of the user stories (written as features using [[the gherkin language|https://github.com/cucumber/cucumber/wiki/Gherkin]]) that are part of the inception phase of the development collaboration between the Physician Data Collaborative and the SCOOP project.
+This is a summary of the user stories that are being planned to be part of the inception phase of the development for SCOOP. This phase marks the start of co-development between the Physician Data Collaborative and the SCOOP project.
+
+These are documented as use case maps (the diagrams) and then written as features using [[the gherkin language|https://github.com/cucumber/cucumber/wiki/Gherkin]].
+
+## Provide Care
+![Provide Care Use Case Map](providecare.png "Provide Care")
+
+Feature: Provide Care
+    In order to improve one's health and address illness
+    A patient should be able to 
+    Seek care of a qualified health professional, who will document the care appropriately in their EMR.
+
+ 
+
+## Encode Query
+
+## Manage Queries
+
+## Execute Query / Query Set
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## OLD
 
 ### [[Feature 01-01|01-01AskQuestion.feature]]: Ask a Question of the Network
 
