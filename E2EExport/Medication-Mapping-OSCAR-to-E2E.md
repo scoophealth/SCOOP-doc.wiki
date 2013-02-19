@@ -89,16 +89,33 @@ _Team meeting 08-Feb-2013_
 - The canadian DPD and Drugref use the same terminology.
 
 **Options**
+
 - Override E2E's definition and use DPD terminology in the drug form field.
 - Create a mapping between E2E form and DPD form codes
 
 **Decision**
+
 - A mapping between the canadian DPD and E2E's terms will be done.
 - Not all mappings align. There is a possibility we must consider the route of entry to match more terms.
 - Flag with E2E specification holders.
+
+### Issue 6
+
+- E2E's RouteOfAdministration has a specified list of possible entry points, but is missing IM (intramuscular).
+- OSCAR allows the route to be freetext specified by the provider - may lead to unmappable terms and inconsistency.
+
+**Options**
+
+- Override the route field with whatever OSCAR provides as workaround
+- Create a function to transform unexpected route entries or similar codes to E2E's vocab and omit terms that do not fit.
+
+**Decision**
+
+- _Pending_
+
 
 ## Mapping
 
 Relevant OSCAR DB Tables: drugs
 
-[Medication Mapping Table](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdGhUVUpubzRxNFVYSHE4V21LWXhYVlE#gid=0)
+[Medication Mapping Table](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdGhUVUpubzRxNFVYSHE4V21LWXhYVlE)

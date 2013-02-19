@@ -37,11 +37,4 @@ The E2E Demographics section contains data pertaining to the specific patient th
 
 Relevant OSCAR DB Tables: demographic
 
-Format: [OSCAR field] - [E2E field]
-
-* HIN > id extension
-* firstName > given name
-* lastName > family name
-* gender > gender
-* genderDesc > gender description
-* birthyear, birthmonth, birthdate > birthTime
+[Demographic Mapping Table](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdHNCWTN1VUN3ZnlnU3NxTHVOOTZ1eFE)
