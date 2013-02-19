@@ -5,7 +5,9 @@ This is a summary of the user stories that are being planned to be part of the i
 These are documented as use case maps (the diagrams) and then written as features using [[the gherkin language|https://github.com/cucumber/cucumber/wiki/Gherkin]].
 
 ## Provide Care
-![Provide Care Use Case Map](providecare.png "Provide Care")
+
+
+[[/inception/ProvideCare.png]]
 
 Feature: Provide Care
     In order to improve one's health and address illness
