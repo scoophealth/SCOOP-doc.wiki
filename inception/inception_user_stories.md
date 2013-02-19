@@ -6,24 +6,44 @@ These are documented as use case maps (the diagrams) and then written as feature
 
 ## Provide Care
 
-
 [[/inception/ProvideCare.png]]
 
 Feature: Provide Care
-    In order to improve one's health and address illness
-    A patient should be able to 
-    Seek care of a qualified health professional, who will document the care appropriately in their EMR.
-
+'''   
+In order to improve one's health and address illness
+A patient should be able to 
+Seek care of a qualified health professional, who will document the care appropriately in their EMR.
+''''
  
 
 ## Encode Query
 
+[[/inception/encodequery.png]]
+
+** Feature: Encode a Query **
+'''
+In order to translate a research question into something that can be utilized by the network
+A Network Question Manager should be able to
+Encode the specified question in the Hub so it can be stored and later executed on the network.
+
 ## Manage Queries
+[[/inception/ManageQueries.png]]
+
 
 ## Execute Query / Query Set
+[[/inception/ExecuteQueries.png]]
 
 
+## Update End Point Data
+[[/inception/updateendpointdata.png]]
 
+
+## Manage Network
+[[/inception/ManageNetwork.png]]
+
+
+## Manage End Point
+[[/inception/ManageEndPoint.png]]
 
 
 
