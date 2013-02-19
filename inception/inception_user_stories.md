@@ -9,25 +9,41 @@ These are documented as use case maps (the diagrams) and then written as feature
 [[/inception/ProvideCare.png]]
 
 Feature: Provide Care
+<<<<<<< HEAD
 
 '''gherkin
+=======
+'''   
+>>>>>>> 7c5e8d86544bc2fc59dcc273f17ecf139e6d26cb
 In order to improve one's health and address illness
 A patient should be able to 
 Seek care of a qualified health professional, who will document the care appropriately in their EMR.
 ''''
+<<<<<<< HEAD
 
 
+=======
+ 
+>>>>>>> 7c5e8d86544bc2fc59dcc273f17ecf139e6d26cb
 
 ## Encode Query
 
 [[/inception/encodequery.png]]
 
+<<<<<<< HEAD
 Feature: Encode a Query
 '''gherkin
 In order to translate a research question into something that can be utilized by the network
 A Network Question Manager should be able to
 Encode the specified question in the Hub so it can be stored and later executed on the network.
 '''
+=======
+** Feature: Encode a Query **
+'''
+In order to translate a research question into something that can be utilized by the network
+A Network Question Manager should be able to
+Encode the specified question in the Hub so it can be stored and later executed on the network.
+>>>>>>> 7c5e8d86544bc2fc59dcc273f17ecf139e6d26cb
 
 ## Manage Queries
 [[/inception/ManageQueries.png]]
