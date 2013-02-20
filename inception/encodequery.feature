@@ -7,18 +7,14 @@ Feature: Encode a Query
     Encode the specified question in the Hub so it can be stored and later executed on the network. 
 
 
-<<<<<<< HEAD
-Scenario: Valid and Codable Question that uses the GUI
-=======
+
 Scenario: Valid and Codable Population Question 
->>>>>>> 34d0d7cf47f9ddcba76e562c7adca8d42caf94d9
     Given a well defined question
     And support from Network Governance to encode the question
     When the Network Question Manager has the defined question
     Then the Network Question Manage will 
     code the patient population (i.e. denominator)
     And code the measurement of the sub population of interest (i.e. the numerator).
-<<<<<<< HEAD
     And the Hub will store the query as javascript.
 
 
@@ -31,8 +27,6 @@ Scenario: Valid and Codable Question using Javascript
     code the query using Javascript 
     And validate the javascript query
     And store the query in the hub.
-=======
->>>>>>> 34d0d7cf47f9ddcba76e562c7adca8d42caf94d9
 
 
 Scenario: Uncodable Question
