@@ -18,7 +18,7 @@ Activities of the network require the proper documentation in the EMR. While the
 
 NOTE: We may, also, consider linking to a Personal Health Record. The use case map would look different for that and is not in scope at this time.
 
-## Encode a Query
+## [[Encode a Query|/inception/encodequery.feature]]
 
 [[/inception/encodequery.png]]
 
