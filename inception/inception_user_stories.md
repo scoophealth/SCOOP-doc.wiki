@@ -2,51 +2,67 @@
 
 This is a summary of the user stories that are being planned to be part of the inception phase of the development for SCOOP. This phase marks the start of co-development between the Physician Data Collaborative and the SCOOP project.
 
-These are documented as use case maps (the diagrams) and then written as features using [[the gherkin language|https://github.com/cucumber/cucumber/wiki/Gherkin]].
+These are documented as [[use case maps|http://jucmnav.softwareengineering.ca/ucm/pub/UCM/VirLibHcii03/HCII03.pdf]] (the diagrams) and then written as features using [[the gherkin language|https://github.com/cucumber/cucumber/wiki/Gherkin]].
 
 ## Provide Care
 
 [[/inception/ProvideCare.png]]
 
-Feature: Provide Care
+    In order to improve one's health and address illness
+    A patient should be able to 
+    Seek care of a qualified health professional, who will document the care appropriately in their EMR.
 
-'''gherkin
-In order to improve one's health and address illness
-A patient should be able to 
-Seek care of a qualified health professional, who will document the care appropriately in their EMR.
-''''
 
-## Encode Query
+## Encode a Query
 
 [[/inception/encodequery.png]]
 
+    In order to translate a research question into something that can be utilized by the network
+    A Network Question Manager should be able to
+    Encode the specified question in the Hub so it can be stored and later executed on the network.
 
-Feature: Encode a Query
-'''gherkin
-In order to translate a research question into something that can be utilized by the network
-A Network Question Manager should be able to
-Encode the specified question in the Hub so it can be stored and later executed on the network.
-'''
 
 ## Manage Queries
 [[/inception/ManageQueries.png]]
+
+Feature: Manage Queries
+
+    In order to ensure the hub has the most appropriate set of queries that can be easily executed
+    A Network Question Manager should be able to
+    Manage the current stored and active queries on the hub, editing, removing and creating query sets (groups of related queries that should be run at an end point in sequence).
 
 
 ## Execute Query / Query Set
 [[/inception/ExecuteQueries.png]]
 
+    In order to have the network answer a clinical question (research, QI, evaluation)
+    A Network Question Manager should be able to
+    Execute a valid query (or query set) from the hub so that it is distributed to the active end points and responses are returned and processed.
+
 
 ## Update End Point Data
 [[/inception/updateendpointdata.png]]
+
+    In order to answer questions with up to date information
+    The Practice should be able to 
+    update the data in the end point with any changed information from the EMR at regular intervals (e.g. nightly)
 
 
 ## Manage Network
 [[/inception/ManageNetwork.png]]
 
+    In order to ensure the network is up to date,
+    The Network Question Manager (guided by Network Governance) should be able to 
+    Update users, review and report on audit logs, and manage end point connections.
+
+ 
 
 ## Manage End Point
 [[/inception/ManageEndPoint.png]]
 
+    In order to ensure a practice's end point is working and appropriately connected to the right hub(s),
+    The Practice Question Manager (guided by the practice) should be able to 
+    Review the end point, updating users, reviewing audit logs, review questions answered and the answers, and manage hub connections.
 
 
 
@@ -65,47 +81,3 @@ Encode the specified question in the Hub so it can be stored and later executed 
 
 
 
-
-## OLD
-
-### [[Feature 01-01|01-01AskQuestion.feature]]: Ask a Question of the Network
-
-In order to ask the question on polypharmacy in the elderly
-Question Manager should be able to 
-Code the question 'How many patients over the age of <AgeLimit> are on more than <MedNum> medications as documented in the EMR?' and submit the question to all network End Points.
-
-### [[Feature 01-02|01-02ReviewQuestions.feature]]: Review Questions
-
-In order to review questions and decide on what questions I want to support
-A Practice Question Manager should be able to
-See a list of active questions from questioners in the network and review which questions they want to answer or not.
-
-### [[Feature 01-03|01-03AnswerQuestion.feature]]: Answer Question
-
-In order to Answer a question within a clinic (EMR instance)
-The End Point should be able to
-Compile and submit an answer for the clinic back to the questioner.
-
-### [[Feature 01-04|01-04SubmitAnswer.feature]]: Submit an Answer
-
-In order to submit an Answer to a question form a clinic (EMR instance)
-The End Point should be able to
-Connect to the questioning Hub and submit the completed answers.
-
-### [[Feature 01-05|01-05CollectAnswer.feature]]: Collect Answer
-
-In order to answer a question across the network,   
-The Hub should be able to  
-Receive an answer (of some kind) from each End Point it submitted a question to.
-
-### [[Feature 01-06|01-06AggregateAnswers.feature]]: Aggregate Answers
-
-In order to complete the question answering
-The Questioning Hub should be able to
-Aggregate set of answers as they arrive back to the Hub, ensuring that all responses are collected (either answers or rejections) and tracking the ones that have not yet returned.
-
-### [[Feature 01-07|01-07InterpretAnswer.feature]]: Interpret Answer
-
-In order to complete the question answering
-The Question Manager should be able to
-Review the aggregated answers and sufficient meta data to describe quality of response to make a meaningful interpretation of the answer.
