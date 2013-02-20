@@ -12,6 +12,11 @@ These are documented as [[use case maps|http://jucmnav.softwareengineering.ca/uc
     A patient should be able to 
     Seek care of a qualified health professional, who will document the care appropriately in their EMR.
 
+*Rationale*
+
+Activities of the network require the proper documentation in the EMR. While the goal of the network is not to cause unneeded work for the patients and or clinicians, there is a requirement to document. We may, over time, include documentation of specific information for specific studies / questions. 
+
+NOTE: We may, also, consider linking to a Personal Health Record. The use case map would look different for that and is not in scope at this time.
 
 ## Encode a Query
 
@@ -20,6 +25,10 @@ These are documented as [[use case maps|http://jucmnav.softwareengineering.ca/uc
     In order to translate a research question into something that can be utilized by the network
     A Network Question Manager should be able to
     Encode the specified question in the Hub so it can be stored and later executed on the network.
+
+*Rationale*
+
+Research questions are not queries. Indeed a good research question will likely consist of a query set (see below). Researchers and questioners should not be expected to be able to encode a query from their question (although some questions will be very easy and some questioners will be able to encode their queries). Thus, we have considered this step a key element of moving from question to answer.
 
 
 ## Manage Queries
@@ -31,6 +40,12 @@ Feature: Manage Queries
     A Network Question Manager should be able to
     Manage the current stored and active queries on the hub, editing, removing and creating query sets (groups of related queries that should be run at an end point in sequence).
 
+*Rationale*
+
+Queries are able to be stored once encoded and can build up over time. There needs to be a set of administrative processes to support the management of queries on a hub. This could be very simple (e.g. stored files) or complex. Query sets are an important concept for the network. 
+
+A QUERY SET is a collection of related network queries that can be run as a batch. The set of queries provide a answer to a question and provide needed *context* to be able to interpret the answers returned. For example, a query set may also include some data quality queries to estimate quality of the answer.
+
 
 ## Execute Query / Query Set
 [[/inception/ExecuteQueries.png]]
@@ -39,13 +54,20 @@ Feature: Manage Queries
     A Network Question Manager should be able to
     Execute a valid query (or query set) from the hub so that it is distributed to the active end points and responses are returned and processed.
 
+*Rationale*
+
+Queries need to be executed on the network when a question is to be answered. This is separated out so that the same question (query / query set) could be re-run at multiple points over time.
 
 ## Update End Point Data
 [[/inception/updateendpointdata.png]]
 
     In order to answer questions with up to date information
     The Practice should be able to 
-    update the data in the end point with any changed information from the EMR at regular intervals (e.g. nightly)
+    Update the data in the end point with any changed information from the EMR at regular intervals (e.g. nightly)
+
+*Rationale*
+
+The End Point data in the practice needs to be maintained so that current data is being queried by the network. The frequency of updates will be determined (e.g. nightly, weekly) and this activity should not impact the performance of the practice.
 
 
 ## Manage Network
@@ -55,7 +77,9 @@ Feature: Manage Queries
     The Network Question Manager (guided by Network Governance) should be able to 
     Update users, review and report on audit logs, and manage end point connections.
 
+*Rationale*
  
+There needs to be mechanisms for managing the network, providing appropriate review of audit logs and reviewing / maintaining end point connections.
 
 ## Manage End Point
 [[/inception/ManageEndPoint.png]]
@@ -64,7 +88,9 @@ Feature: Manage Queries
     The Practice Question Manager (guided by the practice) should be able to 
     Review the end point, updating users, reviewing audit logs, review questions answered and the answers, and manage hub connections.
 
+*Rationale*
 
+Just like the network itself needs to be managed, so does the end point. This provides the practice with a key level of control. They can remove themselves from a network, confirm what questions have been asked, etc.
 
 
 
