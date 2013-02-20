@@ -32,6 +32,7 @@ Research questions are not queries. Indeed a good research question will likely 
 
 
 ## Manage Queries
+
 [[/inception/ManageQueries.png]]
 
 Feature: Manage Queries
@@ -48,6 +49,7 @@ A QUERY SET is a collection of related network queries that can be run as a batc
 
 
 ## Execute Query / Query Set
+
 [[/inception/ExecuteQueries.png]]
 
     In order to have the network answer a clinical question (research, QI, evaluation)
@@ -59,6 +61,7 @@ A QUERY SET is a collection of related network queries that can be run as a batc
 Queries need to be executed on the network when a question is to be answered. This is separated out so that the same question (query / query set) could be re-run at multiple points over time.
 
 ## Update End Point Data
+
 [[/inception/updateendpointdata.png]]
 
     In order to answer questions with up to date information
@@ -71,6 +74,7 @@ The End Point data in the practice needs to be maintained so that current data i
 
 
 ## Manage Network
+
 [[/inception/ManageNetwork.png]]
 
     In order to ensure the network is up to date,
@@ -82,6 +86,7 @@ The End Point data in the practice needs to be maintained so that current data i
 There needs to be mechanisms for managing the network, providing appropriate review of audit logs and reviewing / maintaining end point connections.
 
 ## Manage End Point
+
 [[/inception/ManageEndPoint.png]]
 
     In order to ensure a practice's end point is working and appropriately connected to the right hub(s),
