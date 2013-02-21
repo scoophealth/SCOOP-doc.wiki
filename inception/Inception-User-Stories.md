@@ -18,13 +18,29 @@ Activities of the network require the proper documentation in the EMR. While the
 
 NOTE: We may, also, consider linking to a Personal Health Record. The use case map would look different for that and is not in scope at this time.
 
+## Develop a Question
+[[/inception/DevelopQuestion.png]]
+
+    In order to perform research, evaluate practice, or perform QI on the network
+    A Questioner should be able to
+    Work with the members of the network to develop a suitable question (or questions) that can be encoded and executed on the network.
+
+*Rationale*
+
+Not all questions can be answered on the network - some will require other data and some are not suited to the quantitative approach we are taking. Other questions cannot be answered in their current form. Potentially suitable questions need to be reviewed, modified and approved by the network prior to encoding. We have begun to develop processes and templates to support this work through one of our sub projects.
+
+Questions may come to the network to be reviewed in anticipation of a funding application, seeking feasibility assessment long before they potentially are run on the network.
+
+There will be a set of supporting documents to help with this process, based on some of our current work.
+
+
 ## [[Encode a Query|/inception/encodequery.feature]]
 
 [[/inception/encodequery.png]]
 
-    In order to translate a research question into something that can be utilized by the network
+    In order to translate an approved research question into something that can be utilized by the network
     A Network Question Manager should be able to
-    Encode the specified question in the Hub so it can be stored and later executed on the network.
+    Encode the specified question in the Hub so it can be stored and later executed on the network. 
 
 *Rationale*
 
