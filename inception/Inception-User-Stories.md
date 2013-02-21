@@ -18,7 +18,8 @@ Activities of the network require the proper documentation in the EMR. While the
 
 NOTE: We may, also, consider linking to a Personal Health Record. The use case map would look different for that and is not in scope at this time.
 
-## Develop a Question
+## [[Develop a Question|/inception/DevelopQuestion.feature]]
+
 [[/inception/DevelopQuestion.png]]
 
     In order to perform research, evaluate practice, or perform QI on the network
@@ -101,7 +102,7 @@ The End Point data in the practice needs to be maintained so that current data i
  
 There needs to be mechanisms for managing the network, providing appropriate review of audit logs and reviewing / maintaining end point connections.
 
-## Manage End Point
+## [[Manage End Point|/inception/ManageEndPoint.feature]]
 
 [[/inception/ManageEndPoint.png]]
 
