@@ -10,6 +10,7 @@
 ## General Topics
 - [[SCOOP Overall Design|SCOOP Design]]
 - [[SCOOP Actors|Actors]]
+- [[User Stories and Use Case Maps|Inception-User-Stories]]
 - [[System Architecture|Long-Term-Architecture]]
 - [[Development Process|Development-Process]]
 - [[Prototypical Questions|http://scoop.leadlab.ca/prototypical-questions]]
