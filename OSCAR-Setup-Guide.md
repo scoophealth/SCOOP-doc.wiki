@@ -86,9 +86,9 @@ _Note: 'vi' is a classic unix editor. If you don't like using that, you may use 
 
 Append the following lines to the file:
 
-    JAVA_HOME=/usr/lib/jvm/java-6-sun  
-    CATALINA_HOME="/usr/share/tomcat6"  
-    CATALINA_BASE="/var/lib/tomcat6"  
+    JAVA_HOME="/usr/lib/jvm/java-6-sun"
+    CATALINA_HOME="/usr/share/tomcat6"
+    CATALINA_BASE="/var/lib/tomcat6"
     ANT_HOME="/usr/share/ant"
 
 Because of the order in which we installed the packages, it is likely that Ubuntu has changed the default Java from our manually installed Oracle version back to the OpenJDK version. To correct that, we do the following:
