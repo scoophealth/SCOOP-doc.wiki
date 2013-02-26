@@ -12,6 +12,16 @@ Early questions will be simple and have limited data requirements. Later questio
 
 Questions won't be the only pieces that get worked on, of course, but the idea is that each delivery milestone, at least for the first several iterations, will add questioning capability to the system along with each release. There will be internal sprints that work on other aspects that get deployed as well (security hardening, more robust question management, etc.).
 
+## Tick Tock* Development
+
+We are adjusting our approach somewhat from solely question centric development to an alternating approach where one cycle we develop functionality related to a question and the second cycle will focus on quality. 
+
+Tick - new question. required new features, new data, new visualizations.
+
+Tock - quality. Paying down debt, refactoring, security enhancements, etc.
+
+* the name is borrowed from intel.
+
 ## Leverage Existing Products
 
 We want to work with existing open source projects where possible, adapting and extending to make them primary care relevant.
