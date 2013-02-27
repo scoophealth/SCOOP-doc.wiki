@@ -65,7 +65,7 @@ Queries are able to be stored once encoded and can build up over time. There nee
 A QUERY SET is a collection of related network queries that can be run as a batch. The set of queries provide a answer to a question and provide needed *context* to be able to interpret the answers returned. For example, a query set may also include some data quality queries to estimate quality of the answer.
 
 
-## [[Execute Query / Query Set|ExecuteQuery.feature]]2
+## [[Execute Query / Query Set|ExecuteQuery.feature]]
 
 [[/inception/ExecuteQueries.png]]
 
@@ -76,6 +76,20 @@ A QUERY SET is a collection of related network queries that can be run as a batc
 *Rationale*
 
 Queries need to be executed on the network when a question is to be answered. This is separated out so that the same question (query / query set) could be re-run at multiple points over time.
+
+## Review Answers
+
+[[/inception/ReviewAnswers.png]]
+
+    In order to confirm that the query has sufficiently answered the question
+    A Network Question Manager and Question should be able to
+    Review the findings from a query / query set and determine if the question / queries 
+    need to be revised or if the answer is sufficient.
+
+*Rationale*
+
+Query results may not properly answer the question - there may be issues with the translation of question to query or there may be data quality issues or the query results may trigger a refinement of the question itself. Indeed, we have seen this in practice in our early field work with questioners. So this user story captures the activities of answer review and question/query refinement. Some major changes to a question may require re-approval, but likely many will not.
+
 
 ## Update End Point Data
 
