@@ -82,7 +82,7 @@ Queries need to be executed on the network when a question is to be answered. Th
 [[/inception/ReviewAnswers.png]]
 
     In order to confirm that the query has sufficiently answered the question
-    A Network Question Manager and Question should be able to
+    A Network Question Manager and Questioner should be able to
     Review the findings from a query / query set and determine if the question / queries 
     need to be revised or if the answer is sufficient.
 
@@ -90,6 +90,17 @@ Queries need to be executed on the network when a question is to be answered. Th
 
 Query results may not properly answer the question - there may be issues with the translation of question to query or there may be data quality issues or the query results may trigger a refinement of the question itself. Indeed, we have seen this in practice in our early field work with questioners. So this user story captures the activities of answer review and question/query refinement. Some major changes to a question may require re-approval, but likely many will not.
 
+## Practice Reflection
+
+[[/inception/PracticeReflection.png]]
+
+    In order to answer questions that are relevant within a practice
+    A Practitioner along with their Practice Question Manager should be able to
+    Develop, reuse and execute queries / query sets on their own endpoint to provide answers.
+    
+*Rationale*
+
+One of the goals of the Physician Data Collaborative is to support local reflection as well as regional reflection. Thus, the local reflector allows for members of the practice to answer practice relevant questions. Queries from the hub should be reusable at the practice level. Finally, we have considered that local queries within a practice should be able to return patient lists (see .feature file). The rational for this last idea (which is very different than the what a network query through the Hub could do) is that there will be times when a network query generates a desire to act (e.g. if a query finds that there are patients on a contraindicated medication). The network cannot identify patients, but the practice should be able to rerun the query and get a list of patients that need to be recalled.
 
 ## Update End Point Data
 
