@@ -9,6 +9,7 @@ Early questions will be simple and have limited data requirements. Later questio
 - Iteration 0 will focus on basic demographics questions: what is the population breakdown of the network and how close is it to national averages.
 - Iteration 1 will look at issues of polypharmacy in the elderly
 - Iteration 2 will add in medication classes to look at the frequency of prescribed classes of drugs
+- Iteration 3 is focused on increasing the export layer and understanding the alignment between our test EMR and the data export specification.
 
 Questions won't be the only pieces that get worked on, of course, but the idea is that each delivery milestone, at least for the first several iterations, will add questioning capability to the system along with each release. There will be internal sprints that work on other aspects that get deployed as well (security hardening, more robust question management, etc.).
 
@@ -20,8 +21,8 @@ Tick - new question. required new features, new data, new visualizations.
 
 Tock - quality. Paying down debt, refactoring, security enhancements, etc.
 
-* the name is borrowed from intel.
+- * the name is borrowed from intel.
 
-## Leverage Existing Products
+## Collaborate with Existing Products
 
 We want to work with existing open source projects where possible, adapting and extending to make them primary care relevant.
