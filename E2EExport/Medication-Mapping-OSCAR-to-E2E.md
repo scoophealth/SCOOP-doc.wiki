@@ -99,6 +99,21 @@ _Team meeting 08-Feb-2013_
 - Not all mappings align. There is a possibility we must consider the route of entry to match more terms.
 - Flag with E2E specification holders.
 
+### Issue 5.1
+
+- Mapping DPD/Drugref Form to E2E is possible, but there exists some DPD terms that are unmappable to E2E vocabulary.
+
+**Options**
+
+- For all unmappable terms, since Form is R 0..1, it means we can omit that field.
+- Do not omit the field, but fill it in with a form of null value code.
+- Omit the field, but add an xml comment mentioning the DPD code - maintain conformance but also note original data.
+
+**Decision**
+
+- We decided to omit the field for unmappable terms, but leave an xml comment in the same location to let any human reader know the original form.
+- Flag with E2E specification holders.
+
 ### Issue 6
 
 - E2E's RouteOfAdministration has a specified list of possible entry points, but is missing IM (intramuscular).
