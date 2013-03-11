@@ -48,10 +48,10 @@ This will let our changes appear as if they started on the most recent RELEASE_1
 
 Because Git is a decentralized source control system, multiple developers will inevitably trample on each other when submitting their code. In order to avoid that, we will do a best attempt effort to keep the commit history sequential and merge-free. To do this, before commiting your latest work, make sure you get the latest version of the repo from Github, update your branch, replay your new work on top, and then push. The general steps are listed below.
 
-    git add .	(Stage your new changes)
+    git add .	(Stage all your planned new changes)
     git stash	(Save the changes to a stack and restore branch to last HEAD state)
     git fetch	(Retrieve any new commits remotely)
-    git merge	(Fast forward your head to latest commit)
+    git merge origin/e2e-exporter	(Fast forward your head to latest commit)
     git stash pop	(Reapply your new changes to the branch and resolve any conflicts if any)
     git commit -m "Message"		(Commit your change)
     git push origin e2e-exporter	(Push your commit back to repo)
