@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 1/30/2013
+Written by Jeremy Ho. Last edited: 3/14/2013
 
 This setup guide creates an Ubuntu 12.04.1 LTS Virtual Machine with the RELEASE 12.1 version of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
@@ -396,13 +396,15 @@ To enable this feature, do the following:
 
 `sudo vi /etc/default/tomcat6`
 
-Look for the JAVA_OPTS= line you edited before and add the following arguments:
+Look for the following line and uncomment it:
 
-`-Xdebug -Xrunjdwp:transport=dt_socket,address=8000,server=y,suspend=n`
+`JAVA_OPTS="${JAVA_OPTS} -Xdebug -Xrunjdwp:transport=dt_socket,address=8000,server=y,suspend=n"`
 
-So for example, the line could look something like this:
+So for example, the section could look something like this:
 
-`JAVA_OPTS="-Djava.awt.headless=true -Xmx1024m -Xms1024m -XX:MaxPermSize=512m -server -XX:+UseConcMarkSweepGC -Xdebug -Xrunjdwp:transport=dt_socket,address=8000,server=y,suspend=n"`
+    JAVA_OPTS="-Djava.awt.headless=true -Xmx1024m -Xms1024m -XX:MaxPermSize=512m -server -XX:+UseConcMarkSweepGC"
+    …
+    JAVA_OPTS="${JAVA_OPTS} -Xdebug -Xrunjdwp:transport=dt_socket,address=8000,server=y,suspend=n"
 
 Save the file, and perform a `sudo /etc/init.d/tomcat6 restart` to reboot the Tomcat server.
 
