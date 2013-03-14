@@ -1,6 +1,6 @@
 ## Current Iteration: 3
 - [[Iteration Overview|Iteration-3]]
-- Feature List
+- [[Feature List|Iteration-3-Feature-List]]
 - [[Architecture|Iteration-3-Architecture]]
 - [[Requirements|Iteration-3-Requirements]]
 - [[E2E|E2E-Export]]
@@ -20,6 +20,7 @@
 ## Resources
 - [[OSCAR Setup|OSCAR-Setup-Guide]]
 - [[Gateway & Hub Setup|Gateway-Hub-Setup]]
+- [[OSCAR Feature Template|OSCAR-Feature-Template-Notes]]
 
 ---
 ## Previous Iteration: 2
