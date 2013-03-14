@@ -72,4 +72,4 @@ _Team meeting 13-Mar-2013_
 
 Relevant OSCAR DB Tables: patientLabRouting, Hl7TextInfo, measurements, measurementsExt
 
-Labs Mapping Table
+[Labs Mapping Table](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdDNTXzBCNmdkSDNGYl85dVhWVDN3d1E)
