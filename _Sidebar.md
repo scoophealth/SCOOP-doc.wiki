@@ -3,7 +3,6 @@
 - [[Feature List|Iteration-3-Feature-List]]
 - [[Architecture|Iteration-3-Architecture]]
 - [[Requirements|Iteration-3-Requirements]]
-- [[E2E|E2E-Export]]
 - [[Visualization Requirements|Iteration-3-Visualization-Requirements]]
 - [[Test Specification|Iteration-3-Test-Specification]]
 
@@ -21,6 +20,7 @@
 - [[OSCAR Setup|OSCAR-Setup-Guide]]
 - [[Gateway & Hub Setup|Gateway-Hub-Setup]]
 - [[OSCAR Feature Template|OSCAR-Feature-Template-Notes]]
+- [[E2E|E2E-Export]]
 
 ---
 ## Previous Iteration: 2
