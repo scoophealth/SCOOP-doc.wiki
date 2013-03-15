@@ -6,11 +6,13 @@ The E2E Immunization section contains data pertaining to the specific patient's 
 
 **User Assumptions**
 
-- _Pending_
+- The provider will select one of the provided preventions in the UI
+- The old immunizations option will not be used
+- All form fields will be filled in if the data is available
 
 **Data Assumptions**
 
-- _Pending_
+- Preventions listed will be in a bounded list. We expect that all types of possible preventions are listed are the only ones that can appear.
 
 ## Issues
 
