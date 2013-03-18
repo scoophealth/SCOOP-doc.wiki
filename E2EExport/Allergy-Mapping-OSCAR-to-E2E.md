@@ -31,4 +31,4 @@ _Discussion: 14-Nov-2012_
 
 Relevant OSCAR DB Tables: allergy
 
-Allergies Mapping Table
+[Allergies Mapping Table](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdEp1NEhYUFJYeE5rMTlONkdjeU45Q2c)
