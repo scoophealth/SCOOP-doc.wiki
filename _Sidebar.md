@@ -1,4 +1,4 @@
-## Current Iteration: 3
+### Current Iteration: 3
 - [[Iteration Overview|Iteration-3]]
 - [[Feature List|Iteration-3-Feature-List]]
 - [[Architecture|Iteration-3-Architecture]]
@@ -6,7 +6,7 @@
 - [[Visualization Requirements|Iteration-3-Visualization-Requirements]]
 - [[Test Specification|Iteration-3-Test-Specification]]
 
-## General Topics
+### General Topics
 - [[SCOOP Overall Design|SCOOP Design]]
 - [[SCOOP Actors|Actors]]
 - [[User Stories and Use Case Maps|Inception-User-Stories]]
@@ -16,28 +16,28 @@
 - [[Current Meds vs Med List|Current-Medications-vs-Medication-List]]
 - [[Data Enrichment Design|Data-Enrichment]]
 
-## Resources
+### Resources
 - [[OSCAR Setup|OSCAR-Setup-Guide]]
 - [[Gateway & Hub Setup|Gateway-Hub-Setup]]
 - [[OSCAR Feature Template|OSCAR-Feature-Template-Notes]]
 - [[E2E|E2E-Export]]
 
 ---
-## Previous Iteration: 2
+### Previous Iteration: 2
 - [[Iteration Overview|Iteration-2]]
 - [[Feature List|Iteration-2-Feature-List]]
 - [[Architecture|Iteration-2-Architecture]]
 - [[Requirements|Iteration-2-Requirements]]
 - [[Test Plan|Iteration-2-Test-Plan]]
 
-## Previous Iteration: 1
+### Previous Iteration: 1
 - [[Iteration Overview|Iteration-1]]
 - [[Feature List|Iteration-1-Feature-List]]
 - [[Architecture|Iteration-1-Architecture]]
 - [[Requirements|Iteration-1-Requirements]]
 - [[Test Plan|Iteration-1-Test-Plan]]
 
-## Previous Iteration: 0
+### Previous Iteration: 0
 - [[Iteration Overview|Iteration-0]]
 - [[Feature List|Iteration-0-Feature-List]]
 - [[Architecture|Iteration-0-Architecture]]
