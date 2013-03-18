@@ -6,25 +6,31 @@ The E2E Labs section contains data pertaining to the specific patient's problem 
 
 **User Assumptions**
 
-- _Pending_
+- The provider will search for the disease and perform a code search for data entry
+- When no direct match is available, the provider will select the closest matching ICD9 code
+- Diseases which no longer apply to a patient will be deleted from the UI
 
 **Data Assumptions**
 
-- _Pending_
+- Although Disease Registry supports ichppccode, we will assume that all diagnoses will be encoded in only icd9
+- Ongoing concerns is outside exporter scope
 
 ## Issues
 
 ### Issue 1
 
-- _Pending_
+- User has the ability to enter diseases either through disease registry or ongoing concerns
+- Both methods of entry enter the database through different means - one is ICD9 while the other is freetext
 
 **Options**
 
-- _Pending_
+- Support both disease registry and ongoing concerns in the export
+- Bound support of problem list to just disease registry
 
 **Decision**  
 
-- _Pending_
+- We decided to bound the export to just the disease registry
+- Disease registry supports codified ICD9 diseases - this is more impactful than freetext entries and is easier to interpret
 
 ## Mapping
 
