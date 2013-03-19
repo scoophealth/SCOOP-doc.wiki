@@ -39,4 +39,4 @@ The E2E Immunization section contains data pertaining to the specific patient's 
 
 Relevant OSCAR DB Tables: prevention
 
-Immunization Mapping Table
+[Immunization Mapping Table](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdEVxOEZHNU9zeElnRTFZX2E5NXJvTWc)
