@@ -137,7 +137,7 @@ Afterwards, extract Mirth Connect, go into the Mirth Connect directory, and star
 
 Connect to http://localhost:8080 to start the Java Applet and begin configuration.
 
-Configuration instructions for Mirth may be found by going to [IT0 Configuration](https://github.com/scoophealth/SCOOP-doc/wiki/Iteration0-Configuration) or to the respective Iteration Configuration you want to implement.
+Configuration instructions for Mirth may be found by going to [IT0 Configuration](https://github.com/scoophealth/SCOOP-doc/wiki/Iteration-0-Configuration) or to the respective Iteration Configuration you want to implement.
 
 **OSCAR MySQL Access Update**
 
