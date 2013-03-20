@@ -27,8 +27,15 @@ In the config file, add the following:
     [alias]
     	pumaster = !"git checkout master;git fetch origin -v; git fetch upstream -v; git merge upstream/master"
     	pu121 = !"git checkout RELEASE_12_1;git fetch origin -v; git fetch upstream -v; git merge upstream/RELEASE_12_1"
+    	gerritpush = !"git push upstream HEAD:refs/for/master"
     	
-With this, you can now do `git pumaster` and it will fetch the origin, fetch the upstream, and merge the upstream updates to your local master branch. You can then do `git push origin master` to update our local repository on github with the new changes. `git pu121` also does a similar thing, but updates our local RELEASE_12_1 branch with the upstream version.
+With this, you can now do `git pumaster` and it will fetch the origin, fetch the upstream, and merge the upstream updates to your local master branch. You can then do `git push origin master` to update our local repository on github with the new changes. `git pu121` also does a similar thing, but updates our local RELEASE_12_1 branch with the upstream version. `git gerritpush` allows you to submit your code changes up to OSCAR's gerrit for code review and eventual inclusion into the main code.
+
+Lastly, in order to stay synced with the gerrit code review, we need to make sure our local repository is hooked into the commit messages. To do this, we do the following:
+
+`scp -p -P 29418 <user>@source.oscartools.org:hooks/commit-msg .git/hooks/`
+
+Remember to replace user with your own username. These hooks will allow us to work with the code review process and ammend our commits as needed.
 
 # Development
 
