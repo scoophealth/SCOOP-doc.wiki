@@ -36,4 +36,4 @@ The E2E Labs section contains data pertaining to the specific patient's problem 
 
 Relevant OSCAR DB Tables: dxResearch
 
-Problems Mapping Table
+[Problems Mapping Table](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdFN2MXpYRE0wOF9KQ1hjREl3R0hhbkE)
