@@ -1,6 +1,6 @@
-This page is to document how the temporary repo OSCAR-feature-template should be accessed/handled.
+This page is to document how the temporary repo OSCAR should be accessed/handled.
 
-The main intention for this repo's existence is to provide the SCOOP team with a repository to upload progressive commits to creating the feature "[Patient Demographic Export for Other Provinces - ID: 3563797](http://sourceforge.net/tracker/?func=detail&aid=3563797&group_id=66701&atid=515435)". We intend to have a branch within this repo with our changes, and have a daily update from the official OSCAR repo to keep things up to date. To this end, the following are instructions on how to set up your local repo to contribute.
+The main intention for this repo's existence is to provide the SCOOP team with a repository to upload progressive commits to creating the feature "[Patient Demographic Export for Other Provinces - ID: 3563797](http://sourceforge.net/tracker/?func=detail&aid=3563797&group_id=66701&atid=515435)". We intend to have a branch within this repo with our changes, and have a daily update from the official OSCAR repo to keep things up to date. To this end, the following are instructions on how to set up your local repo to contribute. We intend to return our development efforts in one week sprints back to the community through OSCAR's gerrit system.
 
 # Setup Instructions
 
@@ -39,7 +39,7 @@ Remember to replace user with your own username. These hooks will allow us to wo
 
 # Development
 
-To build our feature, we will branch from master and commit our additions to the branch "e2e-exporter". As an aside, the "feature-template" branch is an old branch based off of the master branch and is no longer being maintained. As we continue to add commits, we will frequently keep our local master and RELEASE_12_1 branches in sync with upstream, and attempt to keep our branch updated to the latest changes by rebasing our work on top of it.
+To build our feature, we will branch from master and commit our additions to the branch "scoop-dev". As an aside, the "e2e-exporter" and "feature-template" branch is an old branch based off of the master branch and is no longer being maintained. As we continue to add commits, we will frequently keep our local master and RELEASE_12_1 branches in sync with upstream, and attempt to keep our branch updated to the latest changes by rebasing our work on top of it.
 
 ## Rebasing
 
