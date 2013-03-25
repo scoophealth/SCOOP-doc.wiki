@@ -18,7 +18,7 @@ All components have a web deployment platform. OSCAR runs on the Apache Tomcat w
 
   In a web browser, launch the Mirth Connect admin interface from [[http://localhost:8080/]] and log in. The default username and password are both *admin*.
 
-  There are two channels used. They are run in close sequence. First all the records are removed from the query gateway mongodb by the *Purge Records in hQuery Gateway* channel. Immediately following - a record for each patient from OSCAR is loaded into the query-gateway mongodb by the *Load hQuery Gateway Database* channel.
+  There are two channels used. (The export file for each channel is included below.) They are run in close sequence. First all the records are removed from the query gateway mongodb by the *Purge Records in hQuery Gateway* channel. Immediately following - a record for each patient from OSCAR is loaded into the query-gateway mongodb by the *Load hQuery Gateway Database* channel.
 
   [[/Iteration0/images/configuration/mc-channels.jpg]]
 
