@@ -241,7 +241,7 @@ The following command starts the server. If you want, you may create a bash scri
 
 _Note: This section is untested - there may be connection issues with MongoDB since it's not installed on the Hub Server_
 
-_Note: The query-composer doesn't start up correctly with ruby 1.9.3.  All the other components seem to work fine with ruby 1.9.3._
+_Note: The query-composer doesn't run correctly with ruby 1.9.3.  All the other components seem to work fine with ruby 1.9.3.  The error with 1.9.3 relates to "cannot load such file -- date/delta"._
 
 First we need to get the source code for the gateway. We do this with the following:
 
