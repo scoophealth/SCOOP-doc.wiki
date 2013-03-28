@@ -11,9 +11,11 @@ All components have a web deployment platform. OSCAR runs on the Apache Tomcat w
 
   Because Mirth accesses the OSCAR MySQL database directly, it is only essential to have the database layer of OSCAR deployed in order for this prototype to be successful.
 
-  A set of anonymized demographics for 10,000 patients was developed to test this iteration. This is available in [[CSV format | /Iteration0/files/clinic1.csv]]. Place the file in the location of the OSCAR database (For MacOSX, this location is `/usr/local/mysql/data/oscar12/`. It can be loaded directly into the database using the MySQL command-line client and issuing the following statement `LOAD DATA INFILE 'clinic1.csv' INTO TABLE demographic FIELDS TERMINATED BY ',' LINES TERMINATED BY '\r' (hin, year_of_birth, month_of_birth, date_of_birth, sex, first_name, last_name);`.  
+  A set of anonymized demographics for 10,000 patients was developed to test this iteration. This is available in [[CSV format | /Iteration0/files/clinic1.csv]]. Place the file in the location of the OSCAR database (For MacOSX, this location is `/usr/local/mysql/data/oscar12/`. It can be loaded directly into the database using the MySQL command-line client and issuing the following statement `LOAD DATA INFILE 'clinic1.csv' INTO TABLE demographic FIELDS TERMINATED BY ',' LINES TERMINATED BY '\r' (hin, year_of_birth, month_of_birth, date_of_birth, sex, first_name, last_name);`.
+ 
 [Note 1: MySQL on Ubuntu will have a "file not found error" here.  An easy workaround is to copy the file to /tmp and then change the ownership of '/tmp/clinic1.csv' to belong to mysql.  See http://ubuntuforums.org/showthread.php?t=822084 for details.]
-[Note 2: The 'clinic1.csv' files contains many birthdates in the future.  The query-composer and query-gateway silently ignore such records which means that males plus females plus unknowns do not total 10000!]
+
+[Note 2: The 'clinic1.csv' files contains many birth dates that still lie in the future.  The query-composer and query-gateway silently ignore such records which means that males plus females plus unknowns do not total 10000!]
 
 ## Mirth
   We used Mirth Connect v2.2.1.5861. At the time (June 2012) this is available from the main [[Mirth download page|http://www.mirthcorp.com/community/downloads]]. Once downloaded and unpacked, a mirth service is started on the command-line by navigating to the `Mirth Connect` directory and issuing the statement `./mcservice start`. Respectively the Mirth service may be shutdown by issuing the command `./mcservice stop`.
