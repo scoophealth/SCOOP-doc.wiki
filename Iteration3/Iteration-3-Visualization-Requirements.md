@@ -15,9 +15,7 @@ For SCOOP we will consider the following visualizations:
 - Visualization of data quality in an answer
 - Venn Diagrams?
 
-
 ### Visualization Features
-
 
 Feature: xx-xx TITLE
     In order to visualize relative quantities
@@ -41,3 +39,12 @@ Feature: xx-xx TITLE
 
 ## Out of Scope Visualization
 For the current focus, we will assume that qualitative data visualizations are out of scope. Flowcharts, gantt charts, and other workflow / dependency charts are not in scope. Also, animated trends over time, while they can be powerful, are not needed at this time for SCOOP.
+
+#Fundamentals of Data and the process of constructing effective data visualizations
+The following topics will be addressed in the sections that follow:
+* Common relationships in quantitative data
+* Visual options for encoding quantitative data
+* Best and worst practices for representing select data relationships
+* An overall process for constructing (or not constructing) data visualizations
+
+Following the discussion of visualization strategies and tactics, an overview of open source visualization technologies will be provided, complete with a sampling of representative visualizations. 
