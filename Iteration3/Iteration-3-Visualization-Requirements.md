@@ -50,10 +50,13 @@ The following topics will be addressed in the sections that follow:
 Following the discussion of visualization strategies and tactics, an overview of open source visualization technologies will be provided, complete with a sampling of representative visualizations. 
 
 ### Common relationships in quantitative data
-Quantitative data consists of numbers.  Quantitative _information_ consists of numbers that have meaningful descriptions.  These **categorical** descriptions come in three flavors:
+Quantitative data consists of numbers.  When visualized, quantitative data is usually depicted _relative_ to some other category of interest.  The selection of those **categorical descriptions** is what helps to transform quantitative data into quantitative _information_.  These **categorical** descriptions, or scales,  come in three flavors:
 * Nominal - Categories of data that aren't really related, but instead just described by name (e.g. Doctor A, Doctor B, Doctor C)
 * Ordinal - Categories of data that are related in that they follow an implied order, although they aren't really quantified (e.g. underweight, normal weight, overweight)
 * Interval - Categories of data are related, ordered and represent quantitative values themselves (e.g. BMI < 15, BMI >= 15 and <25, BMI >=25)
 
-When visualizing data, it is helpful to understand what type of categorical descriptions will be used to illustrate patterns or relationships in the underlying dataset.
+When visualizing data, it is helpful to understand what type of categorical descriptions will be used to illustrate patterns or relationships in the underlying dataset.  Choice of categorical scale will dictate to  large degree what visualization tactic should be used to encode the relationship you are trying to depict.
+
+Here are seven common relationships one might try to depict with a quantitative data set:
+#### 1. Nominal Comparison
 
