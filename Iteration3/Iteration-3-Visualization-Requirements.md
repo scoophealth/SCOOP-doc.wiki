@@ -40,7 +40,7 @@ Feature: xx-xx TITLE
 ## Out of Scope Visualization
 For the current focus, we will assume that qualitative data visualizations are out of scope. Flowcharts, gantt charts, and other workflow / dependency charts are not in scope. Also, animated trends over time, while they can be powerful, are not needed at this time for SCOOP.
 
-## Fundamentals of Data and the process of constructing effective data visualizations
+## Data fundamentals and a process for constructing approporiate visualizations
 The following topics will be addressed in the sections that follow:
 * Common relationships in quantitative data
 * Visual options for encoding quantitative data
@@ -54,5 +54,6 @@ Quantitative data consists of numbers.  Quantitative _information_ consists of n
 * Nominal - Categories of data aren't related, just described by name (e.g. Doctor A, Doctor B, Doctor C)
 * Ordinal - Categories of data are related in that they are ordered, but not quantitative (e.g. underweight, normal weight, overweight)
 * Interval - Categories of data are related, ordered and represent quantitative values themselves (e.g. BMI < 15, BMI >= 15 and <25, BMI >=25)
+
 When visualizing data, it is helpful to understand what type of categorical descriptions will be used to illustrate patterns or relationships in the underlying dataset.
 
