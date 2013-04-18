@@ -40,19 +40,19 @@ Feature: xx-xx TITLE
 ## Out of Scope Visualization
 For the current focus, we will assume that qualitative data visualizations are out of scope. Flowcharts, gantt charts, and other workflow / dependency charts are not in scope. Also, animated trends over time, while they can be powerful, are not needed at this time for SCOOP.
 
-## Data fundamentals and a process for constructing approporiate visualizations
+## Data fundamentals for constructing visualizations
 The following topics will be addressed in the sections that follow:
 * Common relationships in quantitative data
 * Visual options for encoding quantitative data
 * Best and worst practices for representing select data relationships
-* An overall process for constructing (or not constructing) data visualizations
+* An overall process for constructing (or not constructing) appropriate data visualizations
 
 Following the discussion of visualization strategies and tactics, an overview of open source visualization technologies will be provided, complete with a sampling of representative visualizations. 
 
 ### Common relationships in quantitative data
 Quantitative data consists of numbers.  Quantitative _information_ consists of numbers that have meaningful descriptions.  These **categorical** descriptions come in three flavors:
-* Nominal - Categories of data aren't related, just described by name (e.g. Doctor A, Doctor B, Doctor C)
-* Ordinal - Categories of data are related in that they are ordered, but not quantitative (e.g. underweight, normal weight, overweight)
+* Nominal - Categories of data that aren't really related, but instead just described by name (e.g. Doctor A, Doctor B, Doctor C)
+* Ordinal - Categories of data that are related in that they follow an implied order, although they aren't really quantified (e.g. underweight, normal weight, overweight)
 * Interval - Categories of data are related, ordered and represent quantitative values themselves (e.g. BMI < 15, BMI >= 15 and <25, BMI >=25)
 
 When visualizing data, it is helpful to understand what type of categorical descriptions will be used to illustrate patterns or relationships in the underlying dataset.
