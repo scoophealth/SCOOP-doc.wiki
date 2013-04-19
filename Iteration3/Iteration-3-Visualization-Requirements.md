@@ -60,20 +60,26 @@ To guide selection of categorical scale, here are seven common relationships one
 Here, you just want to place categorical data measures side by side to facilitate comparison, with no desire to encourage ranking or identification of larger data patterns.
 * Number of patients per doctor
 * Number of tests per patient
+
 #### 2. Ranking
 Here, you want to facilitate more than just a comparison of nominal categories.  You want to draw attention to the relationship that exists between a category and its quantitative value.  Nominal just got ordinal, yo!
 * Number of patients per doctor, ordered by doctor with most to least patients
 * Number of telephone consultations by clinic, ordered by clinic with most to least consultations
+
 #### 3. Time Series 
 Here, you want to depict the relationship of quantitative measures as they were captured in equal and successive _intervals_ of time.
 * Billing revenues per month
 * Average number of minutes between check-in and examination per hour of operation
+
 #### 4. Parts-to-Whole
 Here, a set of nominal, ordinal or interval categories are depicted so that it becomes possible to see what proportion of the total quantity is represented by a given category.
 * Percentage of clinic revenue earned by clinic physicians
 * Percentage of clinic patients according to age bracket
+
 #### 5. Deviation
+
 #### 6. Distribution
+
 #### 7. Correlation
 
 
