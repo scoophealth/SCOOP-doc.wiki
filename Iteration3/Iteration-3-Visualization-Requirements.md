@@ -94,5 +94,8 @@ Here, you want to depict how quantitative values were observed across an entire 
 * Number of medications per patient, in ascending intervals of BMI
 
 #### 7. Correlation
+Here, you want to illustrate how two sets of quantitative data relate to one another, perhaps to look for a possible causal relationship.
+* KEYWORDS: increases with, varies with, follows, affected by, caused by
+* Correlation between serum hemoglobin and ferritin lab results in 1000 patients
 
 
