@@ -50,40 +50,49 @@ The following topics will be addressed in the sections that follow:
 Following the discussion of visualization strategies and tactics, an overview of open source visualization technologies will be provided, complete with a sampling of representative visualizations. 
 
 ### Common relationships in quantitative data
-Quantitative data consists of numbers.  When visualized, quantitative data is usually depicted _relative_ to some other category of interest.  The selection of those **categorical descriptions** is what helps to transform quantitative data into quantitative _information_.  These **categorical** descriptions, or scales,  come in three flavors:
+Quantitative data consists of numbers.  When visualized, quantitative data is usually depicted _relative_ to some other category of interest.  These **categorical** descriptions, or scales,  come in three flavors:
 * Nominal - Categories of data that aren't really related, but instead just described by name (e.g. Doctor A, Doctor B, Doctor C)
 * Ordinal - Categories of data that are related in that they follow an implied order, although they aren't really quantified (e.g. underweight, normal weight, overweight)
 * Interval - Categories of data are related, ordered and represent quantitative values themselves (e.g. BMI < 15, BMI >= 15 and <25, BMI >=25)
 
-To guide selection of categorical scale, here are seven common relationships one might try to depict with a quantitative data set:
+The following list describes 7 common relationships that graphs commonly depict.  When selecting a graphical design, it is best to start by identifying the relationship you'd like to communicate between your quantitative data set and the select categories of interest.
+
 #### 1. Nominal Comparison
 Here, you just want to place categorical data measures side by side to facilitate comparison, with no desire to encourage ranking or identification of larger data patterns.
 * Number of patients per doctor
 * Number of tests per patient
 
 #### 2. Ranking
-Here, you want to facilitate more than just a comparison of nominal categories.  You want to draw attention to the relationship that exists between a category and its quantitative value.  Nominal just got ordinal, yo!
+Here, you want to facilitate more than just a comparison of nominal categories.  You want to draw attention to the relationship that exists between a category and its quantitative value in some __order__ (e.g., from smallest to largest). 
+* KEYWORDS: larger than, smaller than, equal to, greater than
 * Number of patients per doctor, ordered by doctor with most to least patients
 * Number of telephone consultations by clinic, ordered by clinic with most to least consultations
 
 #### 3. Time Series 
-Here, you want to depict the relationship of quantitative measures as they were captured in equal and successive _intervals_ of time.
+Here, you want to depict the relationship of quantitative measures as they were captured in time.
+* KEYWORDS: change, rise, fluctuate, decline, grow, trend
 * Billing revenues per month
 * Average number of minutes between check-in and examination per hour of operation
+* Lab values at given times of day
 
 #### 4. Parts-to-Whole
 Here, a set of nominal, ordinal or interval categories are depicted so that it becomes possible to see what proportion of the total quantity is represented by a given category.
+* KEYWORDS: rate of total, percentage of total, share of total, accounts for X of total
 * Percentage of clinic revenue earned by clinic physicians
 * Percentage of clinic patients according to age bracket
 
 #### 5. Deviation
-
+Here, you are interested in illustrating how a set of quantitative values belonging to certain categories __differ__ from a set of reference values.
+* KEYWORDS: variance, difference, plus or minus, relative to
+* Average difference between target weight and actual weight in patients from three different intervention groups
+* Degree to which systolic blood pressure measurement changed compared to previous month's value
+ 
 #### 6. Distribution
+Here, you want to depict how quantitative values were observed across an entire range of ordinal or interval categories.
+* KEYWORDS: frequency, distribution, range, concentration, normal curve
+* Number of patients with a chronic condition, in ascending age categories
+* Number of medications per patient, in ascending intervals of BMI
 
 #### 7. Correlation
-
-
-
-When visualizing data, it is helpful to understand what type of categorical descriptions will be used to illustrate patterns or relationships in the underlying dataset.  Choice of categorical scale will dictate to  large degree what visualization tactic should be used to encode the relationship you are trying to depict.
 
 
