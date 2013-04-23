@@ -45,7 +45,6 @@ The following topics will be addressed in the sections that follow:
 * Common relationships in quantitative data
 * Visual options for encoding quantitative data
 * Best and worst practices for representing select data relationships
-* An overall process for constructing (or not constructing) appropriate data visualizations
 
 Following the discussion of visualization strategies and tactics, an overview of open source visualization technologies will be provided, complete with a sampling of representative visualizations. 
 
@@ -98,4 +97,13 @@ Here, you want to illustrate how two sets of quantitative data relate to one ano
 * KEYWORDS: increases with, varies with, follows, affected by, caused by
 * Correlation between serum hemoglobin and ferritin lab results in 1000 patients
 
+### Tips for encoding select quantitative data relationships
+Before talking about specific graph types, here is a quick list of the visual **objects** commonly used to encode quantitative values:
+* Points
+* Lines
+* Vertical Bars
+* Horizontal Bars
+* Vertical Boxes
+* Horizontal Boxes
 
+When designing a graph to represent a given data relationship, 
