@@ -84,3 +84,14 @@ Now, on to some best practices for using certain graph types to represent common
 
 <a name="best" />
 ## Best practices in encoding quantitative data relationships
+### 1. Nominal Comparisons
+* Goal: Emphasize distinctness between quantitative values of each category
+* Best bet: Horizontal or vertical bar chart
+* Exceptions:  If the quantities across categories are so similar that they mask differences, consider narrowing the quantitative scale (i.e., not starting at zero) and replacing bars with points to create a dot plot, rather than a bar chart.
+
+### 2. Ranking
+* Goal: Emphasize both distinctness of categorical values and relative sizes
+* Best bet: Bar chart, sorted by bar length.  If you want to highlight the lowest values, order according to ascending lengths from either left to right or top to bottom depending on graph orientation.
+* Exceptions: Again, if categorical quantities are excessively similar, narrow the scale and replace bars with dots.
+
+###
