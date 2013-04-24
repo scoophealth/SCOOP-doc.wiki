@@ -12,7 +12,7 @@ Quantitative data consists of numbers.  When visualized, quantitative data is us
 * Ordinal - Categories of data that are related in that they follow an implied order, although they aren't really quantified (e.g. underweight, normal weight, overweight)
 * Interval - Categories of data are related, ordered and represent quantitative values themselves (e.g. BMI < 15, BMI >= 15 and <25, BMI >=25)
 
-The following list describes 7 common relationships that graphs commonly depict.  When selecting a graphical design, it is best to start by identifying the relationship you'd like to communicate between your quantitative data set and the select categories of interest.
+When selecting a graphical design, it is best to start by identifying the relationship you'd like to communicate with your quantitative data set.  Depending on the selection of the categorical descriptors, you will likely want to communicate one of the seven following data relationships:
 
 ### 1. Nominal Comparison
 Here, you just want to place categorical data measures side by side to facilitate comparison, with no desire to encourage ranking or identification of larger data patterns.
@@ -55,7 +55,7 @@ Here, you want to illustrate how two sets of quantitative data relate to one ano
 * KEYWORDS: increases with, varies with, follows, affected by, caused by
 * Correlation between serum hemoglobin and ferritin lab results in 1000 patients
 
-## Tips for encoding select quantitative data relationships
+## Methods for encoding select quantitative data and data relationships
 Before talking about specific graph types, here is a quick list of the visual **objects** commonly used to encode quantitative values:
 * Points
 * Lines
@@ -63,5 +63,17 @@ Before talking about specific graph types, here is a quick list of the visual **
 * Horizontal Bars
 * Vertical Boxes
 * Horizontal Boxes
+
+And here are the common visual attributes that can be manipulated to communicate __quantities__ of things:
+* **2-D position** - higher things (or rightmost things) are perceived to represent greater quantities
+* **Length** - longer things are perceived to represent greater quantities
+* **Width**: - wider things are perceived to represent greater quantities (however, length does this better)
+* **Size**: - larger things are perceived to represent greater quantities
+** However, our ability to translate size differences, especially differences between 2-D areas, to quantity differences are limited
+* **Color Intensity**: more saturated things are perceived to represent greater quantities 
+** However, our ability to translate intensity differences to quantity differences are limited
+
+
+ 
 
 When designing a graph to represent a given data relationship, 
