@@ -109,8 +109,9 @@ Now, on to some best practices for using certain graph types to represent common
 
 ### 5. Deviation
 * Goal: Display differences between one or more quantitative data sets and a reference data set.
-* Best bet: Bar charts - ranked or unranked, horizontal or vertical - with a quantitative axis where zero represents no deviation at all.  Graph the deviation directly rather than have your viewer try and deduce the deviation by guessing at the difference in length between one bar that represents the actual value and another bar that represents the reference value.  That is, use one bar per category to directly illustrate the deviance between each pair of actual and reference values.  
+* Best bet: Bar charts - ranked or unranked, horizontal or vertical - with a quantitative axis where zero represents no deviation at all.  Use one bar per category to directly illustrate the deviance between each pair of actual and reference values.  
 * Exception: If you wish to display deviation through time, then use a time-series like line graph and again plot the deviation directly using just a single line.
+* Avoid: Using a separate bar or line for actual and reference values, which then requires viewers to a) deduce the quantity expressed by each bar or point along the line and then b) calculate the difference between those quantities.
 
 ### 6. Distribution
 Here, we need to consider whether we are talking about a single or a multiple distribution:
@@ -122,3 +123,7 @@ Here, we need to consider whether we are talking about a single or a multiple di
 * Exception: If you have a small data set, and want the viewer to be able to visualize every data point in the distribution, then consider using points in a __strip plot__.  If your data set is a little larger then you can consider using points that are slightly transparent and jittered so that variations in color intensity can be used to represent quantitative differences.
 
 #### b. Multiple Distributions
+* Goal: Show how often multiple things occur across a distribution of intervals
+* Best bet: If you've got just a few distributions and a smart audience and/or you are good teacher, box plots (horizontal or vertical) are hard to beat.  They communicate a lot of information about a category's distribution, but they take time to interpret.  To create an easier to interpret box plot, considering using boxes to represent just three of the seven facts that a full box-and-whisker shape is capable to communicating: the high, low and median values of a distribution.
+* Exceptions: If you've only got a few distributions to visualize, consider using a series of lines to give you a set of overlaid frequency polygons.  Again, the frequency polygons will highlight the overall shape of each distribution.
+* Exceptions: If you've got more than five distributions to graph, 
