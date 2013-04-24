@@ -1,8 +1,8 @@
 # Data fundamentals for constructing visualizations
 The following topics will be addressed in the sections that follow:
 * [Common relationships in quantitative data](#common)
-* Visual options for encoding quantitative data
-* Best and worst practices for representing select data relationships
+* [Visual options for encoding quantitative data](#visoptions)
+* [Best practices for representing select data relationships](#best)
 
 Following the discussion of visualization strategies and tactics, an overview of open source visualization technologies will be provided, complete with a sampling of representative visualizations. 
 
@@ -56,6 +56,7 @@ Here, you want to illustrate how two sets of quantitative data relate to one ano
 * KEYWORDS: increases with, varies with, follows, affected by, caused by
 * Correlation between serum hemoglobin and ferritin lab results in 1000 patients
 
+<a name="visoptions" />
 ## Visual options for encoding data
 Before talking about specific graph types, here is a quick list of the visual **objects** commonly used to encode quantitative values:
 * Points
@@ -81,4 +82,5 @@ And, finally, here are the common "pre-attentive" visual attributes that can be 
 
 Now, on to some best practices for using certain graph types to represent common quantitative data relationships...
 
+<a name="best" />
 ## Best practices in encoding quantitative data relationships
