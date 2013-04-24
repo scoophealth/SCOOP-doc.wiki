@@ -1,39 +1,37 @@
 # E2E Mapping Risk Factors Section
 
-The E2E Labs section contains data pertaining to the specific patient's problem list. It covers chronic diseases and ailments as well as other noteable medical problems a patient may have.
+The E2E Risk Factors section contains data pertaining to the specific patient's risk factors. It covers factors that may have a medical impact on the care of hte patient like smoking status, social behaviors, environment, etc.
 
 ## General Assumptions
 
 **User Assumptions**
 
-- The provider will search for the disease and perform a code search for data entry
-- When no direct match is available, the provider will select the closest matching ICD9 code
-- Diseases which no longer apply to a patient will be deleted from the UI
+- The provider shall enter all risk factor entries into OSCAR under the Risk Factors section of the Encounter page
+- All relevant fields presented will be filled with data if applicable
 
 **Data Assumptions**
 
-- Although Disease Registry supports ichppccode, we will assume that all diagnoses will be encoded in only icd9
-- Ongoing concerns is outside exporter scope
+- We expect risk factor data to be a freetext field which will make sense to a human reader
+- Risk Factor data will not be entered in other parts of OSCAR
 
 ## Issues
 
 ### Issue 1
 
-- User has the ability to enter diseases either through disease registry or ongoing concerns
-- Both methods of entry enter the database through different means - one is ICD9 while the other is freetext
+- The E2E spec does not contain an example Risk Factors section to refer to.
 
 **Options**
 
-- Support both disease registry and ongoing concerns in the export
-- Bound support of problem list to just disease registry
+- Attempt to generate a template based soly on the implementation guide
+- Wait for GPI to release an eample risk factor section
 
 **Decision**  
 
-- We decided to bound the export to just the disease registry
-- Disease registry supports codified ICD9 diseases - this is more impactful than freetext entries and is easier to interpret
+- Waiting for an example isn't very useful, so we decided to put together the section based on the implementation guide
+- Need to flag this to GPI
 
 ## Mapping
 
-Relevant OSCAR DB Tables: dxResearch
+Relevant OSCAR DB Tables: casemgmt_note, casemgmt_note_ext
 
-[Problems Mapping Table](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdFN2MXpYRE0wOF9KQ1hjREl3R0hhbkE)
+[Risk Factors Mapping Table](https://github.com/scoophealth/SCOOP-doc/wiki/Risk-Factors-Mapping-OSCAR-to-E2E)

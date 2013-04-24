@@ -1,39 +1,38 @@
 # E2E Mapping Personal History Section
 
-The E2E Labs section contains data pertaining to the specific patient's problem list. It covers chronic diseases and ailments as well as other noteable medical problems a patient may have.
+The E2E Personal History section contains data pertaining to the specific patient's personal history. Social factors or environmental factors that could affect the health of the patient would be saved here. In OSCAR, Social History is used interchangably with Personal History.
 
 ## General Assumptions
 
 **User Assumptions**
 
-- The provider will search for the disease and perform a code search for data entry
-- When no direct match is available, the provider will select the closest matching ICD9 code
-- Diseases which no longer apply to a patient will be deleted from the UI
+- The provider shall enter all personal history entries into OSCAR under the Social History section of the Encounter page
+- All relevant fields presented will be filled with data if applicable
 
 **Data Assumptions**
 
-- Although Disease Registry supports ichppccode, we will assume that all diagnoses will be encoded in only icd9
-- Ongoing concerns is outside exporter scope
+- We expect social history data to be a freetext field which will make sense to a human reader
+- Social History data will not be entered in other parts of OSCAR
 
 ## Issues
 
 ### Issue 1
 
-- User has the ability to enter diseases either through disease registry or ongoing concerns
-- Both methods of entry enter the database through different means - one is ICD9 while the other is freetext
+- The E2E spec does not have a Personal/Social History section.
 
 **Options**
 
-- Support both disease registry and ongoing concerns in the export
-- Bound support of problem list to just disease registry
+- Decide to redirect the data to a similar section of the E2E
+- Omit the section for exporting and consult GPI
 
 **Decision**  
 
-- We decided to bound the export to just the disease registry
-- Disease registry supports codified ICD9 diseases - this is more impactful than freetext entries and is easier to interpret
+- We decided that the data stored in Personal History matched up closest to the Risk Factors section.
+- All social history data will appear in the risk factors section of the E2E export for now.
+- Need to flag this to GPI
 
 ## Mapping
 
-Relevant OSCAR DB Tables: dxResearch
+Relevant OSCAR DB Tables: casemgmt_note, casemgmt_note_ext
 
-[Problems Mapping Table](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdFN2MXpYRE0wOF9KQ1hjREl3R0hhbkE)
+[Personal History Mapping Table](https://github.com/scoophealth/SCOOP-doc/wiki/Personal-History-Mapping-OSCAR-to-E2E)
