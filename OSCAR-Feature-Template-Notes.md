@@ -1,6 +1,6 @@
 This page is to document how the temporary repo OSCAR should be accessed/handled.
 
-The main intention for this repo's existence is to provide the SCOOP team with a repository to upload progressive commits to creating the feature "[Patient Demographic Export for Other Provinces - ID: 3563797](http://sourceforge.net/tracker/?func=detail&aid=3563797&group_id=66701&atid=515435)". We intend to have a branch within this repo with our changes, and have a daily update from the official OSCAR repo to keep things up to date. To this end, the following are instructions on how to set up your local repo to contribute. We intend to return our development efforts in one week sprints back to the community through OSCAR's gerrit system.
+The main intention for this repo's existence is to provide the SCOOP team with a repository to upload progressive commits to creating the feature "[Patient Demographic Export for Other Provinces - ID: 3563797](http://sourceforge.net/tracker/?func=detail&aid=3563797&group_id=66701&atid=515435)". We intend to have a branch within this repo with our changes, and frequently update from the official OSCAR repo to keep things up to date. To this end, the following are instructions on how to set up your local repo to contribute. We intend to return our development efforts in one week sprints back to the community through OSCAR's gerrit system.
 
 # Setup Instructions
 
@@ -43,13 +43,13 @@ To build our feature, we will branch from master and commit our additions to the
 
 ## Rebasing
 
-    git checkout RELEASE_12_1
-    git pu121
-    git push origin RELEASE_12_1
-    git checkout e2e-export
-    git pull --rebase origin RELEASE_12_1
+    git checkout master
+    git pumaster
+    git push origin master
+    git checkout scoop-dev
+    git pull --rebase origin master
 
-This will let our changes appear as if they started on the most recent RELEASE_12_1 change. Doing the rebase repeatedly however introduces some issues. Since we are rewriting history on our e2e-exporter branch consistently, we will be forcing that branch on our github repo to be overwritten instead of merging on top of it (aka people won't be able to fast-forward with it anymore). Since this is prone to potential history corruption, this will be done in a controlled setting when all developers are on the same page.
+This will let our changes appear as if they started on the most recent master change. Doing the rebase repeatedly however introduces some issues. Since we are rewriting history on our scoop-dev branch consistently, we will be forcing that branch on our github repo to be overwritten instead of merging on top of it (aka people won't be able to fast-forward with it anymore). Since this is prone to potential history corruption, this will be done in a controlled setting when all developers are on the same page.
 
 ## Submitting Commits
 
@@ -58,20 +58,54 @@ Because Git is a decentralized source control system, multiple developers will i
     git add .	(Stage all your planned new changes)
     git stash	(Save the changes to a stack and restore branch to last HEAD state)
     git fetch	(Retrieve any new commits remotely)
-    git merge origin/e2e-exporter	(Fast forward your head to latest commit)
+    git merge origin/scoop-dev	(Fast forward your head to latest commit)
     git stash pop	(Reapply your new changes to the branch and resolve any conflicts if any)
+    git add . (Re-add all your planned new changes)
     git commit -m "Message"		(Commit your change)
-    git push origin e2e-exporter	(Push your commit back to repo)
+    git push origin scoop-dev	(Push your commit back to repo)
 
 ## Submitting back to OSCAR
 
-When we reach a point where we are ready to commit back to the upstream, we will squash all of our feature-template commits to one commit, rebase to the most recent master branch commit, and push that upstream to submit our changes. Specifics on how to do this are still pending.
+When we reach a point where we are ready to commit back to the upstream, we will squash all of our feature-template commits to one commit, rebase to the most recent master branch commit, and push that upstream to submit our changes. The reason we do this is to take the brunt of the merge work. It is better that we resolve the merge conflicts ourselves instead of forcing others to resolve them.
 
 [[images/architecture/FeatureTemplateDiagram.png]]
 
-The diagram above gives an idea of what we want to accomplish. Gerrit 1 represents the original main repository from gerrit where we pulled from originally. Github 1 is our local scoophealth repository where we will put our work at. As we create commits such as E and F, we will periodically merge in the new changes from master into the feature-template branch.
+The diagram above gives an idea of what we want to accomplish. Gerrit 1 represents the original main repository from gerrit where we pulled from originally. Github 1 is our local scoophealth repository where we will put our work at. As we create commits such as E and F, we will periodically merge via rebasing the new changes from master into the scoop-dev branch.
 
-Once we are happy with the e2e-exporter branch and are ready to commit back to gerrit upstream, we will squash all of the e2e-exporter branch into one commit as shown on Github 2, and then we will merge that to the master branch on node H. What this will look like for Gerrit in Gerrit 2 is that we made a bunch of changes in one commit, and then merged them back into master. This way, we will be able to track all our development changes, and when we are done, submit the feature as one nice commit to the OSCAR community.
+Once we are happy with the scoop-dev branch and are ready to commit back to gerrit upstream, we will squash all of the scoop-dev branch into one commit as shown on Github 2, and then we will merge that to the master branch on node H. What this will look like for Gerrit in Gerrit 2 is that we made a bunch of changes in one commit, and then merged them back into master. This way, we will be able to track all our development changes, and when we are done, submit the feature as one nice commit to the OSCAR community.
+
+---
+
+In order to retain our local commit history with scoop-dev, we will make a copy of that branch and name it something like 2013w17. This lets us retain our commit history should we want to look it up again; with 2013w17, it means that the copy branch was generated on the 17th week of 2013. Creating this copy branch must be done before the squash; otherwise we will not retain the history.
+
+Once the copy is generated, we can squash the scoop-dev branch to one commit, and merge that back into master, test and submit back to the community. When that is done, we will delete the scoop-dev branch, and recreate it based off of the merge we performed earlier on scoop-dev to master. The reason we do this is to always make sure that our development is in the same branch, and be able to have reasonably clear sprints be visible in the commit history. The steps to do this are found below.
+
+    git checkout scoop-dev
+    git push origin scoop-dev:2013w17 (create a new remote branch copy of scoop-dev)
+    git rebase -i master (open the interactive rebaser)
+
+At this point, you will get a file with a list of commits and picks. To transform all of them to a single commit, leave the first commit as a pick (and edit the commit message if you want), and for all subsequent commits, replace the word pick with squash. For example:
+
+    pick fda59df commit 1
+    pick x536897 commit 2
+    pick c01a668 commit 3
+
+Should become
+
+    pick fda59df commit 1
+    squash x536897 commit 2
+    squash c01a668 commit 3
+
+Afterwards, save the file and git will perform the squash. Afterwards, you can then merge it back into master and go from there.
+
+    git checkout master
+    git merge scoop-dev
+    git push origin :scoop-dev (this command will delete our scoophealth scoop-dev branch)
+    git branch -D scoop-dev (this command will delete your local computer's copy of scoop-dev)
+    git checkout -b scoop-dev (this will create a new scoop-dev branch based off of the latest master with the previous squashed scoop-dev)
+    git push origin scoop-dev:scoop-dev (this will create a new scoop-dev branch on the scoophealth repo)
+
+From this point onwards, you may continue development on scoop-dev, and address any code tweaks and changes requested from the community on the master branch.
 
 # Design
 
