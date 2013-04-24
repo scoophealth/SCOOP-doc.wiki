@@ -64,14 +64,19 @@ Before talking about specific graph types, here is a quick list of the visual **
 * Vertical Boxes
 * Horizontal Boxes
 
-And here are the common visual attributes that can be manipulated to communicate __quantities__ of things:
+And here is a list of visual attributes that are commonly used to encode categorical items:
+* 2-D position- each category's value(s) occupy a distinct space in the graph
+* Hue - each category's value(s) have a distinct color
+* Point shape - each category's value(s) have a distinct shape
+* Fill pattern - each category's value(s) have a distinct fill (can be problematic if fill selection is poor)
+* Line style  - each category's value(s) have a distinct line style
+
+And, finally, here are the common "pre-attentive" visual attributes that can be manipulated to communicate __quantities__ of things.  Keep in mind that our powers of perception are such that they can be overwhelmed by manipulating more than two visual attributes within a single graphical visualization - especially when variants are too subtle to be easily perceived:
 * **2-D position** - higher things (or rightmost things) are perceived to represent greater quantities
 * **Length** - longer things are perceived to represent greater quantities
-* **Width**: - wider things are perceived to represent greater quantities (however, length does this better)
-* **Size**: - larger things are perceived to represent greater quantities
-** However, our ability to translate size differences, especially differences between 2-D areas, to quantity differences are limited
-* **Color Intensity**: more saturated things are perceived to represent greater quantities 
-** However, our ability to translate intensity differences to quantity differences are limited
+* **Width**: - wider things are perceived to represent greater quantities.  However, length does this better.
+* **Size**: - larger things are perceived to represent greater quantities. However, our ability to translate size differences, especially differences between 2-D areas, to quantity differences is limited
+* **Color Intensity**: more saturated things are perceived to represent greater quantities. However, our ability to translate intensity differences to quantity differences is limited.
 
 
  
