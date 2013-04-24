@@ -1,6 +1,6 @@
 # Data fundamentals for constructing visualizations
 The following topics will be addressed in the sections that follow:
-* Common relationships in quantitative data
+* [Common relationships in quantitative data](#Common-relationships-in-quantitative-data)
 * Visual options for encoding quantitative data
 * Best and worst practices for representing select data relationships
 
