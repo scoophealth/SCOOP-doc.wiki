@@ -94,4 +94,31 @@ Now, on to some best practices for using certain graph types to represent common
 * Best bet: Bar chart, sorted by bar length.  If you want to highlight the lowest values, order according to ascending lengths from either left to right or top to bottom depending on graph orientation.
 * Exceptions: Again, if categorical quantities are excessively similar, narrow the scale and replace bars with dots.
 
-###
+### 3. Time Series
+* Goal: Display quantitative values as they were observed sequentially in time.
+* Best bet: Line graph - with or without points
+* Exception: If you want to emphasize each distinct category (e.g. sales per month), more than you want to illustrate the pattern over time, consider using vertical bars in a bar chart.  And, if you want to demonstrate how the __distribution__ of values differed in distinct time periods, consider using vertical boxes in a box plot.
+* Exception: If the values were not collected at regular intervals, use only points as a line may suggest data was known at an interval where it was never actually measured.
+* Avoid: Using horizontal orientations for bar charts and box plots because people will tend to project the flow of time onto the x-axis, when in fact, that dimension will reflect quantity not intervals of time. 
+
+### 4. Parts-to-whole
+* Goal: Display the proportion of each category's quantity to the whole.
+* Best bet: Bar charts - ranked or unranked, horizontal or vertical.  Use a good title so that people understand they are looking at a parts-to-whole display.
+* Exception: If your quantitative axis uses __units of measure__ rather than percentages and you want viewers to simultaneously see the wholes of each category, as well as be able to better estimate the values of each corresponding sub-category, then consider using stacked bars in either a horizontal or vertical stacked bar chart.
+* Avoid: Pie charts.  Our ability to accurately compare 2-D areas of pie wedges pales in comparison to our ability to compare lengths and 2-D positions.  Thus, bars always communicate quantity better than wedges.
+
+### 5. Deviation
+* Goal: Display differences between one or more quantitative data sets and a reference data set.
+* Best bet: Bar charts - ranked or unranked, horizontal or vertical - with a quantitative axis where zero represents no deviation at all.  Graph the deviation directly rather than have your viewer try and deduce the deviation by guessing at the difference in length between one bar that represents the actual value and another bar that represents the reference value.  That is, use one bar per category to directly illustrate the deviance between each pair of actual and reference values.  
+* Exception: If you wish to display deviation through time, then use a time-series like line graph and again plot the deviation directly using just a single line.
+
+### 6. Distribution
+Here, we need to consider whether we are talking about a single or a multiple distribution:
+
+#### a. Single Distributions
+* Goal: Show how often something occurs across a distribution of intervals
+* Best bet: Vertical bars with no spaces between interval categories - otherwise known as a __histogram__.
+* Exception: If you want viewers to see the shape of the distribution more than you want them to focus on the values of individual intervals, then use a line rather than bars.  This will give you what is called a __frequency polygon__.
+* Exception: If you have a small data set, and want the viewer to be able to visualize every data point in the distribution, then consider using points in a __strip plot__.  If your data set is a little larger then you can consider using points that are slightly transparent and jittered so that variations in color intensity can be used to represent quantitative differences.
+
+#### b. Multiple Distributions
