@@ -1,11 +1,12 @@
 # Data fundamentals for constructing visualizations
 The following topics will be addressed in the sections that follow:
-* [Common relationships in quantitative data](#Common-relationships-in-quantitative-data)
+* [Common relationships in quantitative data](#common)
 * Visual options for encoding quantitative data
 * Best and worst practices for representing select data relationships
 
 Following the discussion of visualization strategies and tactics, an overview of open source visualization technologies will be provided, complete with a sampling of representative visualizations. 
 
+<a name ="common" />
 ## Common relationships in quantitative data
 Quantitative data consists of numbers.  When visualized, quantitative data is usually depicted _relative_ to some other category of interest.  These **categorical** descriptions, or scales,  come in three flavors:
 * Nominal - Categories of data that aren't really related, but instead just described by name (e.g. Doctor A, Doctor B, Doctor C)
