@@ -22,4 +22,4 @@ N/A
 
 Relevant OSCAR DB Tables: casemgmt_note, casemgmt_note_ext
 
-[Alerts Mapping Table](https://github.com/scoophealth/SCOOP-doc/wiki/Alerts-Mapping-OSCAR-to-E2E)
+[Alerts Mapping Table](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdFJFWlVvdlllb1dRNVJIbTl6bWItSkE)

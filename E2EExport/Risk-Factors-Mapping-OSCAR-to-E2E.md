@@ -34,4 +34,4 @@ The E2E Risk Factors section contains data pertaining to the specific patient's 
 
 Relevant OSCAR DB Tables: casemgmt_note, casemgmt_note_ext
 
-[Risk Factors Mapping Table](https://github.com/scoophealth/SCOOP-doc/wiki/Risk-Factors-Mapping-OSCAR-to-E2E)
+[Risk Factors Mapping Table](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdGZGdFlWaHdVYndWNndUbEV4MGdGZ2c)

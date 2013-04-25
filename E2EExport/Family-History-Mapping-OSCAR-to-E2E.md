@@ -35,4 +35,4 @@ The E2E Family History section contains data pertaining to the conditions that t
 
 Relevant OSCAR DB Tables: casemgmt_note, casemgmt_note_ext
 
-[Family History Mapping Table](https://github.com/scoophealth/SCOOP-doc/wiki/Family-History-Mapping-OSCAR-to-E2E)
+[Family History Mapping Table](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdFN4X1owOGxIRWx3R0FobmwyUUlCTmc)

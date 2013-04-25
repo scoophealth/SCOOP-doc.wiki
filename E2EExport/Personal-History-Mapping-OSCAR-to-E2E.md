@@ -35,4 +35,4 @@ The E2E Personal History section contains data pertaining to the specific patien
 
 Relevant OSCAR DB Tables: casemgmt_note, casemgmt_note_ext
 
-[Personal History Mapping Table](https://github.com/scoophealth/SCOOP-doc/wiki/Personal-History-Mapping-OSCAR-to-E2E)
+[Personal History Mapping Table](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdElNVnFCYlYwalczTjJCSVhSZnNrMWc)
