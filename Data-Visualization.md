@@ -148,7 +148,20 @@ There are many other things to think about when creating quantitative visualizat
 Just go here: http://colorbrewer2.org/
 
 ### Using multiple graphs in a series
+At times you will want to graph data sets using more than one quantitative scale and more than one or two categorical variables.  To avoid situations using multiple axes and an overwhelming number of bars, lines or points, consider using multiple _small_ graphs arranged in a horizontal or vertical panel or matrix.  The _small multiples_ or _trellis_ graphs allow the viewer to see individual categorical patterns as well as pick out patterns in the large collection of categories.
+
 ### Graph types to avoid
+The _silly seven_ are:
+1. Pastry charts (pies and donuts)
+2. Radar charts - 
+3. Area charts for combining part-to-whole and time-series relationships
+4. Circle charts
+5. Unit charts
+6. Funnel charts
+7. Waterfall charts for simple part-to-whole relationships
+
+And avoid 3-D trickery for all graph types.
+
 ### When to use tables instead of graphs
 Graphs are great tools to use when the __shape__ of the data is capable of conveying the desired message and when you want a display to revel relationships among sets of values.  Other times though, tables are better way of communicating messages about data.  Use tables when:
 * Readers want to lookup individual values
