@@ -3,6 +3,8 @@ The following topics will be addressed in the sections that follow:
 * [Common relationships in quantitative data](#common)
 * [Visual options for encoding quantitative data](#visoptions)
 * [Best practices for representing select data relationships](#best)
+* [Other considerations](#other)
+* [Special Topics](#special)
 
 Following the discussion of visualization strategies and tactics, an overview of open source visualization technologies will be provided, complete with a sampling of representative visualizations. 
 
@@ -84,6 +86,10 @@ Now, on to some best practices for using certain graph types to represent common
 
 <a name="best" />
 ## Best practices in encoding quantitative data relationships
+When designing a graph, always ask yourself:
+* "What is the relationship in my data set that I am trying to communicate?"
+Once you've selected that relationship, use the guides below to select the graph type and encoding tactics to produce a superior graph.
+  
 ### 1. Nominal Comparisons
 * Goal: Emphasize distinctness between quantitative values of each category
 * Best bet: Horizontal or vertical bar chart
@@ -132,3 +138,21 @@ Here, we need to consider whether we are talking about a single or a multiple di
 * Goal: Investigate possible relationships between two sets of quantitative values
 * Best bet: Points and trend lines in the form of a scatter plot are best suited to this task.
 * Exception: If you think the viewers may be unfamiliar with scatter plots, or will have a hard time noticing the correlation between data sets, then consider creating two bar charts that you will display side-by-side (or one on top of the other, if you opt to use vertical bars).  Moreover, rank the first bar chart in ascending or descending order.  If there is a pattern between quantitative values of each data set, the use of side-by-side bars will display it quite strongly.
+
+<a name="other" />
+## Other Considerations
+There are many other things to think about when creating quantitative visualizations.  Here's a few to think about:
+### Color Selection
+### Using multiple graphs in a series
+### Graph types to avoid
+### When to use tables instead of graphs
+Graphs are great tools to use when the __shape__ of the data is capable of conveying the desired message and when you want a display to revel relationships among sets of values.  Other times though, tables are better way of communicating messages about data.  Use tables when:
+* Readers want to lookup individual values
+* Values will need to be easily compared against one another
+* Precise values are required
+* Quantitative values include more than one unit of measure (which on a graph would require multiple quantitative scales)
+* Both detail and summary values are included
+
+<a name="special" />
+## Special Topics
+### Visualizing Data Quality
