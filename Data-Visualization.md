@@ -126,4 +126,4 @@ Here, we need to consider whether we are talking about a single or a multiple di
 * Goal: Show how often multiple things occur across a distribution of intervals
 * Best bet: If you've got just a few distributions and a smart audience and/or you are good teacher, box plots (horizontal or vertical) are hard to beat.  They communicate a lot of information about a category's distribution, but they take time to interpret.  To create an easier to interpret box plot, considering using boxes to represent just three of the seven facts that a full box-and-whisker shape is capable to communicating: the high, low and median values of a distribution.
 * Exceptions: If you've only got a few distributions to visualize, consider using a series of lines to give you a set of overlaid frequency polygons.  Again, the frequency polygons will highlight the overall shape of each distribution.
-* Exceptions: If you've got more than five distributions to graph, 
+* Exceptions: If you've got more than five distributions to graph, consider using points 
