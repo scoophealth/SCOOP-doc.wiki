@@ -5,8 +5,9 @@ The following topics will be addressed in the sections that follow:
 * [Best practices for representing select data relationships](#best)
 * [Other considerations](#other)
 * [Special Topics](#special)
+* [References of Note](#references)
 
-Following the discussion of visualization strategies and tactics, an overview of open source visualization technologies will be provided, complete with a sampling of representative visualizations. 
+Following the discussion of visualization strategies and tactics, an overview of open source visualization technologies will be provided, complete with a sampling of representative visualizations. The reference for most of the information presented here is Stephen Few's _[Show Me the Numbers: Designing Tables and Graphs to Enlighten](http://www.analyticspress.com/show.html)_ which is regarded to be one of the most comprehensive guides to the design of strong data visualizations.  
 
 <a name ="common" />
 ## Common relationships in quantitative data
@@ -157,3 +158,8 @@ Graphs are great tools to use when the __shape__ of the data is capable of conve
 <a name="special" />
 ## Special Topics
 ### Visualizing Data Quality
+
+<a name="references" />
+## References
+In addition to Stephen Few's _Show Me the Numbers_, the following shortlist of books and papers were found to most useful in figuring out best practices in data visualization:
+* Few, S. (2012). Show Me the Numbers: Designing Tables and Graphs to Enlighten (Second.). Analytics Press.
