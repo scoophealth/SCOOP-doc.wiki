@@ -88,6 +88,7 @@ Now, on to some best practices for using certain graph types to represent common
 ## Best practices in encoding quantitative data relationships
 When designing a graph, always ask yourself:
 * "What is the relationship in my data set that I am trying to communicate?"
+
 Once you've selected that relationship, use the guides below to select the graph type and encoding tactics to produce a superior graph.
   
 ### 1. Nominal Comparisons
