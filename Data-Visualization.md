@@ -6,7 +6,7 @@ The following topics will be addressed in the sections that follow:
 * [Other considerations](#other)
 * [Special Topics](#special)
 * [References of note](#references)
-* [Web appropriate visualization drafting and display tools](#vistools)
+* [Web visualization drafting and display tools](#vistools)
 
 Following the discussion of visualization strategies and tactics, an overview of open source visualization technologies will be provided, complete with a sampling of representative visualizations. The reference for most of the information presented here is Stephen Few's _[Show Me the Numbers: Designing Tables and Graphs to Enlighten](http://www.analyticspress.com/show.html)_ which is regarded to be one of the most comprehensive guides to the design of strong data visualizations.  
 
@@ -211,6 +211,7 @@ I found this set of papers, posted on [this very informative site](http://fellin
 I did not come across any visualization papers that describe peculiar requirements or perceptual idiosyncrasies that would need to be taken into consideration for primary care, or even health care, viewers of data visualizations.
 
 <a name="vistools" />
+## Web visualization drafting and display tools
 Here is a brief round-up of data visualization options for building and/or deploying graphs for the web:
 * D3
 * Highcharts
