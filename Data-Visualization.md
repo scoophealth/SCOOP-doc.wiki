@@ -5,7 +5,7 @@ The following topics will be addressed in the sections that follow:
 * [Best practices for representing select data relationships](#best)
 * [Other considerations](#other)
 * [Special Topics](#special)
-* [References of Note](#references)
+* [References of note](#references)
 
 Following the discussion of visualization strategies and tactics, an overview of open source visualization technologies will be provided, complete with a sampling of representative visualizations. The reference for most of the information presented here is Stephen Few's _[Show Me the Numbers: Designing Tables and Graphs to Enlighten](http://www.analyticspress.com/show.html)_ which is regarded to be one of the most comprehensive guides to the design of strong data visualizations.  
 
@@ -145,6 +145,8 @@ Here, we need to consider whether we are talking about a single or a multiple di
 ## Other Considerations
 There are many other things to think about when creating quantitative visualizations.  Here's a few to think about:
 ### Color Selection
+Just go here: http://colorbrewer2.org/
+
 ### Using multiple graphs in a series
 ### Graph types to avoid
 ### When to use tables instead of graphs
