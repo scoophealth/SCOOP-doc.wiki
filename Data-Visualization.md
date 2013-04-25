@@ -2,7 +2,7 @@
 The following topics will be addressed in the sections that follow:
 * [Common relationships in quantitative data](#common)
 * [Visual options for encoding quantitative data](#visoptions)
-* [Best practices for representing select data relationships](#best)
+* [Best practices for encoding select quantitative data relationships](#best)
 * [Other considerations](#other)
 * [Special Topics](#special)
 * [References of note](#references)
@@ -86,7 +86,7 @@ And, finally, here are the common "pre-attentive" visual attributes that can be 
 Now, on to some best practices for using certain graph types to represent common quantitative data relationships...
 
 <a name="best" />
-## Best practices in encoding quantitative data relationships
+## Best practices for encoding select quantitative data relationships
 When designing a graph, always ask yourself:
 * "What is the relationship in my data set that I am trying to communicate?"
 
