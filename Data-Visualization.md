@@ -152,13 +152,14 @@ At times you will want to graph data sets using more than one quantitative scale
 
 ### Graph types to avoid
 The _silly seven_ are:
+
 1. Pastry charts (pies and donuts)
-2. Radar charts - 
-3. Area charts for combining part-to-whole and time-series relationships
-4. Circle charts
-5. Unit charts
-6. Funnel charts
-7. Waterfall charts for simple part-to-whole relationships
+1. Radar charts
+1. Area charts for combining part-to-whole and time-series relationships
+1. Circle charts
+1. Unit charts
+1. Funnel charts
+1. Waterfall charts for simple part-to-whole relationships
 
 And avoid 3-D trickery for all graph types.
 
