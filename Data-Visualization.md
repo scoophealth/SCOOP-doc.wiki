@@ -124,6 +124,11 @@ Here, we need to consider whether we are talking about a single or a multiple di
 
 #### b. Multiple Distributions
 * Goal: Show how often multiple things occur across a distribution of intervals
-* Best bet: If you've got just a few distributions and a smart audience and/or you are good teacher, box plots (horizontal or vertical) are hard to beat.  They communicate a lot of information about a category's distribution, but they take time to interpret.  To create an easier to interpret box plot, considering using boxes to represent just three of the seven facts that a full box-and-whisker shape is capable to communicating: the high, low and median values of a distribution.
-* Exceptions: If you've only got a few distributions to visualize, consider using a series of lines to give you a set of overlaid frequency polygons.  Again, the frequency polygons will highlight the overall shape of each distribution.
-* Exceptions: If you've got more than five distributions to graph, consider using points 
+* Best bet: If you've got just a few distributions and a smart audience and/or you are good teacher, box plots (horizontal or vertical) are hard to beat.  They communicate a lot of information about a category's distribution, but they take time to interpret.  To create an easier to interpret box plot, considering using boxes (sans whiskers) to represent just three of the seven facts that a full box-and-whisker shape is capable to communicating: the high, low and median values of a distribution.
+* Exceptions: If you've only got a few distributions to visualize, consider using a series of lines to give you a set of overlaid frequency polygons.  Again, the frequency polygons will highlight the overall shape of each distribution, rather than draw attention to values at just select points.
+* Exceptions: If you've got only a few distribution values to visualize, and want to draw attention to those individual values (without the additional details of a box plot) then consider using points in a horizontal or vertical strip plot.
+
+### 7. Correlation
+* Goal: Investigate possible relationships between two sets of quantitative values
+* Best bet: Points and trend lines in the form of a scatter plot are best suited to this task.
+* Exception: If you think the viewers may be unfamiliar with scatter plots, or will have a hard time noticing the correlation between data sets, then consider creating two bar charts that you will display side-by-side (or one on top of the other, if you opt to use vertical bars).  Moreover, rank the first bar chart in ascending or descending order.  If there is a pattern between quantitative values of each data set, the use of side-by-side bars will display it quite strongly.
