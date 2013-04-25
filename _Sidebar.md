@@ -15,7 +15,6 @@
 - [[Prototypical Questions|http://scoop.leadlab.ca/prototypical-questions]]
 - [[Current Meds vs Med List|Current-Medications-vs-Medication-List]]
 - [[Data Enrichment Design|Data-Enrichment]]
-- [[Data Visualization|Data-Visualization]]
 
 ### Resources
 - [[OSCAR Setup|OSCAR-Setup-Guide]]
