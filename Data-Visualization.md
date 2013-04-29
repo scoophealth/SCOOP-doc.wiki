@@ -99,6 +99,7 @@ Once you've selected that relationship, use the guides below to select the graph
 * Exceptions:  If the quantities across categories are so similar that they mask differences, consider narrowing the quantitative scale (i.e., not starting at zero) and replacing bars with points to create a dot plot, rather than a bar chart.
 
 [[/images/vis/Nominal.jpg]]
+[[/images/vis/Nominal_dot.jpg]]
 
 ### 2. Ranking
 * Goal: Emphasize both distinctness of categorical values and relative sizes
