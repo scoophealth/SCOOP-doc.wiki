@@ -135,6 +135,8 @@ Once you've selected that relationship, use the guides below to select the graph
 
 #### _A parts-to-whole graph using bars_
 [[/images/vis/Parts_Bar.jpg]]
+#### _A parts-to-whole graph using stacked bars_
+[[/images/vis/Parts_Stacked.jpg]]
 
 ### 5. Deviation
 * Goal: Display differences between one or more quantitative data sets and a reference data set.
