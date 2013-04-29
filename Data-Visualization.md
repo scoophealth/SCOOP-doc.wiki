@@ -98,7 +98,10 @@ Once you've selected that relationship, use the guides below to select the graph
 * Best bet: Horizontal or vertical bar chart
 * Exceptions:  If the quantities across categories are so similar that they mask differences, consider narrowing the quantitative scale (i.e., not starting at zero) and replacing bars with points to create a dot plot, rather than a bar chart.
 
+#### _A nominal comparison using a bar chart_
 [[/images/vis/Nominal.jpg]]
+
+#### _A nominal comparison using a dot chart_
 [[/images/vis/Nominal_dot.jpg]]
 
 ### 2. Ranking
