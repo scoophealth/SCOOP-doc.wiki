@@ -98,6 +98,8 @@ Once you've selected that relationship, use the guides below to select the graph
 * Best bet: Horizontal or vertical bar chart
 * Exceptions:  If the quantities across categories are so similar that they mask differences, consider narrowing the quantitative scale (i.e., not starting at zero) and replacing bars with points to create a dot plot, rather than a bar chart.
 
+[[/images/vis/Nominal.jpg]]
+
 ### 2. Ranking
 * Goal: Emphasize both distinctness of categorical values and relative sizes
 * Best bet: Bar chart, sorted by bar length.  If you want to highlight the lowest values, order according to ascending lengths from either left to right or top to bottom depending on graph orientation.
