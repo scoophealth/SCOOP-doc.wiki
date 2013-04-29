@@ -120,6 +120,9 @@ Once you've selected that relationship, use the guides below to select the graph
 * Exception: If the values were not collected at regular intervals, use only points as a line may suggest data was known at an interval where it was never actually measured.
 * Avoid: Using horizontal orientations for bar charts and box plots because people will tend to project the flow of time onto the x-axis, when in fact, that dimension will reflect quantity not intervals of time. 
 
+#### _A multi-category time series using lines_
+[[/images/vis/Time_Series_Line]]
+
 ### 4. Parts-to-whole
 * Goal: Display the proportion of each category's quantity to the whole.
 * Best bet: Bar charts - ranked or unranked, horizontal or vertical.  Use a good title so that people understand they are looking at a parts-to-whole display.
