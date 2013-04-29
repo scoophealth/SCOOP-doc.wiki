@@ -100,7 +100,6 @@ Once you've selected that relationship, use the guides below to select the graph
 
 #### _A nominal comparison using a bar chart_
 [[/images/vis/Nominal.jpg]]
-
 #### _A nominal comparison using a dot chart_
 [[/images/vis/Nominal_dot.jpg]]
 
