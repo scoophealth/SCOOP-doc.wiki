@@ -122,6 +122,8 @@ Once you've selected that relationship, use the guides below to select the graph
 
 #### _A multi-category time series using lines_
 [[/images/vis/Time_Series_Line.jpg]]
+#### _A single category time series using bars_
+[[/images/vis/Time_Series_Bar.jpg]]
 
 ### 4. Parts-to-whole
 * Goal: Display the proportion of each category's quantity to the whole.
