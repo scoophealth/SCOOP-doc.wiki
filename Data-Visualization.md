@@ -133,6 +133,9 @@ Once you've selected that relationship, use the guides below to select the graph
 * Exception: If your quantitative axis uses __units of measure__ rather than percentages and you want viewers to simultaneously see the wholes of each category, as well as be able to better estimate the values of each corresponding sub-category, then consider using stacked bars in either a horizontal or vertical stacked bar chart.
 * Avoid: Pie charts.  Our ability to accurately compare 2-D areas of pie wedges pales in comparison to our ability to compare lengths and 2-D positions.  Thus, bars always communicate quantity better than wedges.
 
+#### _A parts-to-whole graph using bars_
+[[/images/vis/Parts_Bar.jpg]]
+
 ### 5. Deviation
 * Goal: Display differences between one or more quantitative data sets and a reference data set.
 * Best bet: Bar charts - ranked or unranked, horizontal or vertical - with a quantitative axis where zero represents no deviation at all.  Use one bar per category to directly illustrate the deviance between each pair of actual and reference values.  
