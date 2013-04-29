@@ -121,7 +121,7 @@ Once you've selected that relationship, use the guides below to select the graph
 * Avoid: Using horizontal orientations for bar charts and box plots because people will tend to project the flow of time onto the x-axis, when in fact, that dimension will reflect quantity not intervals of time. 
 
 #### _A multi-category time series using lines_
-[[/images/vis/Time_Series_Line]]
+[[/images/vis/Time_Series_Line.jpg]]
 
 ### 4. Parts-to-whole
 * Goal: Display the proportion of each category's quantity to the whole.
