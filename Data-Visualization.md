@@ -108,6 +108,11 @@ Once you've selected that relationship, use the guides below to select the graph
 * Best bet: Bar chart, sorted by bar length.  If you want to highlight the lowest values, order according to ascending lengths from either left to right or top to bottom depending on graph orientation.
 * Exceptions: Again, if categorical quantities are excessively similar, narrow the scale and replace bars with dots.
 
+#### _A ranking using a bar chart_
+[[/images/vis/Ranked_Bar.jpg]]
+#### _A ranking using a dot chart_
+[[/images/vis/Ranked_Dot.jpg]]
+
 ### 3. Time Series
 * Goal: Display quantitative values as they were observed sequentially in time.
 * Best bet: Line graph - with or without points
