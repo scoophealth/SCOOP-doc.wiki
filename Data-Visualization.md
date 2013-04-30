@@ -142,7 +142,10 @@ Once you've selected that relationship, use the guides below to select the graph
 * Goal: Display differences between one or more quantitative data sets and a reference data set.
 * Best bet: Bar charts - ranked or unranked, horizontal or vertical - with a quantitative axis where zero represents no deviation at all.  Use one bar per category to directly illustrate the deviance between each pair of actual and reference values.  
 * Exception: If you wish to display deviation through time, then use a time-series like line graph and again plot the deviation directly using just a single line.
-* Avoid: Using a separate bar or line for actual and reference values, which then requires viewers to a) deduce the quantity expressed by each bar or point along the line and then b) calculate the difference between those quantities.
+* Avoid: Using a separate bar or line for _only_ the actual and reference values, which then requires viewers to a) deduce the quantity expressed by each bar or point along the line and then b) calculate the difference between those quantities. Always provide a direct visualization of the deviance.
+
+#### _A deviation represented with bars_
+[[/images/vis/Dev_Bar.jpg]]
 
 ### 6. Distribution
 Here, we need to consider whether we are talking about a single or a multiple distribution:
