@@ -160,7 +160,7 @@ Here, we need to consider whether we are talking about a single or a multiple di
 
 ##### _A single distribution using bars in a histogram_
 [[/images/vis/Dist_Bar.jpg]]
-##### _ A single distribution using lines in a frequency polygon_
+##### _A single distribution using lines in a frequency polygon_
 [[/images/vis/Dist_Line.jpg]]
 ##### _A single distribution using dots in a strip plot_
 [[/images/vis/Dist_Dot.jpg]]
