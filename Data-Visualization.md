@@ -146,6 +146,8 @@ Once you've selected that relationship, use the guides below to select the graph
 
 #### _A deviation represented with bars_
 [[/images/vis/Dev_Bar.jpg]]
+#### _A deviation over time represented with lines_
+[[/images/vis/Dev_Line.jpg]]
 
 ### 6. Distribution
 Here, we need to consider whether we are talking about a single or a multiple distribution:
