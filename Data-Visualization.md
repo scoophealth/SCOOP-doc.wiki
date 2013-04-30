@@ -206,6 +206,9 @@ I've found very little on this topic in the literature.  While these two papers 
 
 However, taking into consideration the set of data relationships described in the preceding sections, I feel that the relationship most pertinent to the visualization of data quality is that of __deviation__.  Once ideal values for various data quality dimensions are established, and once actual values are collected, displays of deviation between actual and reference values would effectively be displayed using a horizontal or vertical bar chart.  As a companion chart, one could also add a second bar chart that features the data quality metric as a percentage with a hash mark to represent the respective reference goal.  Small multiples, using ranked bar charts, could then be used to compare a number of practices and a number of measures.
 
+#### _A possible visualization option for data quality
+[[/images/vis/Dev_Bar_DQ.jpg]]
+
 <a name="references" />
 ## References of Note
 In addition to Stephen Few's _Show Me the Numbers_, the following shortlist of books and papers were found to most useful in figuring out best practices in data visualization:
