@@ -158,6 +158,13 @@ Here, we need to consider whether we are talking about a single or a multiple di
 * Exception: If you want viewers to see the shape of the distribution more than you want them to focus on the values of individual intervals, then use a line rather than bars.  This will give you what is called a __frequency polygon__.
 * Exception: If you have a small data set, and want the viewer to be able to visualize every data point in the distribution, then consider using points in a __strip plot__.  If your data set is a little larger then you can consider using points that are slightly transparent and jittered so that variations in color intensity can be used to represent quantitative differences.
 
+##### _A single distribution using bars in a histogram_
+[[/images/vis/Dist_Bar.jpg]]
+##### _ A single distribution using lines in a frequency polygon_
+[[/images/vis/Dist_Line.jpg]]
+##### _A single distribution using dots in a strip plot_
+[[/images/vis/Dist_Dot.jpg]]
+
 #### b. Multiple Distributions
 * Goal: Show how often multiple things occur across a distribution of intervals
 * Best bet: If you've got just a few distributions and a smart audience and/or you are good teacher, box plots (horizontal or vertical) are hard to beat.  They communicate a lot of information about a category's distribution, but they take time to interpret.  To create an easier to interpret box plot, considering using boxes (sans whiskers) to represent just three of the seven facts that a full box-and-whisker shape is capable to communicating: the high, low and median values of a distribution.
