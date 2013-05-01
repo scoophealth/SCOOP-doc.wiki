@@ -50,10 +50,10 @@ Here, you are interested in illustrating how a set of quantitative values belong
 * Degree to which systolic blood pressure measurement changed compared to previous month's value
  
 ### 6. Distribution
-Here, you want to depict how quantitative values were observed across an entire range of ordinal or interval categories.
+Here, you want to depict select facets of a quantitative data set (e.g. lowest values, highest values, medians, averages, etc) as they were observed across, and/or within, a range of ordinal or interval categories.
 * KEYWORDS: frequency, distribution, range, concentration, normal curve
-* Number of patients with a chronic condition, in ascending age categories
-* Number of medications per patient, in ascending intervals of BMI
+* Number of visits to clinics A thru Z by all patients, in ascending age categories
+* Number of active medications in all patients, in ascending intervals of BMI
 
 ### 7. Correlation
 Here, you want to illustrate how two sets of quantitative data relate to one another, perhaps to look for a possible causal relationship.
@@ -153,9 +153,9 @@ Once you've selected that relationship, use the guides below to select the graph
 Here, we need to consider whether we are talking about a single or a multiple distribution:
 
 #### a. Single Distributions
-* Goal: Show how often something occurs across a distribution of intervals
+* Goal: Show how values from a single data set were observed across, and/or within, a range of ordinal or interval categories
 * Best bet: Vertical bars with no spaces between interval categories - otherwise known as a __histogram__.
-* Exception: If you want viewers to see the shape of the distribution more than you want them to focus on the values of individual intervals, then use a line rather than bars.  This will give you what is called a __frequency polygon__.
+* Exception: If you want viewers to see the shape of the overall dataset distribution more than you want them to focus on the values of individual intervals, then use a line rather than bars.  This will give you what is called a __frequency polygon__.
 * Exception: If you have a small data set, and want the viewer to be able to visualize every data point in the distribution, then consider using points in a __strip plot__.  If your data set is a little larger then you can consider using points that are slightly transparent and jittered so that variations in color intensity can be used to represent quantitative differences.
 
 ##### _A single distribution using bars in a histogram_
@@ -166,10 +166,10 @@ Here, we need to consider whether we are talking about a single or a multiple di
 [[/images/vis/Dist_Dot.jpg]]
 
 #### b. Multiple Distributions
-* Goal: Show how often multiple things occur across a distribution of intervals
-* Best bet: If you've got just a few distributions and a smart audience and/or you are good teacher, box plots (horizontal or vertical) are hard to beat.  They communicate a lot of information about a category's distribution, but they take time to interpret.  To create an easier to interpret box plot, considering using boxes (sans whiskers) to represent just three of the seven facts that a full box-and-whisker shape is capable to communicating: the high, low and median values of a distribution.
-* Exceptions: If you've only got a few distributions to visualize, consider using a series of lines to give you a set of overlaid frequency polygons.  Again, the frequency polygons will highlight the overall shape of each distribution, rather than draw attention to values at just select points.
-* Exceptions: If you've got only a few distribution values to visualize, and want to draw attention to those individual values (without the additional details of a box plot) then consider using points in a horizontal or vertical strip plot.
+* Goal: Show how values from multiple data sets are distributed across, and/or within, a range of ordinal or interval categories
+* Best bet: If you've got just a few datasets, a desire to provide a lot of information about the distribution of each dataset within each interval, and a smart audience and/or you are good teacher, box plots (horizontal or vertical) are hard to beat.  They communicate a lot of information about a category's distribution, but they take time to interpret.  To create an easier to interpret box plot, considering using boxes (sans whiskers) to represent just three of the seven facts that a full box-and-whisker shape is capable to communicating: the high, low and median values of a distribution.
+* Exceptions: If you've only got a few distributions to visualize, consider using a series of lines to give you a set of overlaid frequency polygons.  Again, the frequency polygons will highlight the overall shape of each distribution across the categories of interest, rather than draw attention to values at just select points.
+* Exceptions: If each dataset has only a few values, and you want to draw attention to those individual values as well as depict the overall distribution in each category, then consider using points in a horizontal or vertical strip plot.
 
 ### 7. Correlation
 * Goal: Investigate possible relationships between two sets of quantitative values
