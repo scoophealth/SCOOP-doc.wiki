@@ -171,6 +171,10 @@ Here, we need to consider whether we are talking about a single or a multiple di
 * Exceptions: If you've only got a few distributions to visualize, consider using a series of lines to give you a set of overlaid frequency polygons.  Again, the frequency polygons will highlight the overall shape of each distribution across the categories of interest, rather than draw attention to values at just select points.
 * Exceptions: If each dataset has only a few values, and you want to draw attention to those individual values as well as depict the overall distribution in each category, then consider using points in a horizontal or vertical strip plot.
 
+##### _A box-plot distribution_
+[[/images/vis/Dist_Box.jpg]]
+_Note that just a single dataset's distribution is ilustrated here.  This is because it is difficult to find a tool to create box plots using multiple data sets._
+
 ### 7. Correlation
 * Goal: Investigate possible relationships between two sets of quantitative values
 * Best bet: Points and trend lines in the form of a scatter plot are best suited to this task.
