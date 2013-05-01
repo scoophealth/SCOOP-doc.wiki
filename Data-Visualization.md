@@ -173,6 +173,7 @@ Here, we need to consider whether we are talking about a single or a multiple di
 
 ##### _A box-plot distribution_
 [[/images/vis/Dist_Box.jpg]]
+
 _Note that just a single dataset's distribution is ilustrated here.  This is because it is difficult to find a tool to create box plots using multiple data sets._
 
 ### 7. Correlation
