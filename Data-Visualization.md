@@ -186,6 +186,9 @@ _Note that just a single dataset's distribution is illustrated here.  It is diff
 * Best bet: Points and trend lines in the form of a scatter plot are best suited to this task.
 * Exception: If you think the viewers may be unfamiliar with scatter plots, or will have a hard time noticing the correlation between data sets, then consider creating two bar charts that you will display side-by-side (or one on top of the other, if you opt to use vertical bars).  Moreover, rank the first bar chart in ascending or descending order.  If there is a pattern between quantitative values of each data set, the use of side-by-side bars will display it quite strongly.
 
+#### _A correlation represented with dots in a scatter plot_
+[[/images/vis/Corr_Dots.jpg]]
+
 <a name="other" />
 ## Other Considerations
 There are many other things to think about when creating quantitative visualizations.  Here's a few to think about:
