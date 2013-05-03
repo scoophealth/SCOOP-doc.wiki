@@ -250,7 +250,7 @@ I found this set of papers, posted on [this very informative site](http://fellin
 * http://www.perceptualedge.com/library.php
 
 ### What I didn't find
-I did not come across any visualization papers that describe peculiar requirements or perceptual idiosyncrasies that would need to be taken into consideration for primary care, or even health care, viewers of data visualizations.  However, [here is an excellent presentation](http://www.slideshare.net/cindy800821/stefanpopowycz-cihiehealth2012presentationv12final120614150353phpapp02) from the Lead Information Designer at CIHI on the topic of visualizing healthcare data.
+I did not come across any visualization papers that describe peculiar requirements or perceptual idiosyncrasies that would need to be taken into consideration for primary care, or even health care, viewers of data visualizations.  However, [here is an excellent presentation](http://www.slideshare.net/cindy800821/stefanpopowycz-cihiehealth2012presentationv12final120614150353phpapp02) from the Lead Information Designer at CIHI on the topic of visualizing healthcare data, [as seen here](http://www.cihi.ca/cihi-ext-portal/internet/en/document/health+system+performance/indicators/performance/chrp_ireport_findings).
 
 <a name="vistools" />
 ## Web visualization drafting and display tools
