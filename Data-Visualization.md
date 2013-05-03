@@ -195,6 +195,8 @@ Just go here: http://colorbrewer2.org/ But... remember that color, being another
 ### Using multiple graphs in a series
 At times you will want to graph data sets using more than one quantitative scale and more than one or two categorical variables.  To avoid situations using multiple axes and an overwhelming number of bars, lines or points, consider using multiple _small_ graphs arranged in a horizontal or vertical panel or matrix.  The _small multiples_ or _trellis_ graphs allow the viewer to see individual categorical patterns as well as pick out patterns in the large collection of categories.
 
+[[/images/vis/Small_Mult.jpg]]
+
 ### Graph types to avoid
 The _silly seven_ are:
 
