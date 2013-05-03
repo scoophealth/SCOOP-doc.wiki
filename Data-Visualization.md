@@ -189,7 +189,7 @@ _Note that just a single dataset's distribution is illustrated here.  It is diff
 #### _A correlation represented with dots in a scatter plot_
 [[/images/vis/Corr_Dots.jpg]]
 #### _A correlation represented with bars in side-by-side bar charts_
-[[/images/vis/Corr_Bars.jpg]]
+[[/images/vis/Corr_Bar.jpg]]
 
 <a name="other" />
 ## Other Considerations
