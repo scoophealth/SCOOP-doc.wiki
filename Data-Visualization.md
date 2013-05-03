@@ -174,7 +174,12 @@ Here, we need to consider whether we are talking about a single or a multiple di
 ##### _A box-plot distribution_
 [[/images/vis/Dist_Box.jpg]]
 
-_Note that just a single dataset's distribution is ilustrated here.  This is because it is difficult to find a tool to create box plots using multiple data sets._
+_Note that just a single dataset's distribution is illustrated here.  It is difficult to find a tool to create box plots using multiple data sets.  Imagine that a second box was added for each row in the above chart and that is what a multi-data set distribution might look like._
+
+##### _A multiple distribution using overlaid lines (frequency polygons)_
+[[/images/vis/Time_Series_Line.jpg]]
+##### _A multiple distribution using dots in a strip plot_
+[[/images/vis/Dist_Strip.jpg]]
 
 ### 7. Correlation
 * Goal: Investigate possible relationships between two sets of quantitative values
