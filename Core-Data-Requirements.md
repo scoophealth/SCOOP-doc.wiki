@@ -105,7 +105,11 @@ Prescriptions are linked to the medication. These are the discrete events of pre
 Problems / health conditions are coded elements tagged to patient. For example, diagnoses of chronic diseases. These can be broader than diagnoses, of course. Key is that they are not specific to an encounter and they are coded. We will collect all documented problems and not be limited to a subset. If the EMR supports SNOMED CT, we will support SNOMED CT, otherwise we will support ICD 9.  Problem list elements will have the following elements:
 
 - Diagnosis code (SNOMED CT)
-- Onset date / Date resolved
+     - Diagnostic Code
+     - Code System
+     - Original Text
+- Onset date
+- Date resolved
 - Problem status
 - Diagnosing Provider
 - Diagnosis billing Code (ICD9)
