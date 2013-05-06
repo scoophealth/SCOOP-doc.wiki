@@ -266,7 +266,9 @@ I did not come across any visualization papers that describe peculiar requiremen
 
 <a name="vistools" />
 ## Web visualization drafting and display tools
-Here is a brief round-up of data visualization options for building and/or deploying graphs for the web:
+Here is a brief round-up of data visualization options for building and/or deploying graphs for the web.  Firstly, while there are many tools that provide scripts for creating some graph types, there are few that provide an ability to create the full set of graphs we've talked about so far.  Secondly, virtually all of the graphing libraries I've come across make use of javascript and other popular javascript libraries, such as jQuery to transform the data into web graphs.  Finally, only a subset of libraries are free.  In the list below, I've tried to give just the ones I think will likely be top contenders for use in  
+
+Firstly, 
 * D3
 * Highcharts
 * Etc...
