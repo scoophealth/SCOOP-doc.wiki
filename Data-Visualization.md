@@ -1,5 +1,10 @@
 # Data fundamentals for constructing visualizations
-The following topics will be addressed in the sections that follow:
+
+### Purpose
+
+The purpose of this page is to review various approaches to data visualization, to support questioners in interpreting results.
+
+These topics will be addressed in the sections that follow:
 * [Common relationships in quantitative data](#common)
 * [Visual options for encoding quantitative data](#visoptions)
 * [Best practices for encoding select quantitative data relationships](#best)
@@ -13,9 +18,9 @@ Following the discussion of visualization strategies and tactics, an overview of
 <a name ="common" />
 ## Common relationships in quantitative data
 Quantitative data consists of numbers.  When visualized, quantitative data is usually depicted _relative_ to some other category of interest.  These **categorical** descriptions, or scales,  come in three flavors:
-* Nominal - Categories of data that aren't really related, but instead just described by name (e.g. Doctor A, Doctor B, Doctor C)
-* Ordinal - Categories of data that are related in that they follow an implied order, although they aren't really quantified (e.g. underweight, normal weight, overweight)
-* Interval - Categories of data are related, ordered and represent quantitative values themselves (e.g. BMI < 15, BMI >= 15 and <25, BMI >=25)
+* **Nominal** - Categories of data that aren't really related, but instead just described by name (e.g. Doctor A, Doctor B, Doctor C)
+* **Ordinal** - Categories of data that are related in that they follow an implied order, although they aren't really quantified (e.g. underweight, normal weight, overweight)
+* **Interval** - Categories of data are related, ordered and represent quantitative values themselves (e.g. BMI < 15, BMI >= 15 and <25, BMI >=25)
 
 When selecting a graphical design, it is best to start by identifying the relationship you'd like to communicate with your quantitative data set.  Depending on the selection of the categorical descriptors, you will likely want to communicate one of the seven following data relationships:
 
@@ -84,7 +89,7 @@ And, finally, here are the common "pre-attentive" visual attributes that can be 
 * Size- larger things are perceived to represent greater quantities. However, our ability to translate size differences, especially differences between 2-D areas, to quantity differences is limited
 * Color Intensity - more saturated things are perceived to represent greater quantities. However, our ability to translate intensity differences to quantity differences is limited.
 
-Now, on to some best practices for using certain graph types to represent common quantitative data relationships...
+Now, on to some best practices for using certain graph types to represent common quantitative data relationships.
 
 <a name="best" />
 ## Best practices for encoding select quantitative data relationships
@@ -195,7 +200,9 @@ _Note that just a single dataset's distribution is illustrated here.  It is diff
 ## Other Considerations
 There are many other things to think about when creating quantitative visualizations.  Here's a few to think about:
 ### Color Selection
-Just go here: http://colorbrewer2.org/ But... remember that color, being another visual element, will add to the cognitive burden of the viewer.  So, use color sparingly and selectively.
+Colour can be a useful mechanism to provide another dimension. But... remember that colour, being another visual element, will add to the cognitive burden of the viewer.  So, use colour sparingly and selectively.
+
+[Color Brewer](http://colorbrewer2.org/) provides some easy colour schemes for representing data. It is also useful to see how colour can help and / or hinder comprehension of the data.
 
 ### Using multiple graphs in a series
 At times you will want to graph data sets using more than one quantitative scale and more than one or two categorical variables.  To avoid situations using multiple axes and an overwhelming number of bars, lines or points, consider using multiple _small_ graphs arranged in a horizontal or vertical panel or matrix.  The _small multiples_ or _trellis_ graphs allow the viewer to see individual categorical patterns as well as pick out patterns in the large collection of categories.
@@ -213,7 +220,7 @@ The _silly seven_ are:
 1. Funnel charts
 1. Waterfall charts for simple part-to-whole relationships
 
-And avoid 3-D trickery for all graph types.
+And avoid 3-D trickery for all graph types. 3-D trickery, while it gives a slick look, it impedes accurate interpretation of the data. 3D pastry charts should be avoided at all costs.
 
 ### When to use tables instead of graphs
 Graphs are great tools to use when the __shape__ of the data is capable of conveying the desired message and when you want a display to reveal relationships among sets of values.  Other times though, tables are better way of communicating messages about data.  Use tables when:
@@ -225,7 +232,9 @@ Graphs are great tools to use when the __shape__ of the data is capable of conve
 
 <a name="special" />
 ## Special Topics
+
 ### Visualizing Data Quality
+
 I've found very little on this topic in the literature.  While these two papers on short on actual visualization examples, they do talk about the underlying processes involved in crafting visualizations of data quality challenges in data sets:
 * Pernici, B., & Scannapieco, M. (2003). Data quality in web information systems. In Journal on Data Semantics I (pp. 48–68). Springer. Retrieved from http://link.springer.com/chapter/10.1007/978-3-540-39733-5_3
 * Kandel, S., Parikh, R., Paepcke, A., Hellerstein, J. M., & Heer, J. (2012). Profiler: Integrated statistical analysis and visualization for data quality assessment. In Proceedings of the International Working Conference on Advanced Visual Interfaces (pp. 547–554). Retrieved from http://dl.acm.org/citation.cfm?id=2254659
