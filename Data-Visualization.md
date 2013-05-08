@@ -118,7 +118,7 @@ Once you've selected that relationship, use the guides below to select the graph
 * Best bet: Line graph - with or without points
 * Exception: If you want to emphasize each distinct category (e.g. sales per month), more than you want to illustrate the pattern over time, consider using vertical bars in a bar chart.  And, if you want to demonstrate how the __distribution__ of values differed in distinct time periods, consider using vertical boxes in a box plot.
 * Exception: If the values were not collected at regular intervals, use only points as a line may suggest data was known at an interval where it was never actually measured.
-* Avoid: Using horizontal orientations for bar charts and box plots because people will tend to project the flow of time onto the x-axis, when in fact, that dimension will reflect quantity not intervals of time. 
+* Avoid: Using horizontal orientations for bar charts and box plots because people will tend to project the flow of time onto the x-axis, when in fact, that dimension will reflect _quantity_ and not intervals of time. 
 
 #### _A multi-category time series using lines_
 [[/images/vis/Time_Series_Line.jpg]]
@@ -216,7 +216,7 @@ The _silly seven_ are:
 And avoid 3-D trickery for all graph types.
 
 ### When to use tables instead of graphs
-Graphs are great tools to use when the __shape__ of the data is capable of conveying the desired message and when you want a display to revel relationships among sets of values.  Other times though, tables are better way of communicating messages about data.  Use tables when:
+Graphs are great tools to use when the __shape__ of the data is capable of conveying the desired message and when you want a display to reveal relationships among sets of values.  Other times though, tables are better way of communicating messages about data.  Use tables when:
 * Readers want to lookup individual values
 * Values will need to be easily compared against one another
 * Precise values are required
