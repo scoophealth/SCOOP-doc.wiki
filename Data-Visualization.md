@@ -279,9 +279,7 @@ __Pros__:
 
 __Cons__:
 * D3, out of the box is not compatible with all browsers, namely IE8 and below.  However, there are rather simple workarounds.
-* D3 is not as simple to implement as some other graphing libraries in that graphing scripts need to be written (or at least modified from existing examples) rather than just passing data to pre-existing functions that construct entire graphs. 
-** Still, there are other libraries which offer more out-of-the box reusable D3 graphing functions, most notably [http://nvd3.org/](NVD3).  Others include [Rickshaw](http://code.shutterstock.com/rickshaw/) and [xCharts](http://tenxer.github.io/xcharts/).
-** Furthermore, it would be feasible to take the time and craft a set of scripts for [core charts](https://github.com/mbostock/d3/wiki/Gallery#basic-charts) using D3 that you could then re-use for most of your future visualization needs
+* D3 is not as simple to implement as some other graphing libraries in that graphing scripts need to be written (or at least modified from existing examples) rather than just passing data to pre-existing functions that construct entire graphs. Still, there are other libraries which offer more out-of-the box reusable D3 graphing functions, most notably [http://nvd3.org/](NVD3).  Others include [Rickshaw](http://code.shutterstock.com/rickshaw/) and [xCharts](http://tenxer.github.io/xcharts/). Furthermore, it would be feasible to take the time and craft a set of scripts for [core charts](https://github.com/mbostock/d3/wiki/Gallery#basic-charts) using D3 that you could then re-use for most of your future visualization needs
 
 ### Highcharts
 The next contender is [HighCharts](http://www.highcharts.com/).  This proprietary (but free for non-profit use) javascript library features greater browser compatibility, out-of-the box support for printing, and functions more like a true library of graphical options in that graphs are _produced_ more than they are _composed_.  This is likely the best place to start if you don't need all graph types and don't want to spend a significant amount of time crafting visualizations.
@@ -299,7 +297,7 @@ __Cons:__
 * Seems to feature support for all graphs, minus the dot plots and perhaps the bar chart with negative values 
 
 ### Others
-To my surprise, there were not that many options for web graphing that can provide good coverage of the graph types covered above that are also free.  If however, you wanted to piece together your visualization offerings with a variety of graphing libraries, then you could consider taking bits and pieces from these HighChart-like products, listed here in order of most likely to please:
+To my surprise, there were not that many options for web graphing that can provide good coverage of the graph types covered above which are also free.  If however, you wanted to piece together your visualization offerings with a variety of graphing libraries, then you could consider taking bits and pieces from these HighChart-like products, listed here in order of most likely to please:
 
 * [jqPlot](http://www.jqplot.com/index.php)
 * [flot](http://www.flotcharts.org/)
