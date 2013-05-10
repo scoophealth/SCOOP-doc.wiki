@@ -1,4 +1,4 @@
-This wiki page covers the outline of how the system and components for SCOOP Iteration 3 will be tested.
+This wiki page covers the outline of how the system and components for SCOOP Iteration 4 will be tested.
 
 Introduction
 --------
@@ -10,11 +10,11 @@ Specifically this iteration is focused on enhancing an EMR (OSCAR) to better sup
 
 Overall project goals are outlined clearly on the [project website](http://scoop.leadlab.ca/scoop-overview).
 
-Objectives for this iteration are detailed in the [[Iteration 3 Requirements|Iteration-3-Requirements]].
+Objectives for this iteration are detailed in the [[Iteration 4 Requirements|Iteration-4-Requirements]].
 
 ### Statement of Scope ###
 
-The scope of iteration 3 is to add support in OSCAR for exporting template-based documents. This feature will be the target of testing activities outlined in this document.
+The scope of Iteration 4 is to add support in OSCAR for exporting template-based documents. This feature will be the target of testing activities outlined in this document.
 
 ### Major Constraints ###
 
@@ -22,7 +22,7 @@ The scope of iteration 3 is to add support in OSCAR for exporting template-based
 
 Test Plan
 -------------
-Testing is outlined in accordance with the [[requirements|Iteration-3-Requirements]]. Testing is oriented by two different kinds of analysis:
+Testing is outlined in accordance with the [[requirements|Iteration-4-Requirements]]. Testing is oriented by two different kinds of analysis:
 * _Validation_ - "Are we building the right system? Validation is concerned with checking that the system will meet the customer’s actual needs."
 * _Verification_ - "Are we building the system right? Verification is concerned with whether the system is well-engineered, error-free, and so on. Verification will help to determine whether the software is of high quality, but it will not ensure that the system is useful."
 
@@ -31,6 +31,8 @@ See [this article for more explanation](http://www.easterbrook.ca/steve/?p=2030)
 ### Software to be Tested ###
 
 * OSCAR EMR
+* hQuery Gateway
+* hQuery Composer
 
 ### Testing Strategy ###
 

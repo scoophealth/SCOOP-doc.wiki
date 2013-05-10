@@ -1,4 +1,4 @@
-Overall system functional requirements are documented on the [[Feature List|Iteration-3-Feature-List]] wiki page.
+Overall system functional requirements are documented on the [[Feature List|Iteration-4-Feature-List]] wiki page.
 
 System Non-Functional Requirements
 =============
@@ -23,7 +23,7 @@ Non-functional Requirements
 
 Mirth Component Requirements
 =============
-Mirth is the middleware component that loads the patient summary documents into the hQuery gateway. See [[IT3 Architecture | Iteration-3-Architecture]] for more details.
+Mirth is the middleware component that loads the patient summary documents into the hQuery gateway. See [[IT4 Architecture | Iteration-4-Architecture]] for more details.
 
 Assumption that this project will not implement new features (but may contribute minor bug fixes as needed). But because Mirth is a multipurpose tool, functional requirements are included to ensure that it supports SCOOP needs.
 

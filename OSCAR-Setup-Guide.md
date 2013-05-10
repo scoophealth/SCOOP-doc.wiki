@@ -288,9 +288,9 @@ Please note that before you read and perform this section, we assume that you kn
 
 ### SSH Key
 
-If you do not have your own ssh key yet, you can generate a new key-pair. This can be done in command line.
+If you do not have your own ssh key yet, you can generate a new key-pair. This can be done in command line. Make sure to insert your own email in the your_email@example.com part.
 
-`ssh-keygen -t rsa`
+`ssh-keygen -t rsa -C "your_email@example.com"`
 
 > Generating public/private rsa key pair.  
 > Enter file in which to save the key (/home/user/.ssh/id_rsa):  
