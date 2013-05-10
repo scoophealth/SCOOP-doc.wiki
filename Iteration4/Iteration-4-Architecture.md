@@ -1,4 +1,4 @@
-This wiki page describes the architecture for Iteration 3 of the SCOOP project.
+This wiki page describes the architecture for Iteration 4 of the SCOOP project.
 
 ## Context
 
@@ -34,7 +34,7 @@ There are a number of architectural changes planned for this iteration of SCOOP.
 
 [[/images/architecture/IT1-Template-UML.png]]
 
-We will attempt to stay true to the MVC design. Velocity based templating requires both a template and a data model. We have opted to make the Patient object draw on all the pre-existing DAOs and models and have Patient group up the relevant fields for easy velocity access. Most of the heavy code work will be found in E2EVelocityExport.java and DemographicExportAction4.java acts as the Event Handler and file management for the export function.
+We will attempt to stay true to the MVC design. Velocity based templating requires both a template and a data model. We have opted to make the Patient object draw on all the pre-existing DAOs and models and have Patient group up the relevant fields for easy velocity access. Most of the heavy code work will be found in E2EVelocityExport.java, and DemographicExportAction4.java acts as the Event Handler and file management for the export function.
 
 **Software design for new hQuery enhancements**
 
@@ -58,7 +58,7 @@ E2E, or EMR to EMR, is a CDA specification being developed by BC's PITO organiza
 
 **Overview of E2E sections** (including image)
 
-**Scope of content for Iteration 3**
+**Scope of content for Iteration 4**
 In order to sufficiently return value back to the OSCAR community, we need to implement a minimally functional full E2E exporter. As such, our scope includes all sections and content that is defined as required by the E2E specification.
 
 ## Technology Selection
