@@ -1,4 +1,4 @@
-This page is to document how the temporary repo OSCAR should be accessed/handled.
+This page is to document how the SCOOP local repo OSCAR should be accessed/handled.
 
 The main intention for this repo's existence is to provide the SCOOP team with a repository to upload progressive commits to creating the feature "[Patient Demographic Export for Other Provinces - ID: 3563797](http://sourceforge.net/tracker/?func=detail&aid=3563797&group_id=66701&atid=515435)". We intend to have a branch within this repo with our changes, and frequently update from the official OSCAR repo to keep things up to date. To this end, the following are instructions on how to set up your local repo to contribute. We intend to return our development efforts in one week sprints back to the community through OSCAR's gerrit system.
 
