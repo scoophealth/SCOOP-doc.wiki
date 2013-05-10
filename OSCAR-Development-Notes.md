@@ -27,9 +27,10 @@ In the config file, add the following:
     [alias]
     	pumaster = !"git checkout master;git fetch origin -v; git fetch upstream -v; git merge upstream/master"
     	pu121 = !"git checkout RELEASE_12_1;git fetch origin -v; git fetch upstream -v; git merge upstream/RELEASE_12_1"
-    	gerritpush = !"git push upstream HEAD:refs/for/master"
+    	gerritpushmaster = !"git push upstream HEAD:refs/for/master"
+    	gerritpush121 = !"git push upstream HEAD:refs/for/master"
     	
-With this, you can now do `git pumaster` and it will fetch the origin, fetch the upstream, and merge the upstream updates to your local master branch. You can then do `git push origin master` to update our local repository on github with the new changes. `git pu121` also does a similar thing, but updates our local RELEASE_12_1 branch with the upstream version. `git gerritpush` allows you to submit your code changes up to OSCAR's gerrit for code review and eventual inclusion into the main code.
+With this, you can now do `git pumaster` and it will fetch the origin, fetch the upstream, and merge the upstream updates to your local master branch. You can then do `git push origin master` to update our local repository on github with the new changes. `git pu121` also does a similar thing, but updates our local RELEASE_12_1 branch with the upstream version. `git gerritpushmaster` allows you to submit your code changes up to OSCAR's gerrit master branch for code review and eventual inclusion into the main code.
 
 Lastly, in order to stay synced with the gerrit code review, we need to make sure our local repository is hooked into the commit messages. To do this, we do the following:
 
@@ -66,7 +67,7 @@ Because Git is a decentralized source control system, multiple developers will i
 
 ## Submitting back to OSCAR
 
-When we reach a point where we are ready to commit back to the upstream, we will squash all of our feature-template commits to one commit, rebase to the most recent master branch commit, and push that upstream to submit our changes. The reason we do this is to take the brunt of the merge work. It is better that we resolve the merge conflicts ourselves instead of forcing others to resolve them.
+When we reach a point where we are ready to commit back to the upstream, we will squash all of our commits to one commit, rebase to the most recent master branch commit, run the appropriate tests, and push that upstream to submit our changes. The reason we do this is to take the brunt of the merge work. It is better that we resolve the merge conflicts ourselves instead of forcing others to resolve them.
 
 [[images/architecture/FeatureTemplateDiagram.png]]
 
@@ -84,7 +85,7 @@ Once the copy is generated, we can squash the scoop-dev branch to one commit, an
     git push origin scoop-dev:2013w17 (create a new remote branch copy of scoop-dev)
     git rebase -i master (open the interactive rebaser)
 
-At this point, you will get a file with a list of commits and picks. To transform all of them to a single commit, leave the first commit as a pick (and edit the commit message if you want), and for all subsequent commits, replace the word pick with squash. For example:
+At this point, you will get a file with a list of commits and picks. To transform all of them to a single commit, change the first commit as a edit (and edit the commit message later to have the SourceForge ID), and for all subsequent commits, replace the word pick with squash. For example:
 
     pick fda59df commit 1
     pick x536897 commit 2
@@ -92,7 +93,7 @@ At this point, you will get a file with a list of commits and picks. To transfor
 
 Should become
 
-    pick fda59df commit 1
+    edit fda59df commit 1
     squash x536897 commit 2
     squash c01a668 commit 3
 
