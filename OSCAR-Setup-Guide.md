@@ -113,21 +113,21 @@ If you did not use Eclipse or an alternative IDE to checkout the master branch o
 
 `cd ~/workspace`
 
-Depending on where you want to get the OSCAR source from, you have a few options. Sourceforge is static and easy to access, but is only recommended if you are deploying.
+Depending on where you want to get the OSCAR source from, you have a few options. Sourceforge is static and easy to access, but is only recommended if you are deploying. The following command pulls a read-only version of Release 12.1.
 
 `git clone -b RELEASE_12_1 git://oscarmcmaster.git.sourceforge.net/gitroot/oscarmcmaster/oscar`
 
-An alternative is to clone OSCAR from the SCOOP github repository which is closely synced with the gerrit repository and has some features SCOOP is working on. Be sure to have set up an ssh_id key before proceeding for this option.
+An alternative is to clone OSCAR from the SCOOP github repository which is closely synced with the gerrit repository. If you plan on working with SCOOP related stuff, this command is recommended. Be sure to have set up an ssh_id key before proceeding for this option.
 
-`git clone -b e2e-exporter git@github.com:scoophealth/oscar.git`
+`git clone -b scoop-dev git@github.com:scoophealth/oscar.git`
 
 If you just want read-only access to the SCOOP github repository version, use the following.
 
-`git clone -b e2e-exporter git://github.com/scoophealth/oscar.git`
+`git clone git://github.com/scoophealth/oscar.git`
 
 Or you may refer to the Development Environment Setup towards the end of this page on how to create your own gerrit account and access the official source code directly. Be sure to have set up an ssh_id key before proceeding for this option.
 
-`git clone -b RELEASE_12_1 ssh://xxxx@source.oscartools.org:29418/oscar`
+`git clone ssh://xxxx@source.oscartools.org:29418/oscar`
 
 where xxxx is your Gerrit username.
 
