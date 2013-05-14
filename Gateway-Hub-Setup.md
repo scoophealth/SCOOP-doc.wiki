@@ -274,13 +274,13 @@ To see the databases in mongod use
 
     show dbs
 
-To see the collections/tables in a database use
-
-    show collections
-
-To select a database do something like
+To select a database use
 
     use query_gateway_development
+
+To see the collections/tables in the selected database use
+
+    show collections
 
 To count the number of entries in the records collection of query_gateway_development do
 
