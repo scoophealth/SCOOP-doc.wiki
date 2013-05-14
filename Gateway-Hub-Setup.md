@@ -272,23 +272,23 @@ Where <USERNAME> is replaced by the username you used to sign up.
 
 To see the databases in mongod use
 
-    show dbs;
+    show dbs
 
 To see the collections/tables in a database use
 
-    show collections;
+    show collections
 
 To select a database do something like
 
-    use query_gateway_development;
+    use query_gateway_development
 
 To count the number of entries in the records collection of query_gateway_development do
 
-    db.records.count();
+    db.records.count()
 
 To remove all the entries in records use
 
-    db.records.remove();
+    db.records.remove()
 
 To see the all the entries in records in json format use
 
