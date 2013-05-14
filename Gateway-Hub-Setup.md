@@ -267,3 +267,37 @@ You can access this server's page by going to http://localhost:3002. There you m
 `bundle exec rake hquery:users:grant_admin USER_ID=<USERNAME>`
 
 Where <USERNAME> is replaced by the username you used to sign up.
+
+## Usage Info
+
+To see the databases in mongod use
+
+    show dbs;
+
+To see the collections/tables in a database use
+
+    show collections;
+
+To select a database do something like
+
+    use query_gateway_development;
+
+To count the number of entries in the records collection of query_gateway_development do
+
+    db.records.count();
+
+To remove all the entries in records use
+
+    db.records.remove();
+
+To see the all the entries in records in json format use
+
+    var c = db.records.find() ; while (c.hasNext()) printjson(c.next())
+
+To see only the medication section of the entries in json format use
+
+    db.records.find() ; while (c.hasNext()) printjson(c.next()['medications'])
+
+To clear out all old queries from the query-gateway mongo database
+
+    db.queries.remove()
