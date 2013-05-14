@@ -274,7 +274,7 @@ To see the databases in mongod use
 
     show dbs
 
-To select a database use
+To select the query_gateway_development database use
 
     use query_gateway_development
 
