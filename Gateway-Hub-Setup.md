@@ -290,7 +290,7 @@ To remove all the entries in records use
 
     db.records.remove()
 
-To see the all the entries in records in json format use
+To see all the entries in records in json format use
 
     var c = db.records.find() ; while (c.hasNext()) printjson(c.next())
 
@@ -298,6 +298,6 @@ To see only the medication section of the entries in json format use
 
     db.records.find() ; while (c.hasNext()) printjson(c.next()['medications'])
 
-To clear out all old queries from the query-gateway mongo database
+To remove all old queries from the query-gateway mongo database
 
     db.queries.remove()
