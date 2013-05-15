@@ -268,7 +268,7 @@ You can access this server's page by going to http://localhost:3002. There you m
 
 Where <USERNAME> is replaced by the username you used to sign up.
 
-## Usage Info
+## Mongod Usage
 
 To see the databases in mongod use
 
