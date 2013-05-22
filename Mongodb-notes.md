@@ -1,4 +1,4 @@
-### Basic Usage
+### # Basic Usage
 
 To see the databases in mongod use
 
@@ -34,6 +34,10 @@ To remove all old queries from the query-gateway mongo database
 
 ### Queries
 
-To determine the number of records with gender "M" in the database
+To determine the number of records of gender "M" in the database
 
     db.records.find({ gender: "M" }).count()
+
+To find the record for AGNES ASANTA and to pretty-print it
+
+    db.records.find({ first: "AGNES", last: "ASANTE" }).pretty()
