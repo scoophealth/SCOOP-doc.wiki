@@ -1,0 +1,33 @@
+## Mongod Usage
+
+To see the databases in mongod use
+
+    show dbs
+
+To select the query_gateway_development database use
+
+    use query_gateway_development
+
+To see the collections/tables in the selected database use
+
+    show collections
+
+To count the number of entries in the records collection of query_gateway_development do
+
+    db.records.count()
+
+To remove all the entries in records use
+
+    db.records.remove()
+
+To see all the entries in records in json format use
+
+    var c = db.records.find() ; while (c.hasNext()) printjson(c.next())
+
+To see only the medication section of the entries in json format use
+
+    db.records.find() ; while (c.hasNext()) printjson(c.next()['medications'])
+
+To remove all old queries from the query-gateway mongo database
+
+    db.queries.remove()
