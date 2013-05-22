@@ -1,4 +1,4 @@
-## Mongod Usage
+### Basic Usage
 
 To see the databases in mongod use
 
@@ -31,3 +31,9 @@ To see only the medication section of the entries in json format use
 To remove all old queries from the query-gateway mongo database
 
     db.queries.remove()
+
+### Queries
+
+To determine the number of records with gender "M" in the database
+
+    db.records.find({ gender: "M" }).count()
