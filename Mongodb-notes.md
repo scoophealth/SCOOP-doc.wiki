@@ -42,6 +42,6 @@ To find the record for AGNES ASANTA and to pretty-print it
 
     db.records.find({ first: "AGNES", last: "ASANTE" }).pretty()
 
-To print first and last names (but not _id) in the records
+To print first and last name fields (but not the _id field)
 
     db.records.find({}, { first: 1, last: 1, _id: 0} )
