@@ -66,6 +66,10 @@ To print first and last name fields (but not the _id field)
 
     db.records.find({}, { first: 1, last: 1, _id: 0} )
 
+To print first and last name fields if the lab results are abnormal
+
+    db.records.find({ "results.interpretation.code": /a/i}, {first: 1, last: 1, _id: 0})
+
 To find lab result documents for "AGNES ASANTE", displaying last name, time, value, description, referenceRange and interpretation
 
     db.records.find({ last: "ASANTE", first: "AGNES" }, {last: 1, "results.time":1, "results.value": 1, "results.description": 1, "results.referenceRange":1, "results.interpretation.code":1}).pretty()
