@@ -58,6 +58,20 @@ To print first and last name fields (but not the _id field)
 
 The MongoDB shell provides create, read, update and delete operations through Javascript rather than SQL.
 
+    use crud
+    db.crud.insert({username: "rrusk"})
+    db.crud.find()
+    db.crud.save({username: "morganprice"})
+    db.crud.count()
+    db.crud.update({username: "rrusk"}, {$set: {office: "ECS 448"}})
+    db.crud.find({username: "rrusk"})
+    db.crud.update({username: "rrusk"}, {$unset: {office: 1}})
+    db.crud.find({username: "rrusk"})
+    db.crud.remove()
+    show collections
+    show dbs
+    db.crud.drop()
+
 To find out how a mongodb command is implemented enter the command without parameters
 
     db.records.find
