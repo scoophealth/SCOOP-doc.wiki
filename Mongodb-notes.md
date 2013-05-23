@@ -1,5 +1,13 @@
 ### # Basic Usage
 
+To get help while in the MongoDB shell
+
+    db.help()
+
+To list available commands
+
+    db.listCommands()
+
 To see the databases in mongod use
 
     show dbs
