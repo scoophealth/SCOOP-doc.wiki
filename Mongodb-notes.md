@@ -8,7 +8,7 @@ To list available commands
 
     db.listCommands()
 
-To see the databases in mongod use
+To see the databases in mongod
 
     show dbs
 
