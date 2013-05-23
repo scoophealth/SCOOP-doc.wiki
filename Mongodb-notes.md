@@ -54,11 +54,11 @@ To print first and last name fields (but not the _id field)
 
     db.records.find({}, { first: 1, last: 1, _id: 0} )
 
-### Mongodb shell internals
+### MongoDB shell internals
 
-The Mongodb shell provides create, read, update and delete operations through Javascript rather than SQL.
+The MongoDB shell provides create, read, update and delete operations through Javascript rather than SQL.
 
-To find out how a mongodb command is implemented enter command without parameters
+To find out how a mongodb command is implemented enter the command without parameters
 
     db.records.find
 
