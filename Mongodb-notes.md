@@ -16,6 +16,10 @@ To select the query_gateway_development database use
 
     use query_gateway_development
 
+To obtain help regarding methods operating on collections 
+
+    db.query_gateway_development.help()
+
 To see the collections/tables in the selected database use
 
     show collections
