@@ -20,11 +20,11 @@ To remove all the entries in records use
 
     db.records.remove()
 
-To view the documents in the records collection (first 20 only)
+To view the (first 20) documents in the records collection
 
     db.records.find()
 
-To view the next 20 documents in records
+To view the next 20 documents in the records collection
 
     it
 
