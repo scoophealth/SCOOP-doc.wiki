@@ -70,7 +70,8 @@ The MongoDB shell provides create, read, update and delete operations through Ja
     db.crud.remove()
     show collections
     show dbs
-    db.crud.drop()
+    use crud
+    db.dropDatabase()
 
 To find out how a mongodb command is implemented enter the command without parameters
 
