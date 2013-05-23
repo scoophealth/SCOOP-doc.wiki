@@ -53,3 +53,12 @@ To find the record for AGNES ASANTA and to pretty-print it
 To print first and last name fields (but not the _id field)
 
     db.records.find({}, { first: 1, last: 1, _id: 0} )
+
+### Mongodb shell internals
+
+The Mongodb shell provides create, read, update and delete operations through Javascript rather than SQL.
+
+To find out how a mongodb command is implemented enter command without parameters
+
+    db.records.find
+
