@@ -1,7 +1,5 @@
 # Iteration 4 - Correlating Diagnoses and Medications
 
-*Iteration 4 is still being developed. This document is up for comment.*
-
 ## Question(s) Being Answered:
 
 > What is the prevalence in the network of elderly patients with renal failure who are also on digoxin >125 mcg/day?
