@@ -2,13 +2,13 @@ This wiki page describes the architecture for Iteration 4 of the SCOOP project.
 
 ## Context
 
-The architecture context is basically the same as the previous iteration; however, we are looking at enriching the EMR exporter to contribute back to the community.
+The architecture context is basically the same as the previous iteration; however, we are looking at enriching the E2E exporter to contribute back to the community.
 
 [[/iteration1/images/architecture/IT1-Context.png]]
 
 This iteration is being deployed to a laboratory environment (non production) at UVic.
 
-There is only one practice being simulated in this iteration (i.e. one endpoint).
+There is only one practice being simulated in this iteration (i.e. one endpoint), although it can support more than one.
 
 ## Logical View
 
@@ -23,6 +23,7 @@ There are a number of architectural changes planned for this iteration of SCOOP.
 **3. hQuery Hub** will be investigated as to how we can extend the reporting functionality of the resultant queries. This will allow for future iterations to have a more meaningful result for the researcher by providing a better view of the information.
 
 ## Constraints
+
 **Privacy** Individual information never leaves the practice. Early feedback from discussions with the faculty physicians UBC highlighted their stewardship of patient information as a serious matter. There’s a genuine concern that anonymous data collected may be used for unintended research purposes in the future. Several are concerned by the risks of data aggregation, even when the data is de-identified.
 
 **Open Source** As SCOOP development is sponsored with public funds it will be released as open source for any one to use. In addition, SCOOP will only rely on free, open source components so that its use is accessible to any individual/group.
@@ -30,6 +31,7 @@ There are a number of architectural changes planned for this iteration of SCOOP.
 **OSCAR** In addition to being open source, OSCAR is the EMR used by many UBC clinical faculty and physicians. A few of these faculty members will the initial SCOOP users. For this reason, OSCAR will be the first supported EMR.
 
 ## Design View
+
 **Software design of the new export feature in OSCAR**
 
 [[/images/architecture/IT1-Template-UML.png]]
@@ -53,6 +55,7 @@ _Reduce_
 As we are not changing our question, our reduce function remains the same as the previous iteration.
 
 ## Data View
+
 **Introduction to E2E**
 E2E, or EMR to EMR, is a CDA specification being developed by BC's PITO organization. Its main purpose is to create a standard in which EMR data can be transmitted to other Canadian EMRs in a standardized way.
 

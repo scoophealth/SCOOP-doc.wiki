@@ -40,7 +40,7 @@ End users will not interact with Mirth on a frequent basis. It will be set up by
 Non-functional Requirements
 -----------
 1. Should process 10,000 patient records in less than 1 hour (presuming it operates during the night)
-2. support polling of a directly location
+2. support polling of a directory location
 3. support sending documents as an attachment to a rest web service API
 
 Mirth Rest Adapter Component Requirements
