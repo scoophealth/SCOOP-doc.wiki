@@ -40,7 +40,7 @@ Remember to replace user with your own username. These hooks will allow us to wo
 
 # Development
 
-To build our feature, we will branch from master and commit our additions to the branch "scoop-dev". As an aside, the "e2e-exporter" and "feature-template" branch is an old branch based off of the master branch and is no longer being maintained. As we continue to add commits, we will frequently keep our local master and RELEASE_12_1 branches in sync with upstream, and attempt to keep our branch updated to the latest changes by rebasing our work on top of it.
+To build our feature, we will branch from master and commit our additions to the branch "scoop-dev". As we continue to add commits, we will frequently keep our local master and RELEASE_12_1 branches in sync with upstream, and attempt to keep our branch updated to the latest changes by rebasing our work on top of it.
 
 ## Rebasing
 
@@ -75,7 +75,28 @@ The diagram above gives an idea of what we want to accomplish. Gerrit 1 represen
 
 Once we are happy with the scoop-dev branch and are ready to commit back to gerrit upstream, we will squash all of the scoop-dev branch into one commit as shown on Github 2, and then we will merge that to the master branch on node H. What this will look like for Gerrit in Gerrit 2 is that we made a bunch of changes in one commit, and then merged them back into master. This way, we will be able to track all our development changes, and when we are done, submit the feature as one nice commit to the OSCAR community.
 
----
+### OSCAR Code Submission Conventions
+
+Below is a recent exerpt from the oscar-dev mailing list.
+
+> If you commit code to gerrit, and it fails the jenkins build. you MUST fix this if you want us to consider the change. If you are still on the git/gerrit learning curve, and you'd like to work with us to have your commit pass the build, and be "review ready", please ask on this list and reference the gerrit url OR email me directly, and I'd be happy to work with you offlist (you still have to do the work).
+
+> If you have no intention of amending the commit, and would like to pass it on to us to do as we would like to (either abandon, or have us take the time to make the commit mergeable, please let us know (preferably in the commit message), so things don't linger in the queue.
+
+> Remember to suffix commit messages with (DO NOT REVIEW) and/or -1 the commit yourself immediately after pushing if you don't want a review on that particular patchset.
+
+> Remember that new commits can be based on anything abandoned. So if we abandon, and you'd like to resubmit, check out the original commit, make changes, amend it, rebase it off a recently merged commit (check the dependency chain using git log), and push back under a new commit...that's no problem.
+
+> Reference your sourceforge ID in the commit message again. Best practice is
+
+> ID: <sourceforge id> - Feature - <sourceforge artifact title>
+> ID: <sourceforge id> - Bug - <sourceforge artifact title>
+
+> All of this will help make the process more efficient for submitters and reviewers.
+
+> thanks again for all your efforts and active participation.
+
+### History Management & Code Review
 
 In order to retain our local commit history with scoop-dev, we will make a copy of that branch and name it something like 2013w17. This lets us retain our commit history should we want to look it up again; with 2013w17, it means that the copy branch was generated on the 17th week of 2013. Creating this copy branch must be done before the squash; otherwise we will not retain the history.
 
