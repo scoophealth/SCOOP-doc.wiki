@@ -32,7 +32,7 @@ There are a number of architectural changes planned for this iteration of SCOOP.
 
 ## Design View
 
-**Software design of the new export feature in OSCAR**
+**Software design of the export feature in OSCAR**
 
 [[/images/architecture/IT1-Template-UML.png]]
 
@@ -40,7 +40,7 @@ We will attempt to stay true to the MVC design. Velocity based templating requir
 
 **Software design for new hQuery enhancements**
 
-As we are not changing our question, the hQuery tool remains the same as the previous iteration.
+Our question draws on demographics, medications and the problem list; all of which are supported by hQuery's API. There shouldn't be any changes to hQuery this iteration.
 
 **Query Design**
 
@@ -48,11 +48,21 @@ Since hQuery follows the map-reduce paradigm for gathering and returning results
 
 _Map_
 
-As we are not changing our question, our map function remains the same as the previous iteration.
+To be written...
 
 _Reduce_
 
-As we are not changing our question, our reduce function remains the same as the previous iteration.
+Since our reduction function works for a wide range of inputs, it will remain the same as previous iterations.
+
+    function reduce(key, values) {
+      var result = 0;
+    
+      while (values.hasNext()) {
+        result += values.next();
+      }
+    
+      return result;
+    }
 
 ## Data View
 
@@ -76,7 +86,7 @@ In order to sufficiently return value back to the OSCAR community, we need to im
 
 **hQuery Composer** The query composer is a web based application that provides the front end for creating, managing, and executing queries. Those queries are executed against the query gateway which exposes a query API, accepts queries, runs those queries against the patient data, and returns the results of the query back to the query composer.
 
-**Scoop Endpoint** refers to all the non-emr SCOOP software components that will reside at a practice in the future. This indludes hquery gateway, Mirth, and Mirth Rest adapter.
+**Scoop Endpoint** refers to all the non-EMR SCOOP software components that will reside at a practice in the future. This indludes hquery gateway, Mirth, and Mirth Rest adapter.
 
 **SCOOP Hub** This is the application that the researcher uses to ask a "question" of the Research Network. This includes features for query management, policy enforcement, privacy management, and security. Currently, hQuery composer is the only software system in the hub - but more design and enhancements are needed.
 

@@ -1,44 +1,42 @@
 This wiki page covers the outline of how the system and components for SCOOP Iteration 4 will be tested.
 
-Introduction
---------
+## Introduction
+
 See the [[SCOOP Overview|SCOOP-Design]] for an introduction to the project. Further matierial can be found on the [project website](http://scoop.leadlab.ca/scoop-overview).
 
 Specifically this iteration is focused on enhancing an EMR (OSCAR) to better support interaction with an EMR adapter.
 
-### Goals and Objectives ###
+### Goals and Objectives
 
 Overall project goals are outlined clearly on the [project website](http://scoop.leadlab.ca/scoop-overview).
 
 Objectives for this iteration are detailed in the [[Iteration 4 Requirements|Iteration-4-Requirements]].
 
-### Statement of Scope ###
+### Statement of Scope
 
-The scope of Iteration 4 is to add support in OSCAR for exporting template-based documents. This feature will be the target of testing activities outlined in this document.
+The scope of Iteration 4 is to add and expand support in OSCAR for exporting template-based documents. This feature will be the target of testing activities outlined in this document.
 
-### Major Constraints ###
+### Major Constraints
 
-* Testing can only be performed in a non-production environment
+Testing can only be performed in a non-production environment
 
-Test Plan
--------------
+## Test Plan
+
 Testing is outlined in accordance with the [[requirements|Iteration-4-Requirements]]. Testing is oriented by two different kinds of analysis:
 * _Validation_ - "Are we building the right system? Validation is concerned with checking that the system will meet the customer’s actual needs."
 * _Verification_ - "Are we building the system right? Verification is concerned with whether the system is well-engineered, error-free, and so on. Verification will help to determine whether the software is of high quality, but it will not ensure that the system is useful."
 
 See [this article for more explanation](http://www.easterbrook.ca/steve/?p=2030).
 
-### Software to be Tested ###
+### Software to be Tested
 
 * OSCAR EMR
 * hQuery Gateway
 * hQuery Composer
 
-### Testing Strategy ###
+### Testing Strategy
 
-
-
-#### Verification ####
+#### Verification
 
 * __Oscar F1__
 	1. _Automated Acceptance Test Framework (Selenium)_. Need to populate a test database - then export the e2e record for a specifed patient. The presence of an e2e file in a known location indicated the functional requirement is met. File should be removed at the end of the test. Test database should be purged at the end of the test.  
@@ -60,11 +58,11 @@ See [this article for more explanation](http://www.easterbrook.ca/steve/?p=2030)
 * __Oscar NF5__
 	1. _Manual Test Scenario_. Could implement a template for the OntarioMD data portability spec - then compare the output from this feature to the output from the existing feature in Oscar.
 
-#### Validation ####
+#### Validation
 
 This is somewhat subjective. High-level ideas for validation could include user acceptance testing with scenarios created for this purpose.
 
-For non-functional requirements perhaps validation could be performed via code walk-throughs.
+For non-functional requirements, perhaps validation could be performed via code walk-throughs.
 
 * __Oscar F1__
 * __Oscar F2__
@@ -74,7 +72,6 @@ For non-functional requirements perhaps validation could be performed via code w
 * __Oscar NF4__
 * __Oscar NF5__
 
-Test Procedure
---------------
+### Test Procedure
 
-
+_To be written..._

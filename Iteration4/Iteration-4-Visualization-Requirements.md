@@ -27,15 +27,12 @@ Feature: xx-xx TITLE
     The question manager should be able to 
     plot results of a question over time, either from a single query set or from repetitions of a query across the network.
 
-
-
 ### Export Features
 
 Feature: xx-xx TITLE
     In order to share findings in a report or publication
     The question manager should be able to 
     Export a visualization as a PDF
-
 
 ## Out of Scope Visualization
 For the current focus, we will assume that qualitative data visualizations are out of scope. Flowcharts, gantt charts, and other workflow / dependency charts are not in scope. Also, animated trends over time, while they can be powerful, are not needed at this time for SCOOP.
