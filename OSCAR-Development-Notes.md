@@ -90,6 +90,7 @@ Below is a recent exerpt from the oscar-dev mailing list.
 > Reference your sourceforge ID in the commit message again. Best practice is
 
 > ID: <sourceforge id> - Feature - <sourceforge artifact title>
+
 > ID: <sourceforge id> - Bug - <sourceforge artifact title>
 
 > All of this will help make the process more efficient for submitters and reviewers.
