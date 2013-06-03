@@ -44,7 +44,7 @@ As that Iteration 1 already added E2E document support, adding support for ATC c
 
 Since hQuery follows the map-reduce paradigm for gathering and returning results, we will also be mapping and reducing with design.
 
-_Map_
+### Map
 
 The goal here is to emit every drug's class. To do that, it will check each patient's record for recorded medications, and emit the drug's class in ATC format. Below is the Javascript query for the map phase used in hQuery.
 
@@ -102,7 +102,7 @@ The goal here is to emit every drug's class. To do that, it will check each pati
       return list;
     }
 
-_Reduce_
+### Reduce
 
 The goal here is to gather all the emitted data from the map phase and sum them together in each respective category to yield a useful answer to the researcher. This is done with a straight-forward summation function. Below is the Javascript query for the reduce phase used in hQuery.
 

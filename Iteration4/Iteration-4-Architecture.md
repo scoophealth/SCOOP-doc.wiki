@@ -46,11 +46,11 @@ Our question draws on demographics, medications and the problem list; all of whi
 
 Since hQuery follows the map-reduce paradigm for gathering and returning results, we will also be using a mapping and reducing design.
 
-_Map_
+### Map
 
 To be written...
 
-_Reduce_
+### Reduce
 
 Since our reduction function works for a wide range of inputs, it will remain the same as previous iterations.
 

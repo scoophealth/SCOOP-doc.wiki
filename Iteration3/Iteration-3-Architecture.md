@@ -44,11 +44,11 @@ As we are not changing our question, the hQuery tool remains the same as the pre
 
 Since hQuery follows the map-reduce paradigm for gathering and returning results, we will also be using a mapping and reducing design.
 
-_Map_
+### Map
 
 As we are not changing our question, our map function remains the same as the previous iteration.
 
-_Reduce_
+### Reduce
 
 As we are not changing our question, our reduce function remains the same as the previous iteration.
 

@@ -46,7 +46,7 @@ In order for hQuery to handle incoming E2E documents, its import library Health 
 
 Since hQuery follows the map-reduce paradigm for gathering and returning results, we will also be mapping and reducing with design.
 
-_Map_
+### Map
 
 The goal here is to emit every result in which there is a patient that is over a specified age limit, drug limit during a specified date in time. This is done by checking if the specified time is between the start and end date for each drug. If it is, and there are more of these drugs for one patient than the specified drug limit, and the patient is older than the age limit, we expect to have this patient be mapped in the results.
 
@@ -109,7 +109,7 @@ To deal with the potential overcounting of drugs, for each patient we store an a
       return count;
     }
 
-_Reduce_
+### Reduce
 
 The goal here is to gather all the emitted data from the map phase and sum them together in each respective category to yield a useful answer to the researcher. This is done with a straight-forward summation function. Below is the Javascript query for the reduce phase used in hQuery.
 
