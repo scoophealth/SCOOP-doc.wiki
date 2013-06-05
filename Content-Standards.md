@@ -29,3 +29,29 @@ In BC a new standard is being developed: EMR-2-EMR
 - Results
 
 ## EMR-2-EMR Sections
+
+- Advance Directives
+- Alerts
+- Allergies & Intolerances - Reaction List
+- Appointments & Scheduling
+- Billing
+- Care Plan / Reminders / Tasks
+- Clinically Measured Observations
+- Current Medications
+- Developmental Observations
+- Devices
+- Encounter History & Notes
+- Family History
+- Immunizations List
+- Investigative Procedure History
+- Laboratory Results & Reports
+- Medical History
+- Medical Imaging Results & Reports
+- Medications & Prescriptions - Medication List
+- Orders & Requests
+- Problems & Conditions - Problem List
+- Purpose
+- Reproductive Observations
+- Risk Factors
+- Surgical Procedure History
+- Treatment History
