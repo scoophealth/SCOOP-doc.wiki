@@ -16,7 +16,7 @@ Note that you need to replace user with your username on Gerrit. Then to check i
 
 `git remote -v show`
 
-And you should expect to see two things: origin pointing to git@github.com:scoophealth/oscar.git and upstream pointing to ssh://<user>@source.oscartools.org:29418/oscar.
+And you should expect to see two things: origin pointing to `git@github.com:scoophealth/oscar.git` and upstream pointing to `ssh://<user>@source.oscartools.org:29418/oscar`.
 
 Next, we need to streamline the update and pull process to keep things in sync.
 
@@ -62,7 +62,7 @@ Because Git is a decentralized source control system, multiple developers will i
     git merge origin/scoop-dev	(Fast forward your head to latest commit)
     git stash pop	(Reapply your new changes to the branch and resolve any conflicts if any)
     git add . (Re-add all your planned new changes)
-    git commit -m "Message"		(Commit your change)
+    git commit -m "Message"	 --signoff	(Commit your change)
     git push origin scoop-dev	(Push your commit back to repo)
 
 ## Submitting back to OSCAR
@@ -99,12 +99,20 @@ Below is a recent exerpt from the oscar-dev mailing list.
 
 ### History Management & Code Review
 
-In order to retain our local commit history with scoop-dev, we will make a copy of that branch and name it something like 2013w17. This lets us retain our commit history should we want to look it up again; with 2013w17, it means that the copy branch was generated on the 17th week of 2013. Creating this copy branch must be done before the squash; otherwise we will not retain the history.
+Since contributing back to the OSCAR community goes through gerrit, we have to squash our commits together before submission. The act of squashing deletes our explicit commit history. In order to retain our local commit history with scoop-dev, we will make a copy of that branch and save that as a tag named something like scoop-2013w17. This allows us to retain our commit history if we need to go look it up again.
 
-Once the copy is generated, we can squash the scoop-dev branch to one commit, and merge that back into master, test and submit back to the community. When that is done, we will delete the scoop-dev branch, and recreate it based off of the merge we performed earlier on scoop-dev to master. The reason we do this is to always make sure that our development is in the same branch, and be able to have reasonably clear sprints be visible in the commit history. The steps to do this are found below.
+With scoop-2013w17, it means that the copy branch was generated on the 17th week of 2013. Creating this copy branch must be done before the squash; otherwise we will not retain the history. As an aside, branches and tags are essentially pointers to a specific commit. The only difference is that branches are mutable while tags are not. Since we are only retaining history and not actively adding to those commits anymore, we will be using tags to point to the historical commits.
+
+#### Archiving Commits
+
+In order to create a copy of the history, make sure you are currently on the scoop-dev branch. Then apply a tag to the current commit and push the tag up to the remote repository. An example is as follows:
 
     git checkout scoop-dev
-    git push origin scoop-dev:2013w17 (create a new remote branch copy of scoop-dev)
+    git tag -a "scoop-2013w17" -m "SCOOP E2E 2013 Week 17" (create the tag)
+    git push origin scoop-2013w17 (push the new tag to the remote repository)
+
+Once the copy is generated, we can squash the scoop-dev branch to one commit, test, and submit back to the community. When that is done, we should expect the scoop-dev branch to be exactly 1 commit ahead of the master branch. That commit will be our squashed content. Below is an outline of the rebase squash process.
+
     git rebase -i master (open the interactive rebaser)
 
 At this point, you will get a file with a list of commits and picks. To transform all of them to a single commit, change the first commit as a edit (and edit the commit message later to have the SourceForge ID), and for all subsequent commits, replace the word pick with squash. For example:
@@ -119,18 +127,55 @@ Should become
     squash x536897 commit 2
     squash c01a668 commit 3
 
-Afterwards, save the file and git will perform the squash. Afterwards, you can then merge it back into master and go from there.
+Afterwards, save the file and git will perform the squash. As well, since we are pushing this up to gerrit, make sure you edit the commit message to follow the `ID:xxx - Feature -` style.
 
-    git checkout master
-    git merge scoop-dev
-    git push origin :scoop-dev (this command will delete our scoophealth scoop-dev branch)
-    git branch -D scoop-dev (this command will delete your local computer's copy of scoop-dev)
-    git checkout -b scoop-dev (this will create a new scoop-dev branch based off of the latest master with the previous squashed scoop-dev)
-    git push origin scoop-dev:scoop-dev (this will create a new scoop-dev branch on the scoophealth repo)
+#### Code Review Amend process
+
+Since we are submitting to gerrit for code review, it is very likely that we may need to do some modifications to our submission. In order to allow for modifications to our submission as well as continue development on scoop-dev, what we will do is create a local-only temporary branch which contains our new squashed commit. This branch can be named anything, but its main purpose is to allow us to respond to the code review by amending it.
+
+    git branch 2013w17temp
+
+Below is an example workflow of what we would need to do if we need to amend our submission. Since we are amending, we need to make sure our subsequent work also knows about the changes.
+
+	git checkout 2013w17temp (then edit your code as needed)
+	git add . (stage your changes)
+	git commit --amend (add your changes to the previously squashed commit)
+	git gerritpushmaster (send the updated squash back to gerrit)
+
+At this point, we've successfully responded to the code review from gerrit. Now we have to make sure our subsequent scoop-dev work knows about the changes. We do this by rebasing our work on top of the new squash.
+
+    git checkout scoop-dev
+    git rebase -i 2013w17temp (open the interactive rebaser)
+
+Once again, we're in the interactive rebaser. This time, since we only want to rebase onto the new squash, we want to copy everything on scoop-dev onto the new squash EXCEPT the old version of the squash. Figure out which one of the commits is the old squash version and comment that line out with a # at the beginning. If you forget to do that, the rebase will definitely fail and you'll have to revert back and try again.
+
+Remember, when a commit is amended, its hash also changes. As well, during the interactive rebase, generally the old squash will be the last line, and assuming you've renamed the squash message to follow conventions, it will be very clear which commit it is (the message will be in the `ID:xxx - Feature -` format).
+
+After the rebase, make sure you update our scoophealth repo with the updated scoop-dev branch. As with any history rewrite, if you aren't sure what you are doing, make sure you ask one of the lab members to help you.
+
+    git push origin scoop-dev --force (be careful with force overwriting as this is destructive if done incorrectly)
 
 From this point onwards, you may continue development on scoop-dev, and address any code tweaks and changes requested from the community on the master branch.
 
+#### Post-Submission acceptance steps
+
+Once our submission is accepted and merged into the master branch, we need to make sure we remove our temporary squashes and realign our new commits on the newly merged in submission.
+
+    git pumaster (pull the latest changes from master)
+    git push origin master (update our scoophealth repo with the changes)
+    git branch -D 2013w17temp (delete our temporary branch for squash amends)
+    git checkout scoop-dev (return to our dev branch)
+    git rebase -i master
+
+Once again here, we are rewriting history; only this time, we are basing it off of master in its entirety instead of our pending submission. This is because the pending submission is now officially part of the OSCAR codebase, so we do not want to have a redundant commit in there. In the editor, just comment out the old squashed commit and let it rebase from there.
+
+When that is done, make sure you once again update our scoop-dev branch to reflect the new changes.
+
+    git push origin scoop-dev --force (be careful with force overwriting as this is destructive if done incorrectly)
+
 # Design
+
+_This section is in need of updating due to pending design changes_
 
 Below is the current design for the E2E Template Export feature. This diagram may change as development continues.
 
