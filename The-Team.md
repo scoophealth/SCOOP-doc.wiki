@@ -8,4 +8,6 @@ Morgan is a family doctor and health informatics researcher at UBC Department of
 ## Glen
 
 ## Jeremy
-Jeremy is a recent graduate from UVic's Computer Science department.
+Jeremy is a graduate from UVic's Computer Science department.
+
+## Raymond

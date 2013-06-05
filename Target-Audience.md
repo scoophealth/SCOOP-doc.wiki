@@ -4,12 +4,11 @@ SCOOP supports physicians, collaborative health planners, and researchers.
 
 ## What is the target market for SCOOP?
 
-The main market for SCOOP are those primary care providers who are interested in reflective practice in order to generate new knowledge or to make improvements in primary care (or both). They are also EMR users.
+The main market for SCOOP are primary care providers who are interested in reflective practice in order to generate new knowledge or to make improvements in primary care (or both). They are also EMR users.
 
 ## What is the size of the total available market?
 
 Initially, a few dozen providers in BC who are interested, engaged with the Univeristy, and are using OSCAR.
-
 
 Working with divisions on structured QI activities, this number may increase as divisions coordinate their members.
 
@@ -29,7 +28,6 @@ Department of Family Practice at UBC and potentially the PDC of BC are the custo
 
 Ability to provide their members a trustworthy and flexible solution for reflection on practice and engaging easily in clinical research.
 
-
 ## Potential Downside
 
-Cost to develop. Cost to deploy. Ongoing maintenance. 
+Cost to develop. Cost to deploy. Ongoing maintenance.
