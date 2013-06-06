@@ -138,19 +138,3 @@ There needs to be mechanisms for managing the network, providing appropriate rev
 *Rationale*
 
 Just like the network itself needs to be managed, so does the end point. This provides the practice with a key level of control. They can remove themselves from a network, confirm what questions have been asked, etc.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
