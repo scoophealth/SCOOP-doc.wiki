@@ -36,11 +36,11 @@ There are a number of architectural changes planned for this iteration of SCOOP.
 
 [[/images/architecture/IT1-Template-UML.png]]
 
-We will attempt to stay true to the MVC design. Velocity based templating requires both a template and a data model. We have opted to make the Patient object draw on all the pre-existing DAOs and models and have Patient group up the relevant fields for easy velocity access. Most of the heavy code work will be found in E2EVelocityExport.java, and DemographicExportAction4.java acts as the Event Handler and file management for the export function.
+We will attempt to stay true to the MVC design. Velocity based templating requires both a template and a data model. We have opted to make the Patient object draw on all the pre-existing DAOs and models and have PatientExport group up the relevant fields for easy velocity access. Most of the heavy code work will be found in E2EVelocityExport.java and e2etemplate.vm, and DemographicExportAction4.java acts as the Event Handler and file management for the export function.
 
 **Software design for new hQuery enhancements**
 
-Our question draws on demographics, medications and the problem list; all of which are supported by hQuery's API. There shouldn't be any changes to hQuery this iteration.
+Our question draws on demographics, medications and laboratory results; all of which are supported by hQuery's API. There shouldn't be any changes to hQuery this iteration.
 
 **Query Design**
 
@@ -48,20 +48,99 @@ Since hQuery follows the map-reduce paradigm for gathering and returning results
 
 ### Map
 
-To be written...
+    function map(patient) {
+        var targetMedicationCodes = {
+            "whoATC": ["C01AA05"],
+            "HC-DIN": ["02281236", "02281228", "02281201", "02245428", "02245427",
+                "02245426", "02048264", "02048272", "0021415", "00698296", "00647470"]
+    };
+
+        var targetLabCodes = {
+            "LOINC": ["45066-8", "2160-0", "33914-3", "50044-7", "48642-3", "48643-1"]
+    };
+
+        var ageLimit = 65;
+
+        var drugList = patient.medications();
+        var resultList = patient.results();
+
+        var now = new Date();
+        var start = new Date(2000, 6, 1);
+        var end = addDate(now, 0, 1, 0);
+
+        function addDate(date, y, m, d) {
+            var n = new Date(date);
+            n.setFullYear(date.getFullYear() + (y || 0));
+            n.setMonth(date.getMonth() + (m || 0));
+            n.setDate(date.getDate() + (d || 0));
+            return n;
+        }
+
+        // Checks if patient is older than ageLimit
+        function population(patient) {
+            return (patient.age(now) >= ageLimit);
+        }
+
+        // Checks for Creatinine labs performed within the last year
+        function hasLabCode(patient) {
+            return resultList.match(targetLabCodes, addDate(now, -1, 0, 0), end).length;
+        }
+
+        // Checks for existence of Digoxin
+        function hasMedication(patient) {
+            return drugList.match(targetMedicationCodes, start, end).length;
+        }
+
+        function hasCurrentMedication(patient) {
+            for (var i = 0; i < drugList.length; i++) {
+                var tmpArray = new hQuery.CodedEntryList();
+                tmpArray[0] = drugList[i];
+                if (tmpArray.match(targetMedicationCodes)) {
+                    var drugStart = drugList[i].indicateMedicationStart().getTime();
+                    var drugEnd = drugList[i].indicateMedicationStop().getTime();
+
+                    // Check if drug is within the right time
+                    if (drugEnd >= now && drugStart <= now) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        emit('total_pop', 1);
+
+        if (population(patient)) {
+            //emit("senior_pop: " + patient.given() + " " + patient.last(), 1);
+            emit("senior_pop", 1);
+            if (hasLabCode(patient)) {
+                if (hasMedication(patient) && hasCurrentMedication(patient)) {
+                    //emit("Digoxin: " + patient.given() + " " + patient.last(), 1);
+                    //emit("Creatinine: " + patient.given() + " " + patient.last(), 1);
+                    var c = patient.results();
+                    for (var i = 0; i < c.length; i++) {
+                        if (c[i].interpretation().code() == "A") {
+                            //emit("Abnormal Creatinine: " + patient.given() + " " + patient.last(), 1);
+                            emit("senior_pop_digoxin_creatinine_abnormal", 1);
+                        }
+                    }
+                }
+            }
+        }
+    }
 
 ### Reduce
 
 Since our reduction function works for a wide range of inputs, it will remain the same as previous iterations.
 
     function reduce(key, values) {
-      var result = 0;
+        var result = 0;
     
-      while (values.hasNext()) {
-        result += values.next();
-      }
+        while (values.hasNext()) {
+            result += values.next();
+        }
     
-      return result;
+        return result;
     }
 
 ## Data View
@@ -78,9 +157,7 @@ In order to sufficiently return value back to the OSCAR community, we need to im
 
 **OSCAR** An Open Source EMR system used by many private physicians. This is way that individual information is captured - and the user interface for the physician practioner end user.
 
-**Mirth** Mirth is an open source interfacing system. It acts as generic middleware between many healthcare software systems and connects them via HL7 messages (although several formats / protocols are supported).
-
-**Mirth Rest Adaptor** This is an open source piece of middleware developeed by the SCOOP project. Mirth does not fully support restful web services. Specifically it does not allow naming of attachments to web service calls. For this reason, hQuery gateway cannot find the patient summary document when Mirth calls it directly. This component can be thought of as a restful web service relay that renames a single attachment (patient summary document) before forwarding the call.
+**[[relay-service.rb|/files/relay-service.rb]]** This is an open source ruby script developed by the SCOOP project. Its main purpose is to allow E2E documents stored within a specified directory to be passed into the query gateway by restful web service calls.
 
 **hQuery Gateway** The query gateway is a web based application that provides the back end for executing queries. The query gateway which exposes a query API, accepts queries, runs those queries against the patient data, and returns the results of the query back to the query composer.
 
