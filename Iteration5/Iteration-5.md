@@ -1,7 +1,5 @@
 # Iteration 5 - Setting up for Query Sets
 
-
-
 ## Question(s) Being Answered:
 
 This iteration, we will be asking a set of queries as a single batch or Query Set. 
@@ -16,7 +14,6 @@ The Query Set will contain:
 > What is the population profile for achieving a documented blood pressure of <=140/90 in the last year in patients with a documented diagnosis of hypertension in the last year?
 
 For details, numerator and denominator calculations, see [[Queries for Iteration 5|Iteration-5-Queries]]
-
 
 ## Rationale:
 
