@@ -8,7 +8,7 @@ The architecture context is basically the same as the previous iteration; howeve
 
 This iteration is being deployed to a laboratory environment (non production) at UVic.
 
-There is only one practice being simulated in this iteration (i.e. one endpoint), although it can support more than one.
+There are two practices being simulated in this iteration (i.e. two endpoint) via discrete virtual machines.
 
 ## Logical View
 
@@ -18,7 +18,7 @@ There are a number of architectural changes planned for this iteration of SCOOP.
 
 **1. We are continuing to enhance and refactor OSCAR to export the patient summary document**, either for a single individual or by batch for all individuals with a record in the EMR
 
-**2. The middleware (Mirth)** will play a much smaller role in this design. It will simply transfer individual summary documents between the EMR and the hQuery Gateway. It will not perform any aggregation or transformation.
+**2. The middleware ([[relay-service.rb|/files/relay-service.rb]])** Mirth is no longer used as the middleware. Instead, a simple ruby webservice will transfer individual summary documents between the EMR and the hQuery Gateway. It will not perform any aggregation or transformation.
 
 **3. hQuery Hub** will be investigated as to how we can extend the reporting functionality of the resultant queries. This will allow for future iterations to have a more meaningful result for the researcher by providing a better view of the information.
 
