@@ -65,13 +65,23 @@ This is somewhat subjective. High-level ideas for validation could include user 
 For non-functional requirements, perhaps validation could be performed via code walk-throughs.
 
 * __Oscar F1__
+	1. _Manual Test Scenario_.
 * __Oscar F2__
+	1. _Manual Test Scenario_.
 * __Oscar NF1__
+	1. _Manual Test Scenario_. Select the E2E template when exporting patients.
 * __Oscar NF2__
+	1. _Manual Test Scenario_. Select all relevant sections in the form.
 * __Oscar NF3__
+	1. _Manual Test Scenario_.
 * __Oscar NF4__
+	1. _Manual Test Scenario_.
 * __Oscar NF5__
+	1. _Manual Test Scenario_.
 
 ### Test Procedure
 
-_To be written..._
+* Given an OSCAR EMR with the test data and patients loaded, the user will manually export individual patient summary documents for all patients as a batch.
+* Using [[relay-service.rb|/files/relay-service.rb]], the user will delete any existing patients in hQuery Gateway, and then load the gateway with the new patients.
+* Using the Map and Reduce functions specified on [[Iteration 4 Architecture|Iteration-4-Architecture]], issue and execute the query on both hQuery endpoints.
+* Given a known input with the test patient data, the test passes if and only if the query results match what was expected.
