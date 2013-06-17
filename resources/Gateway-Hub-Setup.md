@@ -1,26 +1,41 @@
-Written by Jeremy Ho. Last edited: 10/31/2012
+Written by Jeremy Ho. Last edited: 06/17/2013
 
-This setup guide creates an Ubuntu 10.04.4 LTS Virtual Machine with either the SCOOP Gateway components or SCOOP Hub components. Although this guide is designed to help a user quickly get the SCOOP machines set up, this is by no means the only way to install the components.
+_This article is currently being updated. Not all sections will reflect accurately with the installation and deployment process._
+
+This setup guide creates an Ubuntu 12.04.1 LTS Virtual Machine with either the SCOOP Gateway components or SCOOP Hub components. Although this guide is designed to help a user quickly get the SCOOP machines set up, this is by no means the only way to install the components.
 
 In order to be successful with this guide, it is assumed that you are comfortable working with Linux, the command line, and text editor. Any text that appears inside a lightly colored box is a command that needs to be executed in the terminal. Remember that although copy is Ctrl+C, to paste in the terminal (at least for Ubuntu) you need to do Shift+Ctrl+V in order to paste. Anything that is in italics is an installation related note, and anything that is in an indented bullet is a comment.
 
+# Major Software Packages & Versions
+
+At the time of writing, these are the software versions we are currently using and know should work.
+
+* Ubuntu 12.04.1 LTS x64
+* VirtualBox 4.2.6 r82870
+* Git 1.7.9.5
+* Ruby 1.9.3
+
 # Environment Setup
 
-Download and install VirtualBox 4.1.18-78361 from [virtualbox.org](https://www.virtualbox.org/wiki/Downloads)
+Download and install VirtualBox from [virtualbox.org](https://www.virtualbox.org/wiki/Downloads)
 
 Create a new Virtual Machine and set Virtual Machine to 2GB RAM, 200GB HD.
 * Select the VDMK format if you think you may transfer this VM to VMWare down the road. Otherwise the VDI format works as well.
 
-Download and install the Ubuntu 10.04.4 LTS x64 Desktop Operating System.
-* You can get the iso from [releases.ubuntu.com/lucid/](http://releases.ubuntu.com/lucid/ubuntu-10.04.4-desktop-amd64.iso). Select the ubuntu-10.04.4-desktop-amd64.iso image from their site.
+Download and install the Ubuntu 12.04.1 LTS x64 Desktop Operating System.
+* You can get the iso from [releases.ubuntu.com/12.04.1/](http://releases.ubuntu.com/12.04.1/ubuntu-12.04.1-desktop-amd64.iso). Select the ubuntu-12.04.1-desktop-amd64.iso image from their site.
 
 # Infrastructure Installation
 
 These instructions apply for both the SCOOP Gateway and SCOOP Hub machine installations. These prerequisite components must be installed before installing the specific components of SCOOP.
 
-### Oracle Java 6
+### Oracle Java
+
+Since OSCAR and Tomcat are built on Java, we require the Java JDK.
 
 _Note: We want to have the Java JDK released by Oracle, not the OpenJDK version._
+
+_Note 2: If this section's installation procedure does not work, refer to the Alternative Oracle JDK Installation Notes.
 
 `cd ~`
 
@@ -39,7 +54,7 @@ Since the SCOOP components depend on Ruby, Rails, and MongoDB, we will need to m
 `sudo apt-get install screen`
 
 **SCOOP Dependencies**
-* Ruby 1.9.2
+* Ruby 1.9.3
 * Rails 3.1
 * MongoDB 1.8.1+
 
@@ -49,31 +64,27 @@ The following instructions offer the least painful method of rapidly getting an 
 
 `sudo apt-get install curl`
 
-`bash -s stable < <(curl -s https://raw.github.com/wayneeseguin/rvm/master/binscripts/rvm-installer )`
-
-`echo '[[ -s "$HOME/.rvm/scripts/rvm" ]] && . "$HOME/.rvm/scripts/rvm" # Load RVM function' >> ~/.bashrc`
+`curl -L https://get.rvm.io | bash -s stable`
 
 Update the Terminal environment
 
-`source ~/.bashrc`
+`source ~/.rvm/scripts/rvm`
 
 Then to check for Ruby requirements, the following command will let you know which packages are needed.
 
 `rvm requirements`
 
-The following command below is an example of the packages that may be need to be installed. Make sure you look through your own requirements and install those. the \ at the end of some lines are used to continue the single command.
+Normally this will automatically install all the dependencies that RVM requires, but if not, look in the output for a paragraph with "Additional Dependencies:". It should provide an apt-get command with a list of dependencies. Go ahead and run what it suggests to install the missing dependencies.
 
-    sudo apt-get install build-essential openssl libreadline6 libreadline6-dev curl git-core zlib1g \
-    zlib1g-dev libssl-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt-dev autoconf \
-    libc6-dev ncurses-dev automake libtool bison subversion
+We want Ruby version 1.9.3 so the following installs that version.
 
-We want Ruby version 1.9.2 so the following installs that version.
+`rvm install 1.9.3`
 
-`rvm install 1.9.2`
-
-`rvm use 1.9.2`
+`rvm use 1.9.3 --default`
 
 We also need a packager for Ruby to run some things.
+
+`rvm rubygems current`
 
 `gem install bundler`
 
@@ -85,21 +96,15 @@ We also require some packages to support some of our SCOOP components.
 
 Lastly, we require Rails to run some of the server instances.
 
-`gem install rails -v 3.2.6`
+`gem install rails`
 
 ### MongoDB Install
 
-The SCOOP components use MongoDB to store the data. In order to install this, we must let Ubuntu know of another repository by inserting a line into the sources.list file. You will need root rights for this.
-
-`sudo -i`
-
-`echo "deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen" >> /etc/apt/sources.list`
-
-`exit`
-
-Afterwards, you will need to let Ubuntu know of the repository's key.
+The SCOOP components use MongoDB to store the data. In order to install this, we must let Ubuntu know of another repository to pull from. You will need root rights for this.
 
 `sudo apt-key adv --keyserver keyserver.ubuntu.com --recv 7F0CEB10`
+
+`echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/10gen.list`
 
 Update Ubuntu's repository to also pick up the new repository data, and then install the latest version of MongoDB.
 
@@ -117,6 +122,106 @@ SCOOP Components will either reside on the Gateway Server (under the practitione
 * Query Composer  | 3002
 
 ## SCOOP Gateway Install
+
+### Query Gateway Install
+
+First we need to get the source code for the gateway. We do this with the following:
+
+`cd ~/workspace`
+
+`git clone git://github.com/scoophealth/query-gateway.git`
+
+If you plan on editing the code, make sure you use an SSH version of the remote instead.
+
+Afterwards, you will want to go into the new directory, install, seed, and start the server.
+
+`cd query-gateway`
+
+`bundle install`
+
+`bundle exec rake db:seed`
+
+`mkdir -p tmp/pids`
+
+The following commands starts the server. If you want, you may create a bash script that automates this for you.
+
+    bundle exec script/delayed_job start
+    bundle exec rails server -p 3001
+
+## SCOOP Hub Install
+
+### Query Composer (Hub) Install
+
+_Note: This section is untested - there may be connection issues with MongoDB since it's not installed on the Hub Server_
+
+_Note: The query-composer doesn't run correctly with ruby 1.9.3.  All the other components seem to work fine with ruby 1.9.3.  The error with 1.9.3 relates to "cannot load such file -- date/delta"._
+
+First we need to get the source code for the gateway. We do this with the following:
+
+`cd ~/workspace`
+
+`git clone git://github.com/scoophealth/query-composer.git`
+
+If you plan on editing the code, make sure you use an SSH version of the remote instead.
+
+Afterwards, you will want to go into the new directory, install, and start the server.
+
+`cd query-composer`
+
+`bundle install`
+
+`mkdir -p tmp/pids`
+
+The following command starts the server. If you want, you may create a bash script that automates this for you.
+
+    bundle exec script/delayed_job start
+    bundle exec rails server -p 3002
+
+You can access this server's page by going to http://localhost:3002. There you must create an account. Fill out the new user form and submit it. Afterwards, we need to activate the account as an admin. We do that with the following command:
+
+`bundle exec rake hquery:users:grant_admin USER_ID=<USERNAME>`
+
+Where <USERNAME> is replaced by the username you used to sign up.
+
+### Mongod Usage
+
+To see the databases in mongod use
+
+    show dbs
+
+To select the query_gateway_development database use
+
+    use query_gateway_development
+
+To see the collections/tables in the selected database use
+
+    show collections
+
+To count the number of entries in the records collection of query_gateway_development do
+
+    db.records.count()
+
+To remove all the entries in records use
+
+    db.records.remove()
+
+To see all the entries in records in json format use
+
+    var c = db.records.find() ; while (c.hasNext()) printjson(c.next())
+
+To see only the medication section of the entries in json format use
+
+    db.records.find() ; while (c.hasNext()) printjson(c.next()['medications'])
+
+To remove all old queries from the query-gateway mongo database
+
+    db.queries.remove()
+
+---
+
+## Old Notes
+
+This section contains old installation instructions for software packages that SCOOP is no longer using in its architecture. They remain here for archival reasons.
 
 ### Mirth Install
 
@@ -167,29 +272,6 @@ Make MySQL update the privileges:
 
 `flush privileges;`
 
-### Query Gateway Install
-
-First we need to get the source code for the gateway. We do this with the following:
-
-`cd ~`
-
-`git clone -b feature-scoop-it1 git://github.com/scoophealth/query-gateway.git`
-
-Afterwards, you will want to go into the new directory, install, seed, and start the server.
-
-`cd query-gateway`
-
-`bundle install`
-
-`bundle exec rake db:seed`
-
-`mkdir -p tmp/pids`
-
-The following commands starts the server. If you want, you may create a bash script that automates this for you.
-
-    bundle exec script/delayed_job start
-    bundle exec rails server -p 3001
-
 ### Mirth Rest Adapter
 
 First we need to get the source code for the rest adapter. We do this with the following:
@@ -234,70 +316,3 @@ to the following (this removes the version requirement):
 The following command starts the server. If you want, you may create a bash script that automates this for you.
 
 `bundle exec rails server -p 3000`
-
-## SCOOP Hub Install
-
-### Query Composer (Hub) Install
-
-_Note: This section is untested - there may be connection issues with MongoDB since it's not installed on the Hub Server_
-
-_Note: The query-composer doesn't run correctly with ruby 1.9.3.  All the other components seem to work fine with ruby 1.9.3.  The error with 1.9.3 relates to "cannot load such file -- date/delta"._
-
-First we need to get the source code for the gateway. We do this with the following:
-
-`cd ~`
-
-`git clone git://github.com/hquery/query-composer.git`
-
-Afterwards, you will want to go into the new directory, install, and start the server.
-
-`cd query-composer`
-
-`bundle install`
-
-`mkdir -p tmp/pids`
-
-The following command starts the server. If you want, you may create a bash script that automates this for you.
-
-    bundle exec script/delayed_job start
-    bundle exec rails server -p 3002
-
-You can access this server's page by going to http://localhost:3002. There you must create an account. Fill out the new user form and submit it. Afterwards, we need to activate the account as an admin. We do that with the following command:
-
-`bundle exec rake hquery:users:grant_admin USER_ID=<USERNAME>`
-
-Where <USERNAME> is replaced by the username you used to sign up.
-
-## Mongod Usage
-
-To see the databases in mongod use
-
-    show dbs
-
-To select the query_gateway_development database use
-
-    use query_gateway_development
-
-To see the collections/tables in the selected database use
-
-    show collections
-
-To count the number of entries in the records collection of query_gateway_development do
-
-    db.records.count()
-
-To remove all the entries in records use
-
-    db.records.remove()
-
-To see all the entries in records in json format use
-
-    var c = db.records.find() ; while (c.hasNext()) printjson(c.next())
-
-To see only the medication section of the entries in json format use
-
-    db.records.find() ; while (c.hasNext()) printjson(c.next()['medications'])
-
-To remove all old queries from the query-gateway mongo database
-
-    db.queries.remove()
