@@ -4,7 +4,6 @@
 - [[Architecture|Iteration-5-Architecture]]
 - [[Requirements|Iteration-5-Requirements]]
 - [[Test Specification|Iteration-5-Test-Specification]]
-- [[Queries|Iteration-5-Queries]]
 
 ### General Topics
 - [[SCOOP Overall Design|SCOOP Design]]
