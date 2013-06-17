@@ -22,7 +22,8 @@
 - [[Gateway & Hub Setup|Gateway-Hub-Setup]]
 - [[OSCAR Development Notes|OSCAR-Development-Notes]]
 - [[EMR-2-EMR (E2E)|E2E-Export]]
-- [[Mongodb Notes]]
+- [[Coding Standards|Coding-Standards]]
+- [[Mongodb Notes|Mongodb-Notes]]
 
 ---
 
