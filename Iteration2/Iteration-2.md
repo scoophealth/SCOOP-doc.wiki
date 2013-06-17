@@ -1,4 +1,4 @@
-# Iteration 2 - Deeper Medication Analysis
+## Deeper Medication Analysis
 
 ## Question(s) Being Answered:
 

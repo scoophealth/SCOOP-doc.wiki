@@ -1,4 +1,4 @@
-# Iteration 5 - Paying Debt in Rubies
+## Paying Debt in Rubies
 
 This 4 week iteration is focused on harmonizing and updating [[hQuery|http://www.projecthquery.org]]. The current version of hQuery has had some components that have had significant development that has not been incorporated across the composer and gateway. Thus some functionality is not working as expected.
 

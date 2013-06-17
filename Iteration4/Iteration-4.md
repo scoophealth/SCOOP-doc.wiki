@@ -1,4 +1,4 @@
-# Iteration 4 - Correlating Diagnoses and Medications
+## Correlating Diagnoses and Medications
 
 ## Question(s) Being Answered:
 

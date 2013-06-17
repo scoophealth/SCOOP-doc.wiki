@@ -1,6 +1,4 @@
-# Iteration 6 - Setting up for Query Sets
-
-
+## Setting up for Query Sets
 
 ## Question(s) Being Answered:
 

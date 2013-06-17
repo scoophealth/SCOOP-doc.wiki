@@ -1,4 +1,4 @@
-# Iteration 3 - Enhancing Exporting & Exploring Reporting
+## Enhancing Exporting & Exploring Reporting
 
 ## Question(s) Being Answered:
 
