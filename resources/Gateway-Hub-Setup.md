@@ -35,7 +35,19 @@ Since OSCAR and Tomcat are built on Java, we require the Java JDK.
 
 _Note: We want to have the Java JDK released by Oracle, not the OpenJDK version._
 
-_Note 2: If this section's installation procedure does not work, refer to the Alternative Oracle JDK Installation Notes.
+_Note 2: Try Option 1 first. If that doesn't work, try Option 2._
+
+_Note 3: If neither options work, refer to the Alternative Oracle JDK Installation Notes._
+
+#### Option 1
+
+`sudo add-apt-repository ppa:webupd8team/java`
+
+`sudo apt-get update`
+
+`sudo apt-get install oracle-java6-installer`
+
+#### Option 2
 
 `cd ~`
 
