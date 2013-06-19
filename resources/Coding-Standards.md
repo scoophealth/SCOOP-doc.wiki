@@ -8,9 +8,17 @@ Git is a powerful version control system, but with power comes responsibility. I
 
 We aim to have the master branch contain release level code, while the scoop-develop branch contain or organize the new features being added. Hotfixes can be applied to the master branch and will be drawn back into the scoop-develop branch as needed.
 
+The scoop-develop branch will only be merged into the master branch when the build is stable and the features being developed are in a deployable state. For code which requires external libraries, should they require libraries from scoophealth, we will want these libraries to ultimately be drawn from the master branch.
+
 ## Coding Style Standards
 
 As we are working with multiple open-source projects, the coding style and conventions may vary inbetween projects. However, we will attempt to outline the conventions we will adhere to for each project as well as general practices that should be followed across all projects.
+
+#### Java
+
+#### Velocity
+
+#### Ruby
 
 _To be added…_
 
