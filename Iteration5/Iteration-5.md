@@ -1,10 +1,10 @@
-## Paying Debt in Rubies
+## Paying Our Debt in Rubies
 
-This 4 week iteration is focused on harmonizing and updating [[hQuery|http://www.projecthquery.org]]. The current version of hQuery has had some components that have had significant development that has not been incorporated across the composer and gateway. Thus some functionality is not working as expected.
+This 4 week iteration is focused on harmonizing and updating [[hQuery|http://www.projecthquery.org]]. The current version of hQuery has had some components that have had significant development and that development / enhancement has not been incorporated across the composer and gateway. Thus some functionality is not working as expected.
 
 ## Question(s) Being Answered:
 
-No new questions for IT5. All previous questions will be answered for IT5 on the enhanced platform.
+No new questions for IT5. All previous questions will be answered for IT5 on the harmonized /enhanced platform.
 
 ## Rationale:
 
@@ -17,3 +17,5 @@ No new user stories are being added in this iteration.
 ## Non-Functional Requirements
 
 _To be added…_
+All hQuery components will run on Ruby 1.9.3
+
