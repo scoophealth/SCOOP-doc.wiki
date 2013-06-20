@@ -4,7 +4,7 @@ _Needs to be updated for IT5_
 
 ## Context
 
-The architecture context is basically the same as the previous iteration; however, we are looking at enriching the E2E exporter to contribute back to the community.
+The architecture context is basically the same as the previous iteration; however, we are enhancing and testing the hQuery components.
 
 [[/iteration1/images/architecture/IT1-Context.png]]
 
