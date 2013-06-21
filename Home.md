@@ -12,6 +12,8 @@ We have a distributed team working on this project with a range of experiences a
 
 **Jeremy Ho** - SCOOP Research Programmer
 
+**Iryna Davies** – PhD Student (starting soon!)
+
 **Raymond Rusk** - SCOOP Research Programmer
 
 **Anita Kanyange** - Co-op Student
