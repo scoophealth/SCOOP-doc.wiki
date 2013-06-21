@@ -1,11 +1,12 @@
 ## SCOOP - The Social Collaboratory for Outcome Oriented Primary Care
 
 ### The SCOOP Team
-We have a distributed team working on this project with a range of experiences and skills - it makes for a great and lively group. The team includes:
+
+We have a distributed team working on this project with a range of experiences and skills - it makes for a great and lively group.
 
 **Jens Weber** - Professor of Computer Science department at UVic and Director of Software Engineering Program
 
-**Morgan Price** - Family Doctor and Health Informatics Researcher at UBC Department of Family Practice
+**Morgan Price** - Family Doctor, Assistant Professor and Health Informatics Researcher at UBC Department of Family Practice
 
 **Glen McCallum** - Software Architect and Health Informatics Specialist
 
@@ -13,13 +14,27 @@ We have a distributed team working on this project with a range of experiences a
 
 **Raymond Rusk** - SCOOP Research Programmer
 
-### Problem SCOOP Addresses
+**Anita Kanyange** - Co-op Student
+
+**Simon Diemert** - Co-op Student
+
+**Pierre Beucher** - Internship Student
+
+#### Collaborators
+
+We also work with multiple groups across the province.
+
+**Physicians Data Collaborative** - [[website|https://www.divisionsbc.ca/datacollaborative/home]]
+
+**AMCARE** - [[website|https://amcare.unbc.ca/Info/About.aspx]]
+
+### Problems SCOOP Addresses
 
 **This project seeks to develop an distributed network infrastructure to support primary care research / practice improvement networks to answer questions from Electronic Medical Record (EMR) data while keeping that data in the control of the practitioners.**
 
 We are working with a set of open source tools to help us do that. To find out more, you can go to our [[website|http://scoop.leadlab.ca]] or you can go through our development documentation here in this wiki.
 
-### Scope of SCOOP
+### The Scope of SCOOP
 
 This project will adopt / adapt / develop the software tools needed to deploy a network that connects EMR based practices to answer a range of clinically relevant questions. It will be open source and work with other open source components to rapidly build the infrastructure.
 
