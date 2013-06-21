@@ -5,13 +5,13 @@ We have a distributed team working on this project with a range of experiences a
 
 **Jens Weber** - Professor of Computer Science department at UVic and Director of Software Engineering Program
 
-**Morgan Price** - Family Doctor and Health Informatics Researcher at UBC Department of Family Practice.
+**Morgan Price** - Family Doctor and Health Informatics Researcher at UBC Department of Family Practice
 
-**Glen McCallum** - Software Architect and health informatics specialist.
+**Glen McCallum** - Software Architect and Health Informatics Specialist
 
-**Jeremy Ho** - SCOOP Research Programmer.
+**Jeremy Ho** - SCOOP Research Programmer
 
-**Raymond Rusk** - SCOOP Research Programmer.
+**Raymond Rusk** - SCOOP Research Programmer
 
 ### Problem SCOOP Addresses
 
