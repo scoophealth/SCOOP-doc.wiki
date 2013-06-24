@@ -20,7 +20,7 @@ There are a number of architectural changes planned for this iteration of SCOOP.
 
 **1. We are continuing to enhance and refactor OSCAR to export the patient summary document**, either for a single individual or by batch for all individuals with a record in the EMR
 
-**2. The middleware ([[relay-service.rb|/files/relay-service.rb]])** Mirth is no longer used as the middleware. Instead, a simple ruby webservice will transfer individual summary documents between the EMR and the hQuery Gateway. It will not perform any aggregation or transformation.
+**2. The middleware ([[relay-service.rb|/files/relay-service.rb]])** A simple ruby webservice will transfer individual summary documents between the EMR and the hQuery Gateway. It will not perform any aggregation or transformation.
 
 **3. hQuery Hub** will be investigated as to how we can extend the reporting functionality of the resultant queries. This will allow for future iterations to have a more meaningful result for the researcher by providing a better view of the information.
 
@@ -42,11 +42,11 @@ We will attempt to stay true to the MVC design. Velocity based templating requir
 
 **Software design for new hQuery enhancements**
 
-Our question draws on demographics, medications and laboratory results; all of which are supported by hQuery's API. There shouldn't be any changes to hQuery this iteration.
+Our question draws on demographics, medications and laboratory results; all of which are supported by hQuery's API. There shouldn't be any changes to hQuery's API this iteration. However, we will be migrating all of hQuery and its dependencies to Ruby 1.9.3 because of the security vulnerabilities found in 1.9.2 as well as clean up the dependency trees that hQuery has.
 
 **Query Design**
 
-Since hQuery follows the map-reduce paradigm for gathering and returning results, we will also be using a mapping and reducing design.
+Since hQuery follows the map-reduce paradigm for gathering and returning results, we will also be using a mapping and reducing design. Since Iteration 5 is a non-functional update, it is expected that all previous queries will still be able to function correctly.
 
 ### Map
 
@@ -86,7 +86,7 @@ In order to sufficiently return value back to the OSCAR community, we need to im
 
 **hQuery Composer** The query composer is a web based application that provides the front end for creating, managing, and executing queries. Those queries are executed against the query gateway which exposes a query API, accepts queries, runs those queries against the patient data, and returns the results of the query back to the query composer.
 
-**Scoop Endpoint** refers to all the non-EMR SCOOP software components that will reside at a practice in the future. This indludes hquery gateway, Mirth, and Mirth Rest adapter.
+**Scoop Endpoint** refers to all the non-EMR SCOOP software components that will reside at a practice in the future. This includes the hQuery Gateway and [[relay-service.rb|/files/relay-service.rb]].
 
 **SCOOP Hub** This is the application that the researcher uses to ask a "question" of the Research Network. This includes features for query management, policy enforcement, privacy management, and security. Currently, hQuery composer is the only software system in the hub - but more design and enhancements are needed.
 
