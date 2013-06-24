@@ -32,7 +32,7 @@ We also work with multiple groups across the province.
 
 ### Problems SCOOP Addresses
 
-**This project seeks to develop an distributed network infrastructure to support primary care research / practice improvement networks to answer questions from Electronic Medical Record (EMR) data while keeping that data in the control of the practitioners.**
+**This project seeks to develop a distributed network infrastructure to support primary care research / practice improvement networks to answer questions from Electronic Medical Record (EMR) data while keeping that data in the control of the practitioners.**
 
 We are working with a set of open source tools to help us do that. To find out more, you can go to our [[website|http://scoop.leadlab.ca]] or you can go through our development documentation here in this wiki.
 
