@@ -10,7 +10,7 @@ The architecture context is basically the same as the previous iteration; howeve
 
 This iteration is being deployed to a laboratory environment (non production) at UVic.
 
-There are two practices being simulated in this iteration (i.e. two endpoint) via discrete virtual machines.
+There are two practices being simulated in this iteration (i.e. two endpoints) via discrete virtual machines.
 
 ## Logical View
 
