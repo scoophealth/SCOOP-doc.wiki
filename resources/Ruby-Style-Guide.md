@@ -1,6 +1,4 @@
-# Christian Neukirchen's Ruby Style Guide 
-
-You may not like all rules presented here, but they work very well for
+(From Christian Neukirchen [[Source Reference|https://github.com/chneukirchen/styleguide/blob/master/RUBY-STYLE]] ...) You may not like all rules presented here, but they work very well for
 me and have helped producing high quality code.  Everyone is free to
 code however they want, write and follow their own style guides, but
 when you contribute to my code, please follow these rules:
@@ -181,5 +179,3 @@ when you contribute to my code, please follow these rules:
 * Be consistent.
 
 * Use common sense.
-
-[[Source Reference|https://github.com/chneukirchen/styleguide/blob/master/RUBY-STYLE]]
