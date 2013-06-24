@@ -18,7 +18,9 @@ As we are working with multiple open-source projects, the coding style and conve
 
 #### Velocity
 
-#### [[Ruby|Ruby Style Guide]]
+#### [[Ruby Style Guide|Ruby Style Guide]]
+
+#### [[Google JavaScript Style Guide|http://google-styleguide.googlecode.com/svn/trunk/javascriptguide.xml]]
 
 _To be added…_
 
