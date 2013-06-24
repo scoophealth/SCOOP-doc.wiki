@@ -18,7 +18,7 @@ As we are working with multiple open-source projects, the coding style and conve
 
 #### Velocity
 
-#### Ruby
+#### [[Ruby|Ruby Style Guide]]
 
 _To be added…_
 
