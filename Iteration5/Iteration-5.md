@@ -16,6 +16,5 @@ No new user stories are being added in this iteration.
 
 ## Non-Functional Requirements
 
-_To be added…_
 All hQuery components will run on Ruby 1.9.3
 
