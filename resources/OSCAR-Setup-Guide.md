@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 3/14/2013
+Written by Jeremy Ho. Last edited: 7/3/2013
 
 This setup guide creates an Ubuntu 12.04.1 LTS Virtual Machine with the RELEASE 12.1 version of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
@@ -131,7 +131,7 @@ Depending on where you want to get the OSCAR source from, you have a few options
 
 An alternative is to clone OSCAR from the SCOOP github repository which is closely synced with the gerrit repository. If you plan on working with SCOOP related stuff, this command is recommended. Be sure to have set up an ssh_id key before proceeding for this option.
 
-`git clone -b scoop-dev git@github.com:scoophealth/oscar.git`
+`git clone git@github.com:scoophealth/oscar.git`
 
 If you just want read-only access to the SCOOP github repository version, use the following.
 

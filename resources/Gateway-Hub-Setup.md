@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 06/17/2013
+Written by Jeremy Ho. Last edited: 7/3/2013
 
 _This article is currently being updated. Not all sections will reflect accurately with the installation and deployment process._
 
@@ -110,6 +110,22 @@ Lastly, we require Rails to run some of the server instances.
 
 `gem install rails`
 
+#### Ruby Update
+
+It may be necessary to update the version of ruby installed periodically. To do that, make sure your RVM (Ruby Version Manager) is up to date.
+
+`rvm get stable`
+
+`rvm reload`
+
+Afterwards, you can ask RVM to list the ruby versions available. Check to see if your desired update is listed.
+
+`rvm list known`
+
+Afterwards, just reinstall the ruby version and it should update with some prompts.
+
+`rvm install 1.9.3`
+
 ### MongoDB Install
 
 The SCOOP components use MongoDB to store the data. In order to install this, we must let Ubuntu know of another repository to pull from. You will need root rights for this.
@@ -129,9 +145,9 @@ Update Ubuntu's repository to also pick up the new repository data, and then ins
 SCOOP Components will either reside on the Gateway Server (under the practitioner's control), or the Hub Server (under the researcher's control). For reference, the port numbers for all the components can be found here:
 
 **Component Port Numbers**
+* relay-service.rb | 3000
 * Query Gateway | 3001
-* Mirth Rest Adapter  | 3000
-* Query Composer  | 3002
+* Query Composer | 3002
 
 ## SCOOP Gateway Install
 
@@ -142,6 +158,8 @@ First we need to get the source code for the gateway. We do this with the follow
 `cd ~/workspace`
 
 `git clone git://github.com/scoophealth/query-gateway.git`
+
+_Note: Depending on the development status of SCOOP, you may need to checkout and build on the scoop-develop branch instead of master_
 
 If you plan on editing the code, make sure you use an SSH version of the remote instead.
 
@@ -157,22 +175,23 @@ Afterwards, you will want to go into the new directory, install, seed, and start
 
 The following commands starts the server. If you want, you may create a bash script that automates this for you.
 
+    ##!/bin/bash
+    
     bundle exec script/delayed_job start
     bundle exec rails server -p 3001
+    bundle exec script/delayed_job stop
 
 ## SCOOP Hub Install
 
-### Query Composer (Hub) Install
-
-_Note: This section is untested - there may be connection issues with MongoDB since it's not installed on the Hub Server_
-
-_Note: The query-composer doesn't run correctly with ruby 1.9.3.  All the other components seem to work fine with ruby 1.9.3.  The error with 1.9.3 relates to "cannot load such file -- date/delta"._
+### Query Composer Install
 
 First we need to get the source code for the gateway. We do this with the following:
 
 `cd ~/workspace`
 
 `git clone git://github.com/scoophealth/query-composer.git`
+
+_Note: Depending on the development status of SCOOP, you may need to checkout and build on the scoop-develop branch instead of master_
 
 If you plan on editing the code, make sure you use an SSH version of the remote instead.
 
@@ -186,48 +205,17 @@ Afterwards, you will want to go into the new directory, install, and start the s
 
 The following command starts the server. If you want, you may create a bash script that automates this for you.
 
+    ##!/bin/bash
+    
     bundle exec script/delayed_job start
     bundle exec rails server -p 3002
+    bundle exec script/delayed_job stop
 
 You can access this server's page by going to http://localhost:3002. There you must create an account. Fill out the new user form and submit it. Afterwards, we need to activate the account as an admin. We do that with the following command:
 
 `bundle exec rake hquery:users:grant_admin USER_ID=<USERNAME>`
 
 Where <USERNAME> is replaced by the username you used to sign up.
-
-### Mongod Usage
-
-To see the databases in mongod use
-
-    show dbs
-
-To select the query_gateway_development database use
-
-    use query_gateway_development
-
-To see the collections/tables in the selected database use
-
-    show collections
-
-To count the number of entries in the records collection of query_gateway_development do
-
-    db.records.count()
-
-To remove all the entries in records use
-
-    db.records.remove()
-
-To see all the entries in records in json format use
-
-    var c = db.records.find() ; while (c.hasNext()) printjson(c.next())
-
-To see only the medication section of the entries in json format use
-
-    db.records.find() ; while (c.hasNext()) printjson(c.next()['medications'])
-
-To remove all old queries from the query-gateway mongo database
-
-    db.queries.remove()
 
 ---
 
