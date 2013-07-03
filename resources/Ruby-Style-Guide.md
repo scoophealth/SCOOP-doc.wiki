@@ -1,10 +1,9 @@
-(From Christian Neukirchen [[Source Reference|https://github.com/chneukirchen/styleguide/blob/master/RUBY-STYLE]] ...) You may not like all rules presented here, but they work very well for
-me and have helped producing high quality code.  Everyone is free to
-code however they want, write and follow their own style guides, but
-when you contribute to my code, please follow these rules:
+(From Christian Neukirchen [[Source Reference|https://github.com/chneukirchen/styleguide/blob/master/RUBY-STYLE]] ...)
+
+You may not like all rules presented here, but they work very well for me and have helped producing high quality code.  Everyone is free to code however they want, write and follow their own style guides, but when you contribute to my code, please follow these rules:
 
 
-## Formatting:
+## Formatting
 
 * Use ASCII (or UTF-8, if you have to).
 
@@ -35,7 +34,7 @@ when you contribute to my code, please follow these rules:
 * Avoid trailing whitespace.
 
 
-## Syntax:
+## Syntax
 
 * Use def with parentheses when there are arguments.
 
@@ -80,7 +79,7 @@ when you contribute to my code, please follow these rules:
 * Never use smalltalk: symbols.
 
 
-## Naming:
+## Naming
 
 * Use snake_case for methods.
 
@@ -122,7 +121,7 @@ when you contribute to my code, please follow these rules:
   size over length.
 
 
-## Comments:
+## Comments
 
 * Comments longer than a word are capitalized and use punctuation.
   Use two spaces after periods.
@@ -130,7 +129,7 @@ when you contribute to my code, please follow these rules:
 * Avoid superfluous comments.
 
 
-## The rest:
+## The Rest
 
 * Write ruby -w safe code.
 
@@ -154,7 +153,7 @@ when you contribute to my code, please follow these rules:
 * Avoid needless metaprogramming.
 
 
-## General:
+## General
 
 * Code in a functional way, avoid mutation when it makes sense.
 

@@ -14,15 +14,15 @@ The scoop-develop branch will only be merged into the master branch when the bui
 
 As we are working with multiple open-source projects, the coding style and conventions may vary inbetween projects. However, we will attempt to outline the conventions we will adhere to for each project as well as general practices that should be followed across all projects.
 
-#### Java
+#### Java Style Guide
 
-#### Velocity
+_To be added…_
+
+#### [[Velocity Style Guide|Velocity Style Guide]]
 
 #### [[Ruby Style Guide|Ruby Style Guide]]
 
 #### [[Google JavaScript Style Guide|http://google-styleguide.googlecode.com/svn/trunk/javascriptguide.xml]]
-
-_To be added…_
 
 ## Code Review Process
 
