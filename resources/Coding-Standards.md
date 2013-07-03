@@ -14,9 +14,7 @@ The scoop-develop branch will only be merged into the master branch when the bui
 
 As we are working with multiple open-source projects, the coding style and conventions may vary inbetween projects. However, we will attempt to outline the conventions we will adhere to for each project as well as general practices that should be followed across all projects.
 
-#### Java Style Guide
-
-_To be added…_
+#### [[Netbeans Java Style Guide|https://netbeans.org/community/guidelines/code-conventions.html]]
 
 #### [[Velocity Style Guide|Velocity Style Guide]]
 
