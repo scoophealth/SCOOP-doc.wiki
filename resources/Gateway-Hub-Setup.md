@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 7/3/2013
+Written by Jeremy Ho. Last edited: 7/9/2013
 
 _This article is currently being updated. Not all sections will reflect accurately with the installation and deployment process._
 
@@ -216,6 +216,18 @@ You can access this server's page by going to http://localhost:3002. There you m
 `bundle exec rake hquery:users:grant_admin USER_ID=<USERNAME>`
 
 Where <USERNAME> is replaced by the username you used to sign up.
+
+---
+
+## Notes
+
+### Removing all gems
+
+Sometimes a system will need all of its gems cleared out. To do that, run the following:
+
+`gem list | cut -d" " -f1 | xargs gem uninstall -aIx`
+
+This will grab all the existing gems, and tell them to be uninstalled. Afterwards, you can simply bundle install to grab only the gems you need.
 
 ---
 
