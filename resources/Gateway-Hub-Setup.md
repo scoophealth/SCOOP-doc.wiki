@@ -1,6 +1,4 @@
-Written by Jeremy Ho. Last edited: 7/3/2013
-
-_This article is currently being updated. Not all sections will reflect accurately with the installation and deployment process._
+Written by Jeremy Ho. Last edited: 7/10/2013
 
 This setup guide creates an Ubuntu 12.04.1 LTS Virtual Machine with either the SCOOP Gateway components or SCOOP Hub components. Although this guide is designed to help a user quickly get the SCOOP machines set up, this is by no means the only way to install the components.
 
@@ -67,8 +65,9 @@ Since the SCOOP components depend on Ruby, Rails, and MongoDB, we will need to m
 
 **SCOOP Dependencies**
 * Ruby 1.9.3
-* Rails 3.1
+* Rails 3.2
 * MongoDB 1.8.1+
+* Mongoid 3.0+
 
 ### Ruby Install
 
@@ -99,12 +98,6 @@ We also need a packager for Ruby to run some things.
 `rvm rubygems current`
 
 `gem install bundler`
-
-We also require some packages to support some of our SCOOP components.
-
-`gem install execjs`
-
-`gem install therubyracer`
 
 Lastly, we require Rails to run some of the server instances.
 
@@ -145,11 +138,27 @@ Update Ubuntu's repository to also pick up the new repository data, and then ins
 SCOOP Components will either reside on the Gateway Server (under the practitioner's control), or the Hub Server (under the researcher's control). For reference, the port numbers for all the components can be found here:
 
 **Component Port Numbers**
-* relay-service.rb | 3000
+* [[relay-service.rb|/files/relay-service.rb]] | 3000
 * Query Gateway | 3001
 * Query Composer | 3002
 
 ## SCOOP Gateway Install
+
+### Relay-Service Install
+
+To get a copy of the relay service, do the following:
+
+`cd ~/workspace`
+
+`wget https://github.com/scoophealth/SCOOP-doc/wiki/files/relay-service.rb`
+
+`chmod +x relay-service.rb`
+
+Look for the line `Dir.glob('/vagrant/files/*.xml') do |xml_file|` and change the /vagrant/files/ to your own folder where the patient documents are stored at.
+
+To run the server, just run with ruby. You may want to consider using a screen terminal if you intend on having the server run after you log off.
+
+`ruby relay-service.rb`
 
 ### Query Gateway Install
 
@@ -173,7 +182,7 @@ Afterwards, you will want to go into the new directory, install, seed, and start
 
 `mkdir -p tmp/pids`
 
-The following commands starts the server. If you want, you may create a bash script that automates this for you.
+The following commands starts the server. If you want, you may create a bash script that automates this for you. You may want to consider using a screen terminal if you intend on having the server run after you log off.
 
     ##!/bin/bash
     
@@ -203,7 +212,7 @@ Afterwards, you will want to go into the new directory, install, and start the s
 
 `mkdir -p tmp/pids`
 
-The following command starts the server. If you want, you may create a bash script that automates this for you.
+The following command starts the server. If you want, you may create a bash script that automates this for you. You may want to consider using a screen terminal if you intend on having the server run after you log off.
 
     ##!/bin/bash
     
