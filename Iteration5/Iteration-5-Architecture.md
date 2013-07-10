@@ -36,7 +36,7 @@ There are a number of architectural changes planned for this iteration of SCOOP.
 
 **Software design of the export feature in OSCAR**
 
-[[/images/architecture/IT1-Template-UML.png]]
+[[/Iteration5/images/architecture/IT5-Template-UML.png]]
 
 We will attempt to stay true to the MVC design. Velocity based templating requires both a template and a data model. We have opted to make the Patient object draw on all the pre-existing DAOs and models and have PatientExport group up the relevant fields for easy velocity access. Most of the heavy code work will be found in E2EVelocityExport.java and e2etemplate.vm, and DemographicExportAction4.java acts as the Event Handler and file management for the export function.
 
