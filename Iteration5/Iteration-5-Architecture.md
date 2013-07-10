@@ -6,7 +6,7 @@ _Needs to be updated for IT5_
 
 The architecture context is basically the same as the previous iteration; however, we are enhancing and testing the hQuery components.
 
-[[/iteration1/images/architecture/IT1-Context.png]]
+[[/Iteration1/images/architecture/IT1-Context.png]]
 
 This iteration is being deployed to a laboratory environment (non production) at UVic.
 
@@ -14,7 +14,7 @@ There are two practices being simulated in this iteration (i.e. two endpoints) v
 
 ## Logical View
 
-[[/iteration1/images/architecture/IT1-Systems.png]]
+[[/Iteration5/images/architecture/IT5-Systems.png]]
 
 There are a number of architectural changes planned for this iteration of SCOOP.
 
