@@ -158,7 +158,7 @@ Look for the line `Dir.glob('/vagrant/files/*.xml') do |xml_file|` and change th
 
 To run the server, just run with ruby. You may want to consider using a screen terminal if you intend on having the server run after you log off.
 
-`ruby relay-service.rb`
+`./relay-service.rb`
 
 ### Query Gateway Install
 

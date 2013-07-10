@@ -10,7 +10,7 @@ Feature: xx-02 Answer Shared Question
     WHO should be able to 
     DOTHIS
 
- Feature: xx-xx Compare Answer to Shared Question 
+Feature: xx-xx Compare Answer to Shared Question 
     In order to
     WHO should be able to 
     DOTHIS
