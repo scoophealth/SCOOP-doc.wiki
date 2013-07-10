@@ -175,10 +175,8 @@ When that is done, make sure you once again update our scoop-dev branch to refle
 
 # Design
 
-_This section is in need of updating due to pending design changes_
-
 Below is the current design for the E2E Template Export feature. This diagram may change as development continues.
 
-[[/Iteration1/images/architecture/IT1-Template-UML.png]]
+[[/Iteration5/images/architecture/IT5-Template-UML.png]]
 
-We will attempt to stay true to the MVC design. Velocity based templating requires both a template and a data model. We have opted to make the Patient object draw on all the pre-existing DAOs and models and have Patient group up the relevant fields for easy velocity access. Most of the heavy code work will be found in E2EVelocityExport.java and DemographicExportAction4.java acts as the Event Handler and file management for the export function.
+We will attempt to stay true to the MVC design. Velocity based templating requires both a template and a data model. We have the PatientExport object draw on all the pre-existing DAOs and models and have it group up the relevant fields for easy velocity access. Most of the heavy code work will be found in e2etemplate.vm, and DemographicExportAction4.java acts as the Event Handler and file management for the export function.
