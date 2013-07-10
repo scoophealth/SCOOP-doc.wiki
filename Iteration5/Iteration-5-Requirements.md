@@ -21,11 +21,12 @@ OSCAR is the test EMR supported for this iteration.
 4. Export feature saves summary document(s) in a folder on the same workstation that the user initiated the request from.
 5. Export format is customizable for users that adopt a different document standard.
 
-## hQuery Gateway Component Requirements
+## hQuery Component Requirements
 
-There exists the assumption that this wiki page only outlines new features for hQuery Gateway.
+We assume that this wiki page only outlines new features for hQuery.
 
 ### Non-Functional Requirements
 
 1. Imports records in the E2E patient summary document format.
-2. Component accepts records as fast as Mirth processes them without degrading reliability.
+2. Component accepts records as fast as relay-service.rb processes them without degrading reliability.
+3. All hQuery components are running on Ruby 1.9.3
