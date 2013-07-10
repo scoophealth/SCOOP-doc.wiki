@@ -69,7 +69,7 @@ Because Git is a decentralized source control system, multiple developers will i
 
 When we reach a point where we are ready to commit back to the upstream, we will squash all of our commits to one commit, rebase to the most recent master branch commit, run the appropriate tests, and push that upstream to submit our changes. The reason we do this is to take the brunt of the merge work. It is better that we resolve the merge conflicts ourselves instead of forcing others to resolve them.
 
-[[images/architecture/FeatureTemplateDiagram.png]]
+[[/images/architecture/FeatureTemplateDiagram.png]]
 
 The diagram above gives an idea of what we want to accomplish. Gerrit 1 represents the original main repository from gerrit where we pulled from originally. Github 1 is our local scoophealth repository where we will put our work at. As we create commits such as E and F, we will periodically merge via rebasing the new changes from master into the scoop-dev branch.
 
@@ -179,6 +179,6 @@ _This section is in need of updating due to pending design changes_
 
 Below is the current design for the E2E Template Export feature. This diagram may change as development continues.
 
-[[Iteration1/images/architecture/IT1-Template-UML.png]]
+[[/Iteration1/images/architecture/IT1-Template-UML.png]]
 
 We will attempt to stay true to the MVC design. Velocity based templating requires both a template and a data model. We have opted to make the Patient object draw on all the pre-existing DAOs and models and have Patient group up the relevant fields for easy velocity access. Most of the heavy code work will be found in E2EVelocityExport.java and DemographicExportAction4.java acts as the Event Handler and file management for the export function.
