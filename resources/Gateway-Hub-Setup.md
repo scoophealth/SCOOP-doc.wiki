@@ -228,6 +228,18 @@ Where <USERNAME> is replaced by the username you used to sign up.
 
 ---
 
+## Notes
+
+### Removing all gems
+
+Sometimes a system will need all of its gems cleared out. To do that, run the following:
+
+`gem list | cut -d" " -f1 | xargs gem uninstall -aIx`
+
+This will grab all the existing gems, and tell them to be uninstalled. Afterwards, you can simply bundle install to grab only the gems you need.
+
+---
+
 ## Old Notes
 
 This section contains old installation instructions for software packages that SCOOP is no longer using in its architecture. They remain here for archival reasons.
