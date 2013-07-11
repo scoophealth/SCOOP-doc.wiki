@@ -4,31 +4,22 @@
 
 We have a distributed team working on this project with a range of experiences and skills - it makes for a great and lively group.
 
-**Jens Weber** - Professor of Computer Science department at UVic and Director of Software Engineering Program
-
-**Morgan Price** - Family Doctor, Assistant Professor and Health Informatics Researcher at UBC Department of Family Practice
-
-**Glen McCallum** - Software Architect and Health Informatics Specialist
-
-**Jeremy Ho** - SCOOP Research Programmer
-
-**Raymond Rusk** - SCOOP Research Programmer
-
-**Iryna Davies** – PhD Student (starting soon!)
-
-**Anita Katahoire** - Co-op Student
-
-**Simon Diemert** - Co-op Student
-
-**Pierre Beucher** - Internship Student
+- **Jens Weber** - Professor of Computer Science department at UVic and Director of Software Engineering Program
+- **Morgan Price** - Family Doctor, Assistant Professor and Health Informatics Researcher at UBC Department of Family Practice
+- **Glen McCallum** - Software Architect and Health Informatics Specialist
+- **Jeremy Ho** - SCOOP Research Programmer
+- **Raymond Rusk** - SCOOP Research Programmer
+- **Iryna Davies** – PhD Student (starting soon!)
+- **Anita Katahoire** - Co-op Student
+- **Simon Diemert** - Co-op Student
+- **Pierre Beucher** - Internship Student
 
 #### Collaborators
 
 We also work with multiple groups across the province.
 
-**Physicians Data Collaborative** - [[website|https://www.divisionsbc.ca/datacollaborative/home]]
-
-**AMCARE** - [[website|https://amcare.unbc.ca/Info/About.aspx]]
+- **Physicians Data Collaborative** - [[website|https://www.divisionsbc.ca/datacollaborative/home]]
+- **AMCARE** - [[website|https://amcare.unbc.ca/Info/About.aspx]]
 
 ### Problems SCOOP Addresses
 
