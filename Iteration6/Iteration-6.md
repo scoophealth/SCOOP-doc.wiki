@@ -1,6 +1,10 @@
 ## Setting up for Query Sets
 
+_To be edited for IT6_
+
 ## Question(s) Being Answered:
+
+_To be edited for IT6_
 
 This iteration, we will be asking a set of queries as a single batch or Query Set. 
 
@@ -13,10 +17,12 @@ The Query Set will contain:
 > What is the population profile for measuring blood pressure in patients with a documented diagnosis of hypertension in the last year?
 > What is the population profile for achieving a documented blood pressure of <=140/90 in the last year in patients with a documented diagnosis of hypertension in the last year?
 
-For details, numerator and denominator calculations, see [[Queries for Iteration 5|Iteration-5-Queries]]
+For details, numerator and denominator calculations, see [[Queries for Iteration 6|Iteration-6-Queries]]
 
 
 ## Rationale:
+
+_To be edited for IT6_
 
 One of the elements needed for the overall design is the ability to run (and rerun) sets of queries. These can be related queries in the sense of multiple, related queries (e.g. data quality queries that support interpretation of the main query) or they may be a batch of queries that are run routinely (e.g. in the case of the AMCARE query set). 
 
@@ -32,9 +38,13 @@ To contain the scope of the query set, the sub-set of AMCARE queries has been ch
 
 ## Features:
 
-See [[Features for Iteration 5|Iteration-5-Feature-List]]
+_To be edited for IT6_
+
+See [[Features for Iteration 6|Iteration-6-Feature-List]]
 
 ## Non-Functional Requirements
+
+_To be edited for IT6_
 
 - We need to discuss: hQuery versions and dependencies (including Ruby)
 - Others

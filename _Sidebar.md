@@ -1,9 +1,10 @@
-### Current Iteration: 5
-- [[Iteration Overview|Iteration-5]]
-- [[Feature List|Iteration-5-Feature-List]]
-- [[Architecture|Iteration-5-Architecture]]
-- [[Requirements|Iteration-5-Requirements]]
-- [[Test Specification|Iteration-5-Test-Specification]]
+### Current Iteration: 6
+- [[Iteration Overview|Iteration-6]]
+- [[Feature List|Iteration-6-Feature-List]]
+- [[Architecture|Iteration-6-Architecture]]
+- [[Requirements|Iteration-6-Requirements]]
+- [[Test Specification|Iteration-6-Test-Specification]]
+- [[Queries|Iteration-6-Queries]]
 
 ### General Topics
 - [[SCOOP Overall Design|SCOOP Design]]
@@ -25,6 +26,13 @@
 - [[Mongodb Notes|Mongodb-Notes]]
 
 ---
+
+### Previous Iteration: 5
+- [[Iteration Overview|Iteration-5]]
+- [[Feature List|Iteration-5-Feature-List]]
+- [[Architecture|Iteration-5-Architecture]]
+- [[Requirements|Iteration-5-Requirements]]
+- [[Test Specification|Iteration-5-Test-Specification]]
 
 ### Previous Iteration: 4
 - [[Iteration Overview|Iteration-4]]

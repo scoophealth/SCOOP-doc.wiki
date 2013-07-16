@@ -1,5 +1,8 @@
 # Iteration 6 Feature List
 
+_To be edited for IT6_
+
+Features from previous functionality cannot be lost. All previous questions should be answered.
 
 ### [[Feature 06-01|06-01CreateQuerySet.feature]]: Create a Query Set
 
