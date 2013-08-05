@@ -13,7 +13,7 @@ The E2E Labs section contains data pertaining to the specific patient's problem 
 **Data Assumptions**
 
 - Although Disease Registry supports ichppccode, we will assume that all diagnoses will be encoded in only icd9
-- Ongoing concerns is outside exporter scope
+- Ongoing concerns are outside exporter scope
 
 ## Issues
 
