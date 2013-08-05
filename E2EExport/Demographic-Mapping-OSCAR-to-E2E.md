@@ -18,7 +18,7 @@ The E2E Demographics section contains data pertaining to the specific patient th
 
 ### Issue 1
 
-- HINs, or Health Identification Numbers can be entered by the user in OSCAR but isn't considered a mandatory field. It is possible for a patient to have a record without the HIN documented.
+- HINs, or Health Identification Numbers can be entered by the user in OSCAR but a HIN isn't considered a mandatory field. It is possible for a patient to have a record without the HIN documented.
 - E2E requires a HIN to be populated - the field cannot be left empty
 
 **Decision**
