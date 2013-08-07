@@ -33,4 +33,4 @@ _TBD_
 
 Relevant OSCAR DB Tables: measurements, measurementType
 
-[Measurement Mapping Table](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdGhUVUpubzRxNFVYSHE4V21LWXhYVlE)
+[Measurement Mapping Table](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdHhjVEFfV1hIM1VUd3pHMzl2ZEF4UHc)
