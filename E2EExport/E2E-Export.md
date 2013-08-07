@@ -15,6 +15,7 @@ Here are some pages about mapping E2E and OSCAR. They are organized by E2E secti
 [[Family History|Family-History-Mapping-OSCAR-to-E2E]]  
 [[Immunizations|Immunization-Mapping-OSCAR-to-E2E]]    
 [[Lab Reports|Lab-Mapping-OSCAR-to-E2E]]  
+[[Measurements|Measurement-Mapping-OSCAR-to-E2E]]  
 [[Medications|Medication-Mapping-OSCAR-to-E2E]]  
 [[Personal History|Personal-History-Mapping-OSCAR-to-E2E]]  
 [[Problems|Problems-Mapping-OSCAR-to-E2E]]  
