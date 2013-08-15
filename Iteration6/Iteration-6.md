@@ -1,6 +1,6 @@
 ## Setting up for Query Sets
 
-_To be edited for IT6_
+This rapid 4 week iteration is focused on updating OSCAR's E2E exporter to version 1.3, updating hQuery's importer to handle E2E 1.3, and preparing a base set of queries for hQuery.
 
 ## Question(s) Being Answered:
 

@@ -40,7 +40,7 @@ We will attempt to stay true to the MVC design. Velocity based templating requir
 
 **Software design for new hQuery enhancements**
 
-_To be edited for IT6_
+Initial security hardening via HTTPS will be prototyped and tested. This security hardening will be further expanded and enhanced as required.
 
 **Query Design**
 
@@ -48,9 +48,7 @@ Since hQuery follows the map-reduce paradigm for gathering and returning results
 
 ### Map
 
-We expect all previous queries to function correctly.
-
-_To be edited for IT6_
+We expect all previous queries to function correctly. As the query sets will draw from Problem List, Labs, Demographics, Measurements, and Medications, there should not be any unsupported query types this iteration.
 
 ### Reduce
 
@@ -74,9 +72,7 @@ E2E, or EMR to EMR, is a CDA specification being developed by BC's PITO organiza
 **Overview of E2E sections**
 The E2E sections can be found in the [[EMR-2-EMR (E2E)|E2E-Export]] page of the wiki.
 
-**Scope of content for Iteration 6**
-
-_To be edited for IT6_
+**Scope of content for Iteration 6** In order to sufficiently return value back to the OSCAR community, we need to implement a compliant E2E conversion standard exporter. As such, our scope includes all sections and content that is defined as required by the E2E specification.
 
 ## Technology Selection
 

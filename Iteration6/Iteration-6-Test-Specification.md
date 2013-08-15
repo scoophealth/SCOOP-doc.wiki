@@ -1,7 +1,5 @@
 This wiki page covers the outline of how the system and components for SCOOP Iteration 6 will be tested.
 
-_To be edited for IT6_
-
 ## Introduction
 
 See the [[SCOOP Overview|SCOOP-Design]] for an introduction to the project. Further matierial can be found on the [project website](http://scoop.leadlab.ca/scoop-overview).
@@ -16,7 +14,7 @@ Objectives for this iteration are detailed in the [[Iteration 6 Requirements|Ite
 
 ### Statement of Scope
 
-_To be edited for IT6_
+The scope of Iteration 6 is to update all supported data sections in OSCAR's E2E exporter to version 1.3. Clear documention will be produced for all the section mappings.
 
 ### Major Constraints
 

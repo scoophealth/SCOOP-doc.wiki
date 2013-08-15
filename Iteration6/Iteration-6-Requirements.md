@@ -1,7 +1,5 @@
 Overall system functional requirements are documented on the [[Feature List|Iteration-6-Feature-List]] wiki page.
 
-_To be edited for IT6_
-
 Features from previous functionality cannot be lost.
 
 ### System Non-Functional Requirements
