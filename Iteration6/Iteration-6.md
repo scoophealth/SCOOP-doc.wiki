@@ -44,7 +44,6 @@ This iteration, we will be asking a set of queries as a single batch or Query Se
 
 ## Rationale:
 
-_To be edited for IT6_
 
 One of the elements needed for the overall design is the ability to run (and rerun) sets of queries. These can be related queries in the sense of multiple, related queries (e.g. data quality queries that support interpretation of the main query) or they may be a batch of queries that are run routinely (e.g. in the case of the AMCARE query set). 
 
@@ -60,7 +59,6 @@ To contain the scope of the query set, the sub-set of AMCARE queries has been ch
 
 ## Features:
 
-_To be edited for IT6_
 
 See [[Features for Iteration 6|Iteration-6-Feature-List]]
 
