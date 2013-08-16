@@ -5,6 +5,7 @@ Features from previous functionality cannot be lost.
 ### System Non-Functional Requirements
 
 * Processes 10,000 individual records in a timely manner (e.g. less than one hour running after practice hours)
+* Alignment with PITO E2E-DTC version 1.3
 
 ## OSCAR Component Requirements
 
