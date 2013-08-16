@@ -5,7 +5,6 @@ This rapid 4 week iteration is focused on updating OSCAR's E2E exporter to versi
 ## Question(s) Being Answered:
 
 
-This set of queries defines what will need to be answered as part of iteration 6 of SCOOP. 
 
 ####AMCARE Queries
 
