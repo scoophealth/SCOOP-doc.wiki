@@ -1,5 +1,3 @@
-## Iteration 7 Requirements
-
 Overall system functional requirements are documented on the [[Feature List|Iteration-7-Feature-List]] wiki page.
 
 Features from previous functionality cannot be lost.

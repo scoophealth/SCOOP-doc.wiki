@@ -1,5 +1,3 @@
-## Iteration 7 Feature List
-
 Features from previous functionality cannot be lost. All previous questions should be answered.
 
 ### [[Feature 07-01|07-01CreateQuerySet.feature]]: Create a Query Set
