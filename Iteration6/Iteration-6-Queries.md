@@ -1,4 +1,4 @@
-# Iteration 6 Queries
+
 
 
 ####AMCARE Queries
