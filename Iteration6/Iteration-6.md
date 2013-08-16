@@ -56,8 +56,3 @@ To contain the scope of the query set, the sub-set of AMCARE queries has been ch
 ## Features:
 
 See [[Features for Iteration 6|Iteration-6-Feature-List]]
-
-## Non-Functional Requirements
-
-- Alignment with PITO E2E-DTC version 1.3
-
