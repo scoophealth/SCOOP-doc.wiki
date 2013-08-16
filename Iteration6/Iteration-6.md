@@ -33,7 +33,9 @@ The queries below address Rational Prescribing.  Some are carried over from the 
 
 > NOTE: this page does not include detailed specifications for each indicator
 
-This iteration, we will be defining a set of queries as a single batch or Query Set. 
+This iteration, we will be defining a set of queries as a single batch or Query Set.
+
+For more details on these queries, see [[IT6 Queries|Iteration-6-Queries]]
 
 
 ## Rationale:
