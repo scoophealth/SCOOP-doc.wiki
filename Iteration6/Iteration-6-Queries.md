@@ -1,8 +1,4 @@
-
-
-####AMCARE Queries
-
-
+###AMCARE Queries
 
 | Category   | Query Title     | Description| Source |  
 | -----------| ----------------| -----------| ------ |   
@@ -16,10 +12,7 @@
 |CDM|Diabetics with HGBA1C in last yr <= 7.0|Active patients with diabetes (based on problem list) who have a HGBA1C lab result within the past 12 months on their record in the EMR AND the value of HGBA1C is <=7%  |AMCARE 1.0 |  |
 |CDM|Diabetics with LDL in last yr <= 2.5|Active patients with diabetes (based on problem list) who have an LDL lab result within the past 12 months on their record in the EMR AND the value of LDL is <= 2.5 mmol/L |AMCARE 1.0 |  |
 
-
-####Rational Prescribing Queries
-
-
+###Rational Prescribing Queries
 
 | Category   | Query Title     | Description| Source |  
 | -----------| ----------------| ---------	| ------ | ------ |  
@@ -29,6 +22,3 @@
 |Appropriate Prescribing|Patients, 65 and older, with impaired renal function who are on digoxin >125 mcg/day|Active patients, 65 and older, that have a documented eGFR <50 ml/min or creatinine > 150 mmol/l and have a documented current prescription of digoxin where the dose is > 125 mcg/day|STOPP Criteria | 
 |Appropriate Prescribing|Statins for primary prevention|Active patients that have a current documented prescription for statins but do not have an myocardial infarction (MI) or stroke documented in the EMR.|OPUS, Rx Atlas | 
 |Appropriate Prescribing|Statins for secondary prevention|Active patients that have a current documented prescription for statins and have an myocardial infarction (MI) or stroke documented in the EMR.|OPUS, Rx Atlas | 
-
-
-
