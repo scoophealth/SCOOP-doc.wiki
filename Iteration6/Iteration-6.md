@@ -23,7 +23,9 @@ Nine queries below are a sub-set taken from the AMCARE list of indicators.  They
 |CDM|Diabetics with LDL in last yr <= 2.5|Active patients with diabetes (based on problem list) who have an LDL lab result within the past 12 months on their record in the EMR AND the value of LDL is <= 2.5 mmol/L |AMCARE 1.0 |  |
 
 
-###Rational Prescribing Queries
+####Rational Prescribing Queries
+
+The queries below address Rational Prescribing.  Some are carried over from the previous iterations and are strengthened in this iteration, while some are new.
 
 | Category   | Query Title     | Description| Source |  
 | -----------| ----------------| ---------	| ------ | ------ |  
