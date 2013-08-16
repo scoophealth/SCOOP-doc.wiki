@@ -1,10 +1,10 @@
-### Current Iteration: 6
-- [[Iteration Overview|Iteration-6]]
-- [[Feature List|Iteration-6-Feature-List]]
-- [[Architecture|Iteration-6-Architecture]]
-- [[Requirements|Iteration-6-Requirements]]
-- [[Test Specification|Iteration-6-Test-Specification]]
-- [[Queries|Iteration-6-Queries]]
+### Current Iteration: 7
+- [[Iteration Overview|Iteration-7]]
+- [[Feature List|Iteration-7-Feature-List]]
+- [[Architecture|Iteration-7-Architecture]]
+- [[Requirements|Iteration-7-Requirements]]
+- [[Test Specification|Iteration-7-Test-Specification]]
+- [[Queries|Iteration-7-Queries]]
 
 ### General Topics
 - [[SCOOP Overall Design|SCOOP Design]]
@@ -18,14 +18,21 @@
 - [[Data Visualization|Data-Visualization]]
 
 ### Resources
+- [[EMR-2-EMR (E2E)|E2E-Export]]
 - [[OSCAR Setup|OSCAR-Setup-Guide]]
 - [[Gateway & Hub Setup|Gateway-Hub-Setup]]
 - [[OSCAR Development Notes|OSCAR-Development-Notes]]
-- [[EMR-2-EMR (E2E)|E2E-Export]]
 - [[Coding Standards|Coding-Standards]]
 - [[Mongodb Notes|Mongodb-Notes]]
 
 ---
+### Previous Iteration: 6
+- [[Iteration Overview|Iteration-6]]
+- [[Feature List|Iteration-6-Feature-List]]
+- [[Architecture|Iteration-6-Architecture]]
+- [[Requirements|Iteration-6-Requirements]]
+- [[Test Specification|Iteration-6-Test-Specification]]
+- [[Queries|Iteration-6-Queries]]
 
 ### Previous Iteration: 5
 - [[Iteration Overview|Iteration-5]]
