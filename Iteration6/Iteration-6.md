@@ -25,7 +25,7 @@ Nine queries below are a sub-set taken from the AMCARE list of indicators.  They
 
 ####Rational Prescribing Queries
 
-The queries below address Rational Prescribing.  Some are carried over from the previous iterations and are strengthened in this iteration, while some are new.
+The queries below address Rational Prescribing.  Some are carried over from the previous iterations and are strengthened in this iteration, while others are new.
 
 | Category   | Query Title     | Description| Source |  
 | -----------| ----------------| ---------	| ------ | ------ |  
