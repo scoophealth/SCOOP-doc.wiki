@@ -1,4 +1,11 @@
-This wiki page is meant to describe the architecture of a SCOOP deployment, covering the hardware and software requirements, hardware configuration, and any decisions made along the way.
+This wiki page is meant to describe the architecture of a SCOOP initial deployment, covering the hardware and software requirements, hardware configuration, and any decisions made along the way.
+
+## Assumptions
+1. OSCAR is locally installed in the test clinics
+2. OSCAR version 12.1 in all clinics with our SCOOP extensions
+3. We will provide hardware for end points to he test clinics
+4. OSP will be available to install end point.
+
 
 ## Data Flow Model
 
