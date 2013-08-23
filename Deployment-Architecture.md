@@ -42,6 +42,8 @@ Security, fault tolerance, etc
 
 How the software parts interact with each other, scheduling, etc
 
+Firewall configuration and security related to posting records to and deleting records in the mongodb needs to be determined.
+
 ## Architecture Decisions
 
 Decisions, scoping, etc
