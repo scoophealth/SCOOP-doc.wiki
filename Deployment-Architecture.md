@@ -13,8 +13,7 @@ This wiki page is meant to describe the architecture of a SCOOP initial deployme
 
 ## Hardware Requirements
 
-Availability of support (preferrably onsite) for extended period.
-CPU, RAM, etc
+Given that the query-gateway software performs well in a virtual machine with 1 CPU, 1024GB RAM and a 20GB virtual disk, any business class desktop or rack mount server currently available will do.  It is crucial that the server be Linux compatible and that installing Linux not void the warranty.  Also, the availability of hardware support (preferably onsite) for an extended period is required.  Moreover, the query-gateway server should be sufficiently powerful that it can be re-purposed for use in the lab after it returns from the clinic.
 
 ## Hardware Configuration
 
