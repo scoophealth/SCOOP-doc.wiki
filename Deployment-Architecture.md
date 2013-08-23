@@ -19,6 +19,8 @@ Given that the query-gateway software performs well in a virtual machine with 1 
 
 Networking (how is it connected to the EMR and hub, etc)
 
+The server must have at least one ethernet port.  Wireless connections should not be used for security and reliability reasons.
+
 ## Software Requirements
 
 Need to decide whether OSCAR exports all E2E records, differentials from previous export, etc.
