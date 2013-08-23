@@ -13,6 +13,7 @@ This wiki page is meant to describe the architecture of a SCOOP initial deployme
 
 ## Hardware Requirements
 
+Availability of support (preferrably onsite) for extended period.
 CPU, RAM, etc
 
 ## Hardware Configuration
@@ -20,6 +21,19 @@ CPU, RAM, etc
 Networking (how is it connected to the EMR and hub, etc)
 
 ## Software Requirements
+
+Need to decide whether OSCAR exports all E2E records, differentials from previous export, etc.
+If the later need mechanism for gateway to initiate a complete export in the event that all
+records have to be dropped in the gateway.
+
+Need to decide how query-gateway will update mongod records.  I suggest adding support for
+verifying the usability of new records before deleting old records.  This should be done on
+a patient by patient basis rather than by deleting the entire database and refreshing it as
+we do now.
+
+Need to decide whether E2E posts directly to query-gateway via the network or passes files through to be
+loaded from the filesystem by query-gateway.
+
 
 Security, fault tolerance, etc
 
