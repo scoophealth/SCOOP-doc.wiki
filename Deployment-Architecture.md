@@ -5,7 +5,9 @@ This wiki page is meant to describe the architecture of a SCOOP initial deployme
 2. OSCAR version 12.1 in all clinics with our SCOOP extensions
 3. We will provide hardware for end points to he test clinics
 4. OSP will be available to install end point.
-
+5. We will connect to the clinic's back up system, not the live EMR.
+6. The SCOOP export to end point will not interfere with clinic performance or back up.
+7. The SCOOP export will occur after the back up is completed.
 
 ## Data Flow Model
 
