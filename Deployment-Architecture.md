@@ -1,6 +1,6 @@
 This wiki page is meant to describe the architecture of a SCOOP initial deployment, covering the hardware and software requirements, hardware configuration, and any decisions made along the way.
 
-## Assumptions
+# Assumptions
 
 1. OSCAR will be locally installed in the test clinics
 2. OSCAR will be version 12.1 in all clinics with our SCOOP extensions
@@ -11,7 +11,7 @@ This wiki page is meant to describe the architecture of a SCOOP initial deployme
 7. The SCOOP export to end-point will not interfere with clinic performance or backup
 8. The SCOOP export will occur after the backup is completed
 
-## Data Flow Model
+# Data Flow Model
 
 On the high level, we expect to see the following flow within the practice:
 
@@ -23,7 +23,7 @@ At least within the practice, the source of all data should stem from the live O
 
 From there, the E2E post will be processed by hQuery gateway, where it will either update the existing record, or add the record to mongodb. Once the operation is complete, mongodb will have the patient records and is ready for querying from the hub (composer).
 
-## Deployment Model
+# Deployment Model
 
 ## Hardware Requirements
 
@@ -37,7 +37,7 @@ The endpoint server must have at least one ethernet port.  Wireless connections 
 
 The backup OSCAR server shall be able to export E2E patient records after the clinic completes its backup routine. As that we depend on a scheduler module within OSCAR which defines the time of activation, we will work with the OSP to determine the appropriate time for exporting.
 
-For the moment, OSCAR will export all E2E patient records per export session. We may consider pursuing a differential approach in the future.
+OSCAR will export all E2E patient records per export session.
 
 The query-gateway will update mongodb records on a patient by patient basis rather than deleting the entire database and refreshing it.
 
@@ -47,12 +47,16 @@ The current software can handle OSCAR posting E2E patient records directly to th
 
 ### Considerations
 
+We may consider pursuing a differential export approach from OSCAR in the future in order to scale the export load.
+
 Alternately, OSCAR can generate E2E patient record files that can be transferred to the query-gateway from the filesystem.  To facilitate direct posting via the network, the query-gateway will need to support http on the local network even though it uses https for all external access.  To pass the files to the query-gateway from a filesystem accessible to OSCAR, a Unix shell script using ssh would suffice and would be sufficiently secure.
 
 ## Software Configuration
 
 Firewall configuration and security related to posting records to and deleting records in the mongodb are to be determined. If a non-secured version of the server runs within the firewall for communication with OSCAR, it must operate on ports that are blocked by the firewall. Only the secured server should be accessible via https through the firewall to the internet.
 
-## Architecture Decisions
+# Architecture Decisions
 
-Decisions, scoping, etc
+At least for the initial pilot release, we will only be working with one or two clinics serviced by the same OSP. Because of this, we will need to coordinate closely with the OSP in order to ensure that we minimally impact the live operations of the clinic.
+
+For now, we have decided that OSCAR will export all E2E patient records every time the scheduled job is executed. A differential approach will be considered in later iterations to factor in scalability and load balancing.
