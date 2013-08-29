@@ -3,11 +3,12 @@ This wiki page is meant to describe the architecture of a SCOOP initial deployme
 ## Assumptions
 1. OSCAR is locally installed in the test clinics
 2. OSCAR version 12.1 in all clinics with our SCOOP extensions
-3. We will provide hardware for end points to he test clinics
-4. OSP will be available to install end point.
-5. We will connect to the clinic's back up system, not the live EMR.
-6. The SCOOP export to end point will not interfere with clinic performance or back up.
-7. The SCOOP export will occur after the back up is completed.
+3. We will provide hardware for end points to the test clinics
+4. OSP will be available to install end-point.
+5. We will connect to the clinic's backup system, not the live EMR.
+6. OSCAR version 12.1 will be available on the backup system.
+7. The SCOOP export to end-point will not interfere with clinic performance or backup.
+8. The SCOOP export will occur after the backup is completed.
 
 ## Data Flow Model
 
@@ -29,13 +30,9 @@ Need to decide whether OSCAR exports all E2E records, differentials from previou
 If the later need mechanism for gateway to initiate a complete export in the event that all
 records have to be dropped in the gateway.
 
-Need to decide how query-gateway will update mongod records.  I suggest adding support for
-verifying the usability of new records before deleting old records.  This should be done on
-a patient by patient basis rather than by deleting the entire database and refreshing it as
-we do now.
+The query-gateway will update mongodb records on a patient by patient basis rather than deleting the entire database and refreshing it as we have done in the past.
 
-Need to decide whether E2E posts directly to query-gateway via the network or passes files through to be
-loaded from the filesystem by query-gateway.
+The current software can handle OSCAR posting E2E patient records directly to the query-gateway via the network or by generating E2E patient record files that can be loaded by the query-gateway from the filesystem.  To facilitate direct posting via the network, the query-gateway will need to support http on the local network even though it uses https for all external access.  To pass the files to the query-gateway from a filesystem accessible to OSCAR, a Unix shell script using ssh would suffice and would be secure.
 
 
 Security, fault tolerance, etc
@@ -44,7 +41,7 @@ Security, fault tolerance, etc
 
 How the software parts interact with each other, scheduling, etc
 
-Firewall configuration and security related to posting records to and deleting records in the mongodb needs to be determined.
+Firewall configuration and security related to posting records to and deleting records in the mongodb needs to be determined.  If a non-secured version of the server runs within the firewall for communication with OSCAR, it must operate on ports that are blocked by the firewall.   Only the secured server should be accessible via https through the firewall.
 
 ## Architecture Decisions
 
