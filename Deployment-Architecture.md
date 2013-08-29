@@ -32,7 +32,7 @@ records have to be dropped in the gateway.
 
 The query-gateway will update mongodb records on a patient by patient basis rather than deleting the entire database and refreshing it as we have done in the past.
 
-The current software can handle OSCAR posting E2E patient records directly to the query-gateway via the network or by generating E2E patient record files that can be loaded by the query-gateway from the filesystem.  To facilitate direct posting via the network, the query-gateway will need to support http on the local network even though it uses https for all external access.  To pass the files to the query-gateway from a filesystem accessible to OSCAR, a Unix shell script using ssh would suffice and would be secure.
+The current software can handle OSCAR posting E2E patient records directly to the query-gateway via the network.  Alternately, OSCAR can generate E2E patient record files that can be transferred to the query-gateway from the filesystem.  To facilitate direct posting via the network, the query-gateway will need to support http on the local network even though it uses https for all external access.  To pass the files to the query-gateway from a filesystem accessible to OSCAR, a Unix shell script using ssh would suffice and would be secure.
 
 
 Security, fault tolerance, etc
