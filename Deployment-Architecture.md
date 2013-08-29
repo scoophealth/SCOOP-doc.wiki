@@ -35,15 +35,11 @@ The endpoint server must have at least one ethernet port.  Wireless connections 
 
 ## Software Requirements
 
-The backup OSCAR server shall be able to export E2E patient records after the clinic completes its backup routine. As that we depend on a scheduler module within OSCAR which defines the time of activation, we will work with the OSP to determine the appropriate time for exporting.
-
-OSCAR will export all E2E patient records per export session.
-
-The query-gateway will update mongodb records on a patient by patient basis rather than deleting the entire database and refreshing it.
-
-The query-gateway should have the ability to wipe all records off of mongodb if asked to do so.
-
-The current software can handle OSCAR posting E2E patient records directly to the query-gateway via the network.
+* The backup OSCAR server shall be able to export E2E patient records after the clinic completes its backup routine. As that we depend on a scheduler module within OSCAR which defines the time of activation, we will work with the OSP to determine the appropriate time for exporting.
+* OSCAR will export all E2E patient records per export session.
+* The query-gateway will update mongodb records on a patient by patient basis rather than deleting the entire database and refreshing it.
+* The query-gateway should have the ability to wipe all records off of mongodb if asked to do so.
+* The current software can handle OSCAR posting E2E patient records directly to the query-gateway via the network.
 
 ### Considerations
 
@@ -54,6 +50,20 @@ Alternately, OSCAR can generate E2E patient record files that can be transferred
 ## Software Configuration
 
 Firewall configuration and security related to posting records to and deleting records in the mongodb are to be determined. If a non-secured version of the server runs within the firewall for communication with OSCAR, it must operate on ports that are blocked by the firewall. Only the secured server should be accessible via https through the firewall to the internet.
+
+## Maintenance Requirements
+
+* The end point server needs to run the latest stable version of the hquery gateway software at all times.
+* Updating the end point will minimally impact its performance and availability. We expect to have the software restart only when there is a detected update from github.
+* The act of updating should be automatic and performed only when no queries are running and no new patients are being imported.
+
+## Maintenance Configuration
+
+We are considering using a script via cronjob that will periodically check for any github updates to the software. We may check for the existence of an update by checking the current commit hash and the new updated hash. Should they differ, then it will signify a change and start the rebuild and restart process.
+
+We should also have a script of some form that can check for the gateway software being in an operational and accessible state, and initiate a reboot if the software crashes or goes into a hung state.
+
+Some software monitoring tools such as nagios3 could be considered. Either that or a home-grown script that runs in the background for monitoring could be applied as well.
 
 # Architecture Decisions
 
