@@ -13,6 +13,16 @@ This wiki page is meant to describe the architecture of a SCOOP initial deployme
 
 ## Data Flow Model
 
+On the high level, we expect to see the following flow within the practice:
+
+Live OSCAR EMR ---(Periodic Backup Mirroring)--->  
+Backup OSCAR EMR ---(Scheduled E2E Export via HTTP POST)--->  
+hQuery Gateway ---(Add/Update Patients)---> mongodb
+
+At least within the practice, the source of all data should stem from the live OSCAR EMR. From there, a periodic backup/mirroring will execute based on how the OSP has previously set it up. After the backup OSCAR EMR server is finished receiving the update, it will export E2E patient exports via HTTP post either directly to the hQuery Gateway, or another intermediate rest-compatible adapter for preprocessing.
+
+From there, the E2E post will be processed by hQuery gateway, where it will either update the existing record, or add the record to mongodb. Once the operation is complete, mongodb will have the patient records and is ready for querying from the hub (composer).
+
 ## Deployment Model
 
 ## Hardware Requirements
