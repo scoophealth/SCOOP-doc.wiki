@@ -2,6 +2,9 @@ This wiki page is meant to describe the architecture of a SCOOP initial deployme
 
 # Assumptions
 
+0. We will maintain hardware and software in the lab that is identical to
+   what has been deployed to the clinics.  This duplicate configuration will be
+   used for simulation, testing and diagnosis.
 1. OSCAR will be locally installed in the test clinics
 2. OSCAR will be version 12.1 in all clinics with our SCOOP extensions
 3. OSCAR version 12.1 will be available on the backup system
