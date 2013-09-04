@@ -13,6 +13,7 @@ This wiki page is meant to describe the architecture of a SCOOP initial deployme
 6. The OSP will be available to install end point
 7. The SCOOP export to end-point will not interfere with clinic performance or backup
 8. The SCOOP export will occur after the backup is completed
+9. The SCOOP machine will be running Ubuntu 12.04 LTS 64 bit.
 
 # Data Flow Model
 
