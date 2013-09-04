@@ -9,7 +9,7 @@ We have a distributed team working on this project with a range of experiences a
 - **Glen McCallum** - Software Architect and Health Informatics Specialist
 - **Jeremy Ho** - SCOOP Research Programmer
 - **Raymond Rusk** - SCOOP Research Programmer
-- **Iryna Davies** – PhD Student (starting soon!)
+- **Iryna Davies** – PhD Student (JUST started!)
 - **Anita Katahoire** - Co-op Student
 - **Simon Diemert** - Co-op Student
 - **Pierre Beucher** - Internship Student
