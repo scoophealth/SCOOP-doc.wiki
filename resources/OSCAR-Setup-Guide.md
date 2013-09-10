@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 7/3/2013
+Written by Jeremy Ho. Last edited: 9/10/2013
 
 This setup guide creates an Ubuntu 12.04.1 LTS Virtual Machine with the RELEASE 12.1 version of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
@@ -13,7 +13,7 @@ At the time of writing, these are the software versions we are currently using a
 * Ubuntu 12.04.1 LTS x64
 * VirtualBox 4.2.6 r82870
 * OSCAR EMR Release 12.1
-* Sun/Oracle Java 6 r38 (Java 7 is not fully supported yet)
+* Sun/Oracle Java 6 r38 (Java 7 is under testing)
 * Tomcat 6
 * MySQL 5.5.29
 * Maven 3.0.4 (Maven 2.x may encounter bugs)
@@ -98,7 +98,7 @@ _Note: 'vi' is a classic unix editor. If you don't like using that, you may use 
 
 Append the following lines to the file:
 
-    JAVA_HOME="/usr/lib/jvm/java-6-sun"
+    JAVA_HOME="/usr/lib/jvm/java-6-oracle"
     CATALINA_HOME="/usr/share/tomcat6"
     CATALINA_BASE="/var/lib/tomcat6"
     ANT_HOME="/usr/share/ant"
@@ -111,7 +111,7 @@ Because of the order in which we installed the packages, it is likely that Ubunt
 
 `sudo update-alternatives --config javaws`
 
-In all 3 of the above, select the "java-6-sun" option if applicable.
+In all 3 of the above, select the "java-6-oracle" option if applicable.
 
 Afterwards, restart your Virtual Machine
 
@@ -189,22 +189,22 @@ Then the OSCAR environment needs to be set up in Tomcat
 
 Search for, uncomment and edit the values to the following:
 
-> CASEMANAGEMENT=all  
-> DOCUMENT_DIR = /var/lib/tomcat6/webapps/OscarDocument/oscar_mcmaster/document/  
-> eform_image = /var/lib/tomcat6/webapps/OscarDocument/oscar_mcmaster/eform/images  
-> TMP_DIR: /var/lib/tomcat6/webapps/OscarDocument/oscar_mcmaster/export/
+    CASEMANAGEMENT=all
+    DOCUMENT_DIR = /var/lib/tomcat6/webapps/OscarDocument/oscar_mcmaster/document/
+    eform_image = /var/lib/tomcat6/webapps/OscarDocument/oscar_mcmaster/eform/images
+    TMP_DIR: /var/lib/tomcat6/webapps/OscarDocument/oscar_mcmaster/export/
 
 For BC users edit the following. Once again, replace xxxx with your own defined password:
 
-> db_name = oscar_12_1  
-> db_password=xxxx  
-> visitlocation = 00|VANCOUVER  
-> dataCenterId = 00000  
-> billregion=BC  
-> NEW_BC_TELEPLAN=yes  
-> CDM_ALERTS=250,428,4280  
-> COUNSELING_CODES=18220,18120,17220,17120,16220,16120,13220,12220,12120,00120  
-> phoneprefix = 250-
+    db_name = oscar_12_1
+    db_password=xxxx
+    visitlocation = 00|VANCOUVER
+    dataCenterId = 00000
+    billregion=BC
+    NEW_BC_TELEPLAN=yes
+    CDM_ALERTS=250,428,4280
+    COUNSELING_CODES=18220,18120,17220,17120,16220,16120,13220,12220,12120,00120
+    phoneprefix = 250-
 
 Then we need to edit Tomcat's environment.
 
@@ -246,9 +246,9 @@ OSCAR needs a drug database loaded. To do that we will download the latest versi
 
 Add the following into the file and remember to replace xxxx with your own:
 
-    db_user=root  
-    db_password=xxxx  
-    db_url=jdbc:mysql://127.0.0.1:3306/drugref  
+    db_user=root
+    db_password=xxxx
+    db_url=jdbc:mysql://127.0.0.1:3306/drugref
     db_driver=com.mysql.jdbc.Driver
 
 Then we need to create a new database to hold the drugref. Remember to replace xxxx with your own defined password.
