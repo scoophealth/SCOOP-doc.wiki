@@ -2,7 +2,7 @@ This wiki page is meant to describe the architecture of a SCOOP initial deployme
 
 # Assumptions
 
-0. We will maintain hardware and software in the lab that is identical to
+0. LEADLAB will maintain hardware and software in the lab that is identical to
    what has been deployed to the clinics.  This duplicate configuration will be
    used for simulation, testing and diagnosis.
 1. OSCAR will be locally installed in the test clinics
