@@ -5,13 +5,13 @@ This wiki page is meant to describe the architecture of a SCOOP initial deployme
 0. LEADLAB will maintain hardware and software in the lab that is identical to
    what has been deployed to the clinics.  This duplicate configuration will be
    used for simulation, testing and diagnosis.
-1. OSCAR will be locally installed in the test clinics
-2. OSCAR will be version 12.1 in all clinics with our SCOOP extensions
-3. OSCAR version 12.1 will be available on the backup system
-4. We will connect to the clinic's backup system, not the live EMR
-5. We will provide hardware for end points to the test clinics
-6. The OSP will be available to install end point
-7. The SCOOP export to end-point will not interfere with clinic performance or backup
+1. OSCAR is locally installed in the test clinics
+2. A backup system is available in all test clinics
+3. OSCAR version 12.1 is used
+4. We will not modify the primary nor the backup installation of OSCAR
+5. We will connect to the backup-system's database with our own, extended version of OSCAR 12.1 (which has the schedule E2E export) via a "read only" connection provided by the OSPs
+6. We will provide hardware for end points to the test clinics
+7. The OSP will be available to install end point
 8. The SCOOP export will occur after the backup is completed
 9. The SCOOP machine will be running Ubuntu 12.04 LTS 64 bit.
 
@@ -20,10 +20,10 @@ This wiki page is meant to describe the architecture of a SCOOP initial deployme
 On the high level, we expect to see the following flow within the practice:
 
 Live OSCAR EMR ---(Periodic Backup Mirroring)--->  
-Backup OSCAR EMR ---(Scheduled E2E Export via HTTP POST)--->  
+Backup OSCAR EMR ---(Shadow OSCAR instance with scheduled E2E Export via HTTP POST)--->  
 hQuery Gateway ---(Add/Update Patients)---> mongodb
 
-At least within the practice, the source of all data should stem from the live OSCAR EMR. From there, a periodic backup/mirroring will execute based on how the OSP has previously set it up. After the backup OSCAR EMR server is finished receiving the update, it will export E2E patient exports via HTTP post either directly to the hQuery Gateway, or another intermediate rest-compatible adapter for preprocessing.
+At least within the practice, the source of all data should stem from the live OSCAR EMR. From there, a periodic backup/mirroring will execute based on how the OSP has previously set it up. After the backup OSCAR EMR server is finished receiving the update, a "shadow OSCAR instance" (which has the E2E export functions) will connect to the backup system's database (via a read only connection) and export E2E patient exports via HTTP post either directly to the hQuery Gateway, or another intermediate rest-compatible adapter for preprocessing. (WE WILL NOT MODIFY THE BACKUP SYSTEM.)
 
 From there, the E2E post will be processed by hQuery gateway, where it will either update the existing record, or add the record to mongodb. Once the operation is complete, mongodb will have the patient records and is ready for querying from the hub (composer).
 
@@ -39,7 +39,7 @@ The endpoint server must have at least one ethernet port.  Wireless connections 
 
 ## Software Requirements
 
-* The backup OSCAR server shall be able to export E2E patient records after the clinic completes its backup routine. As that we depend on a scheduler module within OSCAR which defines the time of activation, we will work with the OSP to determine the appropriate time for exporting.
+* The "shadow OSCAR server" existing on the "endpoint hardware" shall be able to connect to the backup system's database and export E2E patient records after the clinic completes its backup routine. As that we depend on a scheduler module within OSCAR which defines the time of activation, we will work with the OSP to determine the appropriate time for exporting.
 * OSCAR will export all E2E patient records per export session.
 * The query-gateway will update mongodb records on a patient by patient basis rather than deleting the entire database and refreshing it.
 * The query-gateway should have the ability to wipe all records off of mongodb if asked to do so.
@@ -74,3 +74,11 @@ Some software monitoring tools such as nagios3 could be considered. However, to 
 At least for the initial pilot release, we will only be working with one or two clinics serviced by the same OSP. Because of this, we will need to coordinate closely with the OSP in order to ensure that we minimally impact the live operations of the clinic.
 
 For now, we have decided that OSCAR will export all E2E patient records every time the scheduled job is executed. A differential approach will be considered in later iterations to factor in scalability and load balancing.
+
+# Questions to discuss with the OSP at a future meeting
+
+* What version/built of installed OSCAR?
+* Can we get read only database connection for ENDPOINT machine?
+* Can we get notified when backup happened?
+* Can we get remote access for maintenance of ENDPOINT machine?
+* How exactly will we conduct deployment together with OSP?
