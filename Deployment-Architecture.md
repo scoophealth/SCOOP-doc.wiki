@@ -2,18 +2,18 @@ This wiki page is meant to describe the architecture of a SCOOP initial deployme
 
 # Assumptions
 
-0. LEADLAB will maintain hardware and software in the lab that is identical to
+1. LEADLAB will maintain hardware and software in the lab that is identical to
    what has been deployed to the clinics.  This duplicate configuration will be
    used for simulation, testing and diagnosis.
-1. OSCAR is locally installed in the test clinics
-2. A backup system is available in all test clinics
-3. OSCAR version 12.1 is used
-4. We will not modify the primary nor the backup installation of OSCAR
-5. We will connect to the backup-system's database with our own, extended version of OSCAR 12.1 (which has the schedule E2E export) via a "read only" connection provided by the OSPs
-6. We will provide hardware for end points to the test clinics
-7. The OSP will be available to install end point
-8. The SCOOP export will occur after the backup is completed
-9. The SCOOP machine will be running Ubuntu 12.04 LTS 64 bit.
+2. OSCAR is locally installed in the test clinics
+3. A backup system is available in all test clinics
+4. OSCAR version 12.1 is used
+5. We will not modify the primary nor the backup installation of OSCAR
+6. We will connect to the backup-system's database with our own, extended version of OSCAR 12.1 (which has the schedule E2E export) via a "read only" connection provided by the OSPs
+7. We will provide hardware for end points to the test clinics
+8. The OSP will be available to install end point
+9. The SCOOP export will occur after the backup is completed
+10. The SCOOP machine will be running Ubuntu 12.04 LTS 64 bit.
 
 # Data Flow Model
 
