@@ -78,7 +78,7 @@ For now, we have decided that OSCAR will export all E2E patient records every ti
 # Questions to discuss with the OSP at a future meeting
 
 * What version/build of installed OSCAR?
-* What schema updates have been applied that might impact our queries?
+* What schema updates have been applied that might impact our E2E exports?
 * Is a live backup database available?
 * Can we get read only database connection for ENDPOINT machine?
 * If a live backup database is not available, can we have access to MySQL dump files?
