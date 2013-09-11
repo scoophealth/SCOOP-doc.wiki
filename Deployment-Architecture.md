@@ -78,8 +78,11 @@ For now, we have decided that OSCAR will export all E2E patient records every ti
 # Questions to discuss with the OSP at a future meeting
 
 * What version/build of installed OSCAR?
+* What schema updates have been applied that might impact our queries?
+* Is a live backup database available?
 * Can we get read only database connection for ENDPOINT machine?
+* If a live backup database is not available, can we have access to MySQL dump files?
 * Can we get notified when backup happened?
 * Can we get remote access for maintenance of ENDPOINT machine?
-* How exactly will we conduct deployment together with OSP?
+* How exactly will we conduct deployment together with OSP?  For instance, do they wish to configure our Oscar instance?
 * How are you monitoring your OSCAR servers currently? Can we piggy back monitoring of the End Point?
