@@ -7,7 +7,7 @@ This wiki page is meant to describe the architecture of a SCOOP initial deployme
    used for simulation, testing and diagnosis.
 2. OSCAR is locally installed in the test clinics
 3. A backup system is available in all test clinics
-4. OSCAR version 12.1 is used
+4. OSCAR version 12.1 is used and is periodically updated with fixes
 5. We will not modify the primary nor the backup installation of OSCAR
 6. We will connect to the backup-system's database with our own, extended version of OSCAR 12.1 (which has the schedule E2E export) via a "read only" connection provided by the OSPs
 7. We will provide hardware for end points to the test clinics
@@ -31,7 +31,9 @@ From there, the E2E post will be processed by hQuery gateway, where it will eith
 
 ## Hardware Requirements
 
-Given that the query-gateway software performs well in a virtual machine with 1 CPU, 1024GB RAM and a 20GB virtual disk, any business class desktop or rack mount server currently available will suffice.  Since the endpoint will have the additional requirement that it support an instance for OSCAR, it needs to have at least a dual-core processor, 4GB RAM and a 100GB hard drive.  This is still within the envelope of what can be expected of any currently available business class server.  It is crucial that the server be Linux compatible and that installing Linux not void the warranty.  Also, the availability of hardware support (preferably onsite) for an extended period is required.  Moreover, the query-gateway server should be sufficiently powerful that it can be re-purposed for use in the lab after it returns from the clinic.
+Given that the query-gateway software performs well in a virtual machine with 1 CPU, 1024GB RAM and a 20GB virtual disk, any business class desktop or rack mount server currently available will suffice.  Since the endpoint will have the additional requirement that it support an instance for OSCAR, it needs to have at least a dual-core processor, 4GB RAM and a 100GB hard drive.  This is still within the envelope of what can be expected of any currently available business class server.
+
+It is crucial that the server be Linux compatible and that installing Linux not void the warranty.  Also, the availability of hardware support (preferably onsite) for an extended period is required.  Moreover, the query-gateway server should be sufficiently powerful that it can be re-purposed for use in the lab after it returns from the clinic.
 
 ## Hardware Configuration
 
@@ -39,7 +41,9 @@ The endpoint server must have at least one ethernet port.  Wireless connections 
 
 ## Software Requirements
 
-* The "shadow OSCAR server" existing on the "endpoint hardware" shall be able to connect to the backup system's database and export E2E patient records after the clinic completes its backup routine. As that we depend on a scheduler module within OSCAR which defines the time of activation, we will work with the OSP to determine the appropriate time for exporting.
+* The "shadow OSCAR server" existing on the "endpoint hardware" shall be able to connect to the backup system's database and export E2E patient records after the clinic completes its backup routine.
+	* As that we depend on a scheduler module within OSCAR which defines the time of activation, we will work with the OSP to determine the appropriate time for exporting.
+	* The "shadow OSCAR server" is effectively another full instance of OSCAR. Since we do not want people to login and use the shadow OSCAR instance, this version of OSCAR will not allow login sessions.
 * OSCAR will export all E2E patient records per export session.
 * The query-gateway will update mongodb records on a patient by patient basis rather than deleting the entire database and refreshing it.
 * The query-gateway should have the ability to wipe all records off of mongodb if asked to do so.
@@ -67,7 +71,9 @@ We are considering using a script via cronjob that will periodically check for a
 
 We should also have a script of some form that can check for the gateway software being in an operational and accessible state, and initiate a reboot if the software crashes or goes into a hung state.
 
-Some software monitoring tools such as nagios3 could be considered. However, to be viewed by the Scoophealth team, Nagios would have to allow external access which represents a significant security and privacy concern.  If the clinic is already using Nagios internally, adding Nagios clients to our host so it can be monitored by their Nagios service would be worthwhile even though it would not provide a direct view of system status to the Scoophealth.
+Some software monitoring tools such as nagios3 could be considered. However, to be viewed by the Scoophealth team, Nagios would have to allow external access which represents a significant security and privacy concern.
+
+If the clinic is already using Nagios internally, adding Nagios clients to our host so it can be monitored by their Nagios service would be worthwhile even though it would not provide a direct view of system status to the Scoophealth. Nagios could be configured to have a scoophealth user with limited monitoring access to just the endpoint if that is a viable option to persue.
 
 A home-grown script that runs in the background for monitoring and sending out periodic status updates could be applied as well.  Since the endpoint will poll a secure git server for configuration information, monitoring of the git server logs can be used to detect if the server has failed to do a pull request as expected and the OSP can be contacted for a more detailed investigation into the cause of the failure.
 
