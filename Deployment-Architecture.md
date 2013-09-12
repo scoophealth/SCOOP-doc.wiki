@@ -67,7 +67,7 @@ We are considering using a script via cronjob that will periodically check for a
 
 We should also have a script of some form that can check for the gateway software being in an operational and accessible state, and initiate a reboot if the software crashes or goes into a hung state.
 
-Some software monitoring tools such as nagios3 could be considered. However, to be viewed by the Scoophealth team, Nagios would have to allow external access which represents a significant security and privacy concern.  If the clinic is already using Nagios internally, adding Nagios clients to our host so it can be monitored by their Nagios service would be worthwhile even though it would not provide a direct view of system status to the Scoophealth.  A home-grown script that runs in the background for monitoring and sending out periodic status updates could be applied as well.
+Some software monitoring tools such as nagios3 could be considered. However, to be viewed by the Scoophealth team, Nagios would have to allow external access which represents a significant security and privacy concern.  If the clinic is already using Nagios internally, adding Nagios clients to our host so it can be monitored by their Nagios service would be worthwhile even though it would not provide a direct view of system status to the Scoophealth.  A home-grown script that runs in the background for monitoring and sending out periodic status updates could be applied as well.  Since the endpoint will poll a secure git server for configuration information, monitoring of the git server logs can be used to detect if the server has failed to do a pull request as expected and the OSP can be contacted for a more detailed investigation into the cause of the failure.
 
 # Architecture Decisions
 
