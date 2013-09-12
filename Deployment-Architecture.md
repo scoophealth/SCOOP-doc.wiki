@@ -31,7 +31,7 @@ From there, the E2E post will be processed by hQuery gateway, where it will eith
 
 ## Hardware Requirements
 
-Given that the query-gateway software performs well in a virtual machine with 1 CPU, 1024GB RAM and a 20GB virtual disk, any business class desktop or rack mount server currently available will suffice.  It is crucial that the server be Linux compatible and that installing Linux not void the warranty.  Also, the availability of hardware support (preferably onsite) for an extended period is required.  Moreover, the query-gateway server should be sufficiently powerful that it can be re-purposed for use in the lab after it returns from the clinic.
+Given that the query-gateway software performs well in a virtual machine with 1 CPU, 1024GB RAM and a 20GB virtual disk, any business class desktop or rack mount server currently available will suffice.  Since the endpoint will have the additional requirement that it support an instance for OSCAR, it needs to have at least a dual-core processor, 4GB RAM and a 100GB hard drive.  This is still within the envelope of what can be expected of any currently available business class server.  It is crucial that the server be Linux compatible and that installing Linux not void the warranty.  Also, the availability of hardware support (preferably onsite) for an extended period is required.  Moreover, the query-gateway server should be sufficiently powerful that it can be re-purposed for use in the lab after it returns from the clinic.
 
 ## Hardware Configuration
 
@@ -67,7 +67,9 @@ We are considering using a script via cronjob that will periodically check for a
 
 We should also have a script of some form that can check for the gateway software being in an operational and accessible state, and initiate a reboot if the software crashes or goes into a hung state.
 
-Some software monitoring tools such as nagios3 could be considered. However, to be viewed by the Scoophealth team, Nagios would have to allow external access which represents a significant security and privacy concern.  If the clinic is already using Nagios internally, adding Nagios clients to our host so it can be monitored by their Nagios service would be worthwhile even though it would not provide a direct view of system status to the Scoophealth.  A home-grown script that runs in the background for monitoring and sending out periodic status updates could be applied as well.
+Some software monitoring tools such as nagios3 could be considered. However, to be viewed by the Scoophealth team, Nagios would have to allow external access which represents a significant security and privacy concern.  If the clinic is already using Nagios internally, adding Nagios clients to our host so it can be monitored by their Nagios service would be worthwhile even though it would not provide a direct view of system status to the Scoophealth.
+
+A home-grown script that runs in the background for monitoring and sending out periodic status updates could be applied as well.  Since the endpoint will poll a secure git server for configuration information, monitoring of the git server logs can be used to detect if the server has failed to do a pull request as expected and the OSP can be contacted for a more detailed investigation into the cause of the failure.
 
 # Architecture Decisions
 
@@ -83,12 +85,16 @@ A stripped down version of OSCAR will run on the endpoint machine. Its purpose i
 	* What is the update process for the managed OSCAR instances?
 	* How are updates to RELEASE_12_1 codebase handled?
 * Can we get read only database connection for the ENDPOINT machine?
+	* What schema updates have been applied that might impact our E2E exports?
+	* Is a live backup database available?
+	* If a live backup database is not available, can we have access to MySQL dump files?
 * Can we get notified when backup happened?
 * Can we get remote access for maintenance of ENDPOINT machine?
 * How exactly will we conduct deployment together with OSP?
+	* For instance, do they wish to configure our Oscar instance?
 * How are you monitoring your OSCAR servers currently?
 	* Can we piggy back monitoring of the End Point?
 * What degree of automation does the OSP want in terms of ENDPOINT software updating?
 * How should unexpected errors be handled on ENDPOINT?
 	* Ie. should errors like stack traces be sending notifications?
-	
+
