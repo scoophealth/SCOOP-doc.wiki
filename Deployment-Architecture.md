@@ -75,11 +75,20 @@ At least for the initial pilot release, we will only be working with one or two 
 
 For now, we have decided that OSCAR will export all E2E patient records every time the scheduled job is executed. A differential approach will be considered in later iterations to factor in scalability and load balancing.
 
-# Questions to discuss with the OSP at a future meeting
+A stripped down version of OSCAR will run on the endpoint machine. Its purpose is to only handle exporting E2E documents from the provided read-only database. This version of OSCAR will not allow login sessions to prevent unauthorized viewing of data.
 
-* What version/build of installed OSCAR?
-* Can we get read only database connection for ENDPOINT machine?
+## Questions to discuss with the OSP
+
+* What version/build of OSCAR is installed at the clinics?
+	* What is the update process for the managed OSCAR instances?
+	* How are updates to RELEASE_12_1 codebase handled?
+* Can we get read only database connection for the ENDPOINT machine?
 * Can we get notified when backup happened?
 * Can we get remote access for maintenance of ENDPOINT machine?
 * How exactly will we conduct deployment together with OSP?
-* How are you monitoring your OSCAR servers currently? Can we piggy back monitoring of the End Point?
+* How are you monitoring your OSCAR servers currently?
+	* Can we piggy back monitoring of the End Point?
+* What degree of automation does the OSP want in terms of ENDPOINT software updating?
+* How should unexpected errors be handled on ENDPOINT?
+	* Ie. should errors like stack traces be sending notifications?
+	
