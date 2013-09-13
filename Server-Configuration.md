@@ -25,3 +25,7 @@ Server hardware:  Lenovo M92p i7-3770, 8GB RAM, 1TB HD, Win 7 Pro
   1. echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
   1. sudo apt-get update
   1. sudo apt-get install mongodb-10gen
+1. Add ruby according to [http://rvm.io/](http://rvm.io/)
+  1. curl -L https://get.rvm.io | bash -s stable
+  2. add 'source ~/.profile' as first line to ~/.bash_profile
+  3. logout and login again or in the existing terminals refresh environment using 'source ~/.bash_profile'
