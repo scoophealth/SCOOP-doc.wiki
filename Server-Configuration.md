@@ -17,3 +17,7 @@ Server hardware:  Lenovo M92p i7-3770, 8GB RAM, 1TB HD, Win 7 Pro
 1. Add the following packages using 'apt-get install':
   1. git
   1. python-software-properties
+1. Add Java 6
+  1. sudo add-apt-repository ppa:webupd8team/java
+  1. sudo apt-get update
+  1. sudo apt-get install oracle-java6-installer
