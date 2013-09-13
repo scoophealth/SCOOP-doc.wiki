@@ -20,3 +20,8 @@ Server hardware:  Lenovo M92p i7-3770, 8GB RAM, 1TB HD, Win 7 Pro
   1. sudo add-apt-repository ppa:webupd8team/java
   1. sudo apt-get update
   1. sudo apt-get install oracle-java6-installer
+1. Add mongodb according to [http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/)
+  1. sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
+  1. echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
+  1. sudo apt-get update
+  1. sudo apt-get install mongodb-10gen
