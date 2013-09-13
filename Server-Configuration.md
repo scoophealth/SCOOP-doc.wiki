@@ -13,7 +13,8 @@ Server hardware:  Lenovo M92p i7-3770, 8GB RAM, 1TB HD, Win 7 Pro
   1. Initially use DHCP for network configuration
   1. Do not select automatic updates
   1. Include OpenSSH server during initial installation
-  1. Reboot into Ubuntu and do 'sudo apt-get update' followed by 'sudo apt-get install'  
+  1. Reboot into Ubuntu and do 'sudo apt-get update' followed by 'sudo apt-get install'
+1. Speed up ssh login on new server by appending 'UseDNS no' to the end of /etc/ssh/sshd_config  
 1. Add some basic packages using 'apt-get install':
   1. apt-get install git python-software-properties
 1. Add Java 6 following procedure described at [http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html](http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html)
@@ -25,7 +26,7 @@ Server hardware:  Lenovo M92p i7-3770, 8GB RAM, 1TB HD, Win 7 Pro
   1. echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
   1. sudo apt-get update
   1. sudo apt-get install mongodb-10gen
-1. Add ruby according to [http://rvm.io/](http://rvm.io/)
+1. Add ruby and rails according to [http://rvm.io/](http://rvm.io/)
   1. curl -L https://get.rvm.io | bash -s stable
   1. add 'source ~/.profile' as first line to ~/.bash_profile
   1. logout and login again or in the existing terminals refresh environment using 'source ~/.bash_profile'
