@@ -6,7 +6,8 @@ Server hardware:  Lenovo M92p i7-3770, 8GB RAM, 1TB HD, Win 7 Pro
 
 1. Use GPartEd to resize Win 7 partition to 100GB
 1. Install Ubuntu 12.04.3 AMD64 LTS Server into unused disk space
-  1.   Let Ubuntu automatically partition unused disk space (but not entire disk)
-  1.   It should create 8GB swap partition and use the remainder for a single ext4 partition
-  1.   Do not select automatic updates
-  1.   Include OpenSSH server during initial installation
+  1. Let Ubuntu automatically partition unused disk space (but not entire disk)
+  1. It should create 8GB swap partition and use the remainder for a single ext4 partition
+  1. Do not select automatic updates
+  1. Include OpenSSH server during initial installation
+  1. Reboot into Ubuntu and do 'sudo apt-get update' followed by 'sudo apt-get install'  
