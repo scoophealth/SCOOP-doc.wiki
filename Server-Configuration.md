@@ -15,7 +15,7 @@ Server hardware:  Lenovo M92p i7-3770, 8GB RAM, 1TB HD, Win 7 Pro
   1. Include OpenSSH server during initial installation
   1. Reboot into Ubuntu and do 'sudo apt-get update' followed by 'sudo apt-get install'  
 1. Add some basic packages using 'apt-get install':
-  1. apt-get install git screen curl python-software-properties
+  1. apt-get install git python-software-properties
 1. Add Java 6
   1. sudo add-apt-repository ppa:webupd8team/java
   1. sudo apt-get update
