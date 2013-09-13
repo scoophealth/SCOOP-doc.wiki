@@ -4,12 +4,13 @@ Server hardware:  Lenovo M92p i7-3770, 8GB RAM, 1TB HD, Win 7 Pro
 
 ### Procedure
 
-1. F12-key is used to select boot device/setup
-1. Use GPartEd to resize Win 7 partition to 100GB
+1. Hold down F12-key to select boot device/setup
+1. Use GPartEd to resize Win 7 partition to 100GB.  Should leave about 800GB free contiguous space after Win 7 partition.
 1. Install Ubuntu 12.04.3 AMD64 LTS Server into unused disk space
-  1. Let Ubuntu automatically partition unused disk space (but not entire disk)
-  1. It should create 8GB swap partition and use the remainder for a single ext4 partition
   1. For computer name choose scoophealth-0n where n is incremented for each new server
+  1. Use scoopadmin for username
+  1. Let Ubuntu automatically partition free disk space (but not entire disk)
+  1. It should create 8GB swap partition and use the remainder for a single ext4 partition
   1. Initially use DHCP for network configuration
   1. Do not select automatic updates
   1. Include OpenSSH server during initial installation
