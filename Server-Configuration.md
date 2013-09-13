@@ -27,5 +27,11 @@ Server hardware:  Lenovo M92p i7-3770, 8GB RAM, 1TB HD, Win 7 Pro
   1. sudo apt-get install mongodb-10gen
 1. Add ruby according to [http://rvm.io/](http://rvm.io/)
   1. curl -L https://get.rvm.io | bash -s stable
-  2. add 'source ~/.profile' as first line to ~/.bash_profile
-  3. logout and login again or in the existing terminals refresh environment using 'source ~/.bash_profile'
+  1. add 'source ~/.profile' as first line to ~/.bash_profile
+  1. logout and login again or in the existing terminals refresh environment using 'source ~/.bash_profile'
+  1. rvm requirements
+  1. rvm install 1.9.3
+  1. rvm use 1.9.3 --default
+  1. rvm rubygems current
+  1. gem install bundler
+  1. gem install rails
