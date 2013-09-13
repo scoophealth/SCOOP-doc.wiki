@@ -16,7 +16,7 @@ Server hardware:  Lenovo M92p i7-3770, 8GB RAM, 1TB HD, Win 7 Pro
   1. Reboot into Ubuntu and do 'sudo apt-get update' followed by 'sudo apt-get install'  
 1. Add some basic packages using 'apt-get install':
   1. apt-get install git python-software-properties
-1. Add Java 6
+1. Add Java 6 following procedure described at [http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html](http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html)
   1. sudo add-apt-repository ppa:webupd8team/java
   1. sudo apt-get update
   1. sudo apt-get install oracle-java6-installer
