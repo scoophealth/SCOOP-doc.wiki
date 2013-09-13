@@ -1,6 +1,6 @@
-Written by Jeremy Ho. Last edited: 9/10/2013
+Written by Jeremy Ho. Last edited: 9/13/2013
 
-This setup guide creates an Ubuntu 12.04.1 LTS Virtual Machine with the RELEASE 12.1 version of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
+This setup guide creates an Ubuntu 12.04.3 LTS Virtual Machine with the RELEASE 12.1 version of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
 In order to be successful with this guide, it is assumed that you are comfortable working with Linux, the command line, and text editor. Any text that appears inside a lightly colored box is a command that needs to be executed in the terminal. Remember that although copy is Ctrl+C, to paste in the terminal (at least for Ubuntu) you need to do Shift+Ctrl+V in order to paste. Anything that is in italics is an installation related note, and anything that is in an indented bullet is a comment.
 
@@ -10,7 +10,7 @@ Also note that at the time of writing, the 4.2.7 guide no longer exists, but mos
 
 At the time of writing, these are the software versions we are currently using and know should work.
 
-* Ubuntu 12.04.1 LTS x64
+* Ubuntu 12.04.3 LTS x64
 * VirtualBox 4.2.6 r82870
 * OSCAR EMR Release 12.1
 * Sun/Oracle Java 6 r38 (Java 7 is under testing)
@@ -27,8 +27,8 @@ Download and install VirtualBox from [virtualbox.org](https://www.virtualbox.org
 Create a new Virtual Machine and set Virtual Machine to 2GB RAM, 200GB HD.
 * Select the VDMK format if you think you may transfer this VM to VMWare down the road. Otherwise the VDI format works as well.
 
-Download and install the Ubuntu 12.04.1 LTS x64 Desktop Operating System.
-* You can get the iso from [releases.ubuntu.com/12.04.1/](http://releases.ubuntu.com/12.04.1/ubuntu-12.04.1-desktop-amd64.iso). Select the ubuntu-12.04.1-desktop-amd64.iso image from their site.
+Download and install the Ubuntu 12.04.3 LTS x64 Desktop Operating System.
+* You can get the iso from [releases.ubuntu.com/12.04.3/](http://releases.ubuntu.com/12.04.3/ubuntu-12.04.3-desktop-amd64.iso). Select the ubuntu-12.04.3-desktop-amd64.iso image from their site.
 
 ### OSCAR Manual
 
@@ -52,23 +52,17 @@ _Note 3: If neither options work, refer to the Alternative Oracle JDK Installati
 
 #### Option 1
 
-`sudo add-apt-repository ppa:webupd8team/java`
-
-`sudo apt-get update`
-
-`sudo apt-get install oracle-java6-installer`
+    sudo add-apt-repository ppa:webupd8team/java
+    sudo apt-get update
+    sudo apt-get install oracle-java6-installer
 
 #### Option 2
 
-`cd ~`
-
-`wget https://github.com/flexiondotorg/oab-java6/raw/master/oab-java.sh -O oab-java6.sh`
-
-`chmod +x oab-java6.sh`
-
-`sudo ./oab-java6.sh`
-
-`sudo apt-get update && sudo apt-get install sun-java6-jdk`
+    cd ~
+    wget https://github.com/flexiondotorg/oab-java6/raw/master/oab-java.sh -O oab-java6.sh
+    chmod +x oab-java6.sh
+    sudo ./oab-java6.sh
+    sudo apt-get update && sudo apt-get install sun-java6-jdk
 
 ### Supporting Packages
 
@@ -78,11 +72,7 @@ _Note 3: If neither options work, refer to the Alternative Oracle JDK Installati
 
 OSCAR's web interface depends on [Tomcat](http://tomcat.apache.org/), the compilation of OSCAR is managed by [Maven](http://maven.apache.org/), and OSCAR's version control system is done through [Git](https://github.com/).
 
-`sudo apt-get install tomcat6`
-
-`sudo apt-get install maven`
-
-`sudo apt-get install git-core`
+`sudo apt-get install tomcat6 maven git-core`
 
 If you wish to use the Eclipse IDE, do the following optional command.
 
@@ -127,7 +117,7 @@ If you did not use Eclipse or an alternative IDE to checkout the master branch o
 
 Depending on where you want to get the OSCAR source from, you have a few options. Sourceforge is static and easy to access, but is only recommended if you are deploying. The following command pulls a read-only version of Release 12.1.
 
-`git clone -b RELEASE_12_1 git://oscarmcmaster.git.sourceforge.net/gitroot/oscarmcmaster/oscar`
+`git clone -b RELEASE_12_1 git://git.code.sf.net/p/oscarmcmaster/oscar`
 
 An alternative is to clone OSCAR from the SCOOP github repository which is closely synced with the gerrit repository. If you plan on working with SCOOP related stuff, this command is recommended. Be sure to have set up an ssh_id key before proceeding for this option.
 
@@ -183,7 +173,7 @@ Replace "xxxx" with the password you set up originally in MySQL.
 
 Then the OSCAR environment needs to be set up in Tomcat
 
-`sudo cp ~/workspace/oscar/src/main/resources/oscar_mcmaster.properties $CATALINA_HOME/oscar12.properties`
+    sudo cp ~/workspace/oscar/src/main/resources/oscar_mcmaster.properties $CATALINA_HOME/oscar12.properties
 
 `sudo vi $CATALINA_HOME/oscar12.properties`
 
@@ -212,23 +202,20 @@ Then we need to edit Tomcat's environment.
 
 Find the following section and configure/edit to match what is below:
 
-> You may pass JVM startup parameters to Java here. If unset, the default  
-> options (-Djava.awt.headless=true -Xmx128m) will be used.  
-> JAVA_OPTS="-Djava.awt.headless=true -Xmx1024m -Xms1024m -XX:MaxPermSize=512m -server"  
+    You may pass JVM startup parameters to Java here. If unset, the default  
+    options (-Djava.awt.headless=true -Xmx128m) will be used.  
+    JAVA_OPTS="-Djava.awt.headless=true -Xmx1024m -Xms1024m -XX:MaxPermSize=512m -server"  
 
 We then need to tweak the MySQL server
 
-`cd ~/workspace/oscar/database/mysql`
-
-`java -cp .:$CATALINA_BASE/webapps/oscar12/WEB-INF/lib/mysql-connector-java-3.0.11.jar importCasemgmt $CATALINA_HOME/oscar12.properties`
+    cd ~/workspace/oscar/database/mysql
+    java -cp .:$CATALINA_BASE/webapps/oscar12/WEB-INF/lib/mysql-connector-java-3.0.11.jar importCasemgmt $CATALINA_HOME/oscar12.properties
 
 Remember to change "xxxx" to your own password.
 
-`mysql -uroot -pxxxx oscar_12_1`
-
-`mysql> insert into issue (code,description,role,update_date,sortOrderId) select icd9.icd9, icd9.description, "doctor", now(), '0' from icd9;`
-
-`mysql> quit;`
+    mysql -uroot -pxxxx oscar_12_1
+    mysql> insert into issue (code,description,role,update_date,sortOrderId) select icd9.icd9, icd9.description, "doctor", now(), '0' from icd9;
+    mysql> quit;
 
 # Import & Update Drugref
 
