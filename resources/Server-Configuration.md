@@ -31,9 +31,9 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 **Add Java 6 following procedure described at [http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html](http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html)**
 
-* `sudo add-apt-repository ppa:webupd8team/java`
-* `sudo apt-get update`
-* `sudo apt-get install oracle-java6-installer`
+    sudo add-apt-repository ppa:webupd8team/java
+    sudo apt-get update
+    sudo apt-get install oracle-java6-installer
 
 **Add mongodb according to [http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/)**
 
