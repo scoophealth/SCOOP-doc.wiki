@@ -25,7 +25,6 @@ Use GPartEd to resize Win 7 partition to 100GB. It should leave about 800GB free
 
 You can now disconnect keyboard, mouse and monitor since server is accessible via the network using ssh
 
-The following instructions are encapsulated in [http://github.com/scoophealth/SCOOP-doc/wiki/Server-Setup-Script](http://github.com/scoophealth/SCOOP-doc/wiki/Server-Setup-Script)
 
 **Add some basic packages using `apt-get install`**
 
