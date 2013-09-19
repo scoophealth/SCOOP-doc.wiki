@@ -89,6 +89,9 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
     then
       mkdir -p tmp/pids
     fi
+
+**Setup the hub (query-composer)**
+
     cd $HOME
     if [ ! -d hub ]
        mkdir hub
