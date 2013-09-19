@@ -61,16 +61,6 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
       gem install rails
     fi
 
-* `curl -L https://get.rvm.io | bash -s stable`
-* Add `source ~/.profile` as first line to `~/.bash_profile`
-* Logout and login again, or in the existing terminals refresh the environment using `source ~/.bash_profile`
-* `rvm requirements`
-* `rvm install 1.9.3`
-* `rvm use 1.9.3 --default`
-* `rvm rubygems current`
-* `gem install bundler`
-* `gem install rails`
-
 **Install libraries needed by scoophealth software**
 * `sudo apt-get --yes install libxslt-dev libxml2-dev`
 
