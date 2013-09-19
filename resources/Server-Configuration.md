@@ -93,6 +93,14 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 **Setup the hub (query-composer)**
 
     cd $HOME
+    #
+    if [ -f ".bash_profile" ]
+    then
+      source ~/.bash_profile
+    else
+      exit
+    fi
+    #
     if [ ! -d hub ]
        mkdir hub
     fi
