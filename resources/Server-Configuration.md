@@ -28,7 +28,7 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 **Add some basic packages using `apt-get install`**
 
-`apt-get install git python-software-properties`
+`apt-get install git python-software-properties curl`
 
 **Add Java 6 following procedure described at [http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html](http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html)**
 
@@ -53,3 +53,12 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 * `rvm rubygems current`
 * `gem install bundler`
 * `gem install rails`
+
+**Install libraries needed by scoophealth software**
+* `sudo apt-get --yes install libxslt-dev libxml2-dev`
+
+**Install other useful packages**
+* `sudo apt-get --yes install lynx-cur tshark screen script`
+
+**Make sure /etc/resolv.conf points to a working DNS server**
+* Use `sudo vi sudo vi /etc/resolvconf/resolv.conf.d/head` to add nameservers to /etc/resolv.conf for DNS lookups.  For instance, add the line `nameserver 142.104.6.1` to use UVic's main DNS server.
