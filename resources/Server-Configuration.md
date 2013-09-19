@@ -64,6 +64,7 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 * Use `sudo vi sudo vi /etc/resolvconf/resolv.conf.d/head` to add nameservers to /etc/resolv.conf for DNS lookups.  For instance, add the line `nameserver 142.104.6.1` to use UVic's main DNS server.
 
 **Setup the endpoint (query-gateway)**
+
     #!/bin/bash
     cd $HOME
     #
