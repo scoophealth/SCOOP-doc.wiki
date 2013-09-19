@@ -44,6 +44,23 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
     sudo apt-get install mongodb-10gen
 
 **Add ruby and rails according to [http://rvm.io/](http://rvm.io/)**
+
+    #!/bin/bash
+    cd $HOME
+    # set up ruby and rails
+    if [ ! -d ".rvm" ]
+    then
+      curl -L https://get.rvm.io | bash -s stable
+      echo 'source ~/.profile' >> ~/.bash_profile
+      source ~/.bash_profile
+      rvm requirements
+      rvm install 1.9.3
+      rvm use 1.9.3 --default
+      rvm rubygems current
+      gem install bundler
+      gem install rails
+    fi
+
 * `curl -L https://get.rvm.io | bash -s stable`
 * Add `source ~/.profile` as first line to `~/.bash_profile`
 * Logout and login again, or in the existing terminals refresh the environment using `source ~/.bash_profile`
