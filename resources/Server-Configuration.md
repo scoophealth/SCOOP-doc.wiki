@@ -92,6 +92,7 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 **Setup the hub (query-composer)**
 
+    #/bin/bash
     cd $HOME
     #
     if [ -f ".bash_profile" ]
