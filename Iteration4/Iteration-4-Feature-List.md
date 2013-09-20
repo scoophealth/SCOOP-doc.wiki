@@ -1,5 +1,3 @@
-# Iteration 04 Feature List
-
 This is a summary of the features in scope for Iteration 4. NOTE: the individual feature documents are the source of truth if there is any discrepancy, this list is a copy.
 
 There is a set of example question / answer pairs below

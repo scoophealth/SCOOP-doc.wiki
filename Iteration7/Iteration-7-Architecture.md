@@ -2,8 +2,6 @@ This wiki page describes the architecture for Iteration 7 of the SCOOP project.
 
 ## Context
 
-_To be edited for IT7_
-
 The architecture context is basically the same as the previous iteration. However, we will also be starting to set up and plan for deployment.
 
 [[/Iteration1/images/architecture/IT1-Context.png]]
@@ -49,8 +47,6 @@ Initial security hardening via HTTPS will be prototyped and tested. This securit
 Since hQuery follows the map-reduce paradigm for gathering and returning results, we will also be using a mapping and reducing design. It is expected that all previous queries will still be able to function correctly.
 
 ### Map
-
-_To be edited for IT7_
 
 We expect all previous queries to function correctly. As the query sets will draw from Problem List, Labs, Demographics, Measurements, and Medications, there should not be any unsupported query types this iteration.
 

@@ -1,10 +1,6 @@
-# Iteration 03 Feature List
-
 This is a summary of the features in scope for Iteration 3. NOTE: the individual feature documents are the source of truth if there is any discrepancy, this list is a copy.
 
 There is a set of example question / answer pairs below
-
-_This needs to be updated for IT3_
 
 ### [[Feature 03-01|03-01AskQuestion.feature]]: Ask a Question of the Network
 

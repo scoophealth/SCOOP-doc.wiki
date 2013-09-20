@@ -14,13 +14,9 @@ Objectives for this iteration are detailed in the [[Iteration 7 Requirements|Ite
 
 ### Statement of Scope
 
-_To be edited for IT7_
-
 The scope of Iteration 7 is to implement the queries defined in IT6, as well as draft out a deployment plan for live production.
 
 ### Major Constraints
-
-_To be edited for IT7_
 
 Testing can only be performed in a non-production environment.
 

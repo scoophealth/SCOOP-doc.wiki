@@ -1,21 +1,14 @@
 ## Expanding Query Sets Live
 
-_To be edited for IT7_
-
 This rapid 3 week iteration is focused on implementing the base set of queries defined in IT6 as well as defining a deployment plan for release.
 
 ## Question(s) Being Answered:
-
-_To be edited for IT7_
 
 This iteration, we will be implementing a set of queries as a single batch or Query Set. These queries will be based on what was defined in IT6 and may expand on it.
 
 For more details on these queries, see [[IT6 Queries|Iteration-6-Queries]]
 
-
 ## Rationale:
-
-_To be edited for IT7_
 
 One of the elements needed for the overall design is the ability to run (and rerun) sets of queries. These can be related queries in the sense of multiple, related queries (e.g. data quality queries that support interpretation of the main query) or they may be a batch of queries that are run routinely (e.g. in the case of the AMCARE query set). 
 
