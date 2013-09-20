@@ -121,6 +121,11 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 **Setup OSCAR 12 with E2E support**
 
+This script must be provided with the password for the Oscar MySQL database.  It runs unattended except for a prompt during the initial MySQL installation which asks for the root account password which should match the password passed to the script.
+
+At this point, the script hasn't been extensively tested so use with caution.  It assumes a specific installation environment.  Over time it will be improved to prevent emergent failure modes.
+
+
     #!/bin/bash
     if [ -z "$1" ]
     then
