@@ -217,6 +217,7 @@ At this point, the script hasn't been extensively tested so use with caution.  I
     export PASSWORD=$oscar_passwd
     ./createdatabase_bc.sh root $PASSWORD oscar_12_1
     #
+    cd $HOME
     source /etc/environment
     if [ ! -f $CATALINA_HOME/oscar12.properties ]
     then
