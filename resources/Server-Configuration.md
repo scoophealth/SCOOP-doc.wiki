@@ -121,12 +121,12 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 **Setup OSCAR 12 with E2E support**
 
-#!/bin/bash
-if [ -z "$1" ]
-then
-  echo "Usage: setup-oscar.sh oscar_password"
-  exit
-fi
+ #!/bin/bash
+ if [ -z "$1" ]
+ then
+   echo "Usage: setup-oscar.sh oscar_password"
+   exit
+ fi
 oscar_passwd=$1
 echo "Create Oscar database with password $oscar_passwd"
 #
