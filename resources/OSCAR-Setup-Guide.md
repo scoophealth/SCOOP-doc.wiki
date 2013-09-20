@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 9/13/2013
+Written by Jeremy Ho. Last edited: 9/20/2013
 
 This setup guide creates an Ubuntu 12.04.3 LTS Virtual Machine with the RELEASE 12.1 version of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
@@ -195,6 +195,11 @@ For BC users edit the following. Once again, replace xxxx with your own defined 
     CDM_ALERTS=250,428,4280
     COUNSELING_CODES=18220,18120,17220,17120,16220,16120,13220,12220,12120,00120
     phoneprefix = 250-
+
+If you require a scheduled E2E patient export service, uncomment and edit the values below. As this service outputs RESTFul multi-part POST requests, make sure you direct E2E_URL to somewhere that can handle those requests.
+
+    ModuleNames=E2E
+    E2E_URL = http://localhost:3001/records/create
 
 Then we need to edit Tomcat's environment.
 
