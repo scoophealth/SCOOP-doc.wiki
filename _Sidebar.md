@@ -1,10 +1,10 @@
-### Current Iteration: 7
-- [[Iteration Overview|Iteration-7]]
-- [[Feature List|Iteration-7-Feature-List]]
-- [[Architecture|Iteration-7-Architecture]]
-- [[Requirements|Iteration-7-Requirements]]
-- [[Test Specification|Iteration-7-Test-Specification]]
-- [[Queries|Iteration-7-Queries]]
+### Current Iteration: 8
+- [[Iteration Overview|Iteration-8]]
+- [[Feature List|Iteration-8-Feature-List]]
+- [[Architecture|Iteration-8-Architecture]]
+- [[Requirements|Iteration-8-Requirements]]
+- [[Test Specification|Iteration-8-Test-Specification]]
+- [[Queries|Iteration-8-Queries]]
 
 ### General Topics
 - [[SCOOP Overall Design|SCOOP Design]]
@@ -25,8 +25,17 @@
 - [[OSCAR Development Notes|OSCAR-Development-Notes]]
 - [[Coding Standards|Coding-Standards]]
 - [[Mongodb Notes|Mongodb-Notes]]
+- [[Server Configuration|Server-Configuration]]
 
 ---
+### Previous Iteration: 7
+- [[Iteration Overview|Iteration-7]]
+- [[Feature List|Iteration-7-Feature-List]]
+- [[Architecture|Iteration-7-Architecture]]
+- [[Requirements|Iteration-7-Requirements]]
+- [[Test Specification|Iteration-7-Test-Specification]]
+- [[Queries|Iteration-7-Queries]]
+
 ### Previous Iteration: 6
 - [[Iteration Overview|Iteration-6]]
 - [[Feature List|Iteration-6-Feature-List]]
