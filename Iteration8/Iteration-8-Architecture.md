@@ -1,8 +1,8 @@
-This wiki page describes the architecture for Iteration 7 of the SCOOP project.
+This wiki page describes the architecture for Iteration 8 of the SCOOP project.
 
 ## Context
 
-The architecture context is basically the same as the previous iteration. However, we will also be starting to set up and plan for deployment.
+The architecture context is basically the same as the previous iteration. However, we will be using physical machines for deployment instead of virtual machines.
 
 [[/Iteration1/images/architecture/IT1-Context.png]]
 
@@ -48,7 +48,9 @@ Since hQuery follows the map-reduce paradigm for gathering and returning results
 
 ### Map
 
-We expect all previous queries to function correctly. As the query sets will draw from Problem List, Labs, Demographics, Measurements, and Medications, there should not be any unsupported query types this iteration.
+We expect all previous queries to function correctly. As the query sets will draw from a wide range of supported data types, no queries are expected to fail.
+
+The list of queries in the query set can be found on github [[here|https://github.com/scoophealth/query-gateway/tree/master/test/fixtures/pdc]].
 
 ### Reduce
 
@@ -72,13 +74,13 @@ E2E, or EMR to EMR, is a CDA specification being developed by BC's PITO organiza
 **Overview of E2E sections**
 The E2E sections can be found in the [[EMR-2-EMR (E2E)|E2E-Export]] page of the wiki.
 
-**Scope of content for Iteration 6** In order to sufficiently return value back to the OSCAR community, we need to implement a compliant E2E conversion standard exporter. As such, our scope includes all sections and content that is defined as required by the E2E specification.
+**Scope of content for Iteration 8** In order to sufficiently return value back to the OSCAR community, we need to implement a compliant E2E conversion standard exporter. As such, our scope includes all sections and content that is defined as required by the E2E specification.
 
 ## Technology Selection
 
 **OSCAR** An Open Source EMR system used by many private physicians. This is way that individual information is captured - and the user interface for the physician practioner end user.
 
-**[[relay-service.rb|/files/relay-service.rb]]** This is an open source ruby script developed by the SCOOP project. Its main purpose is to allow E2E documents stored within a specified directory to be passed into the query gateway by restful web service calls.
+**[[relay-service.rb|/files/relay-service.rb]]** This is an open source ruby script developed by the SCOOP project. Its main purpose is to allow E2E documents stored within a specified directory to be passed into the query gateway by restful web service calls. This script may no longer be needed as its functionality has been replicated within OSCAR.
 
 **hQuery Gateway** The query gateway is a web based application that provides the back end for executing queries. The query gateway which exposes a query API, accepts queries, runs those queries against the patient data, and returns the results of the query back to the query composer.
 

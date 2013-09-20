@@ -72,7 +72,7 @@ E2E, or EMR to EMR, is a CDA specification being developed by BC's PITO organiza
 **Overview of E2E sections**
 The E2E sections can be found in the [[EMR-2-EMR (E2E)|E2E-Export]] page of the wiki.
 
-**Scope of content for Iteration 6** In order to sufficiently return value back to the OSCAR community, we need to implement a compliant E2E conversion standard exporter. As such, our scope includes all sections and content that is defined as required by the E2E specification.
+**Scope of content for Iteration 7** In order to sufficiently return value back to the OSCAR community, we need to implement a compliant E2E conversion standard exporter. As such, our scope includes all sections and content that is defined as required by the E2E specification.
 
 ## Technology Selection
 
