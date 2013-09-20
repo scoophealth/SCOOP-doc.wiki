@@ -121,38 +121,38 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 **Setup OSCAR 12 with E2E support**
 
- #!/bin/bash
- if [ -z "$1" ]
- then
-   echo "Usage: setup-oscar.sh oscar_password"
-   exit
- fi
-oscar_passwd=$1
-echo "Create Oscar database with password $oscar_passwd"
-#
+    #!/bin/bash
+    if [ -z "$1" ]
+    then
+      echo "Usage: setup-oscar.sh oscar_password"
+      exit
+    fi
+    oscar_passwd=$1
+    echo "Create Oscar database with password $oscar_passwd"
+    #
 
-cd $HOME
-# install MySQL
-if [ ! -d /var/lib/mysql ]
-then
-  sudo apt-get --yes install mysql-server libmysql-java
-fi
-# install Tomcat and Maven
-if [ ! -d /var/lib/tomcat6 ]
-then
-  sudo apt-get --yes install tomcat6 maven git-core
-  #
-  # set up Tomcat's deployment environment
-  # Do not indent body of HERE document!
-  sudo bash -c "cat  >> /etc/environment" <<'EOF'
-JAVA_HOME="/usr/lib/jvm/java-6-oracle"
-CATALINA_HOME="/usr/share/tomcat6"
-CATALINA_BASE="/var/lib/tomcat6"
-ANT_HOME="/usr/share/ant"
-EOF
-#
-fi
-#
+    cd $HOME
+    # install MySQL
+    if [ ! -d /var/lib/mysql ]
+    then
+      sudo apt-get --yes install mysql-server libmysql-java
+    fi
+    # install Tomcat and Maven
+    if [ ! -d /var/lib/tomcat6 ]
+    then
+      sudo apt-get --yes install tomcat6 maven git-core
+      #
+      # set up Tomcat's deployment environment
+      # Do not indent body of HERE document!
+      sudo bash -c "cat  >> /etc/environment" <<'EOF'
+    JAVA_HOME="/usr/lib/jvm/java-6-oracle"
+    CATALINA_HOME="/usr/share/tomcat6"
+    CATALINA_BASE="/var/lib/tomcat6"
+    ANT_HOME="/usr/share/ant"
+    EOF
+    #
+    fi
+    #
 source /etc/environment
 if [ -z "$CATALINA_BASE" ]
 then
