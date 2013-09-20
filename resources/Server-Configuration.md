@@ -216,16 +216,16 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
     if [ ! -f $CATALINA_HOME/oscar12.properties ]
     then
       if [ ! -f ./oscar-env-bc-subs.txt ]
-        then
-          echo "ERROR: sedscript is missing!"
-          exit
-        fi
-        sed -f ./oscar-env-bc-subs.txt < $HOME/emr/oscar/src/main/resources/oscar_mcmaster.properties > /tmp/oscar12.properties
-        echo "ModuleNames=E2E" >> /tmp/oscar12.properties
-        echo "E2E_URL = http://localhost:3001/records/create" >> /tmp/oscar12.properties
-        echo "drugref_url=http://localhost:8080/drugref/DrugrefService" >> /tmp/oscar12.properties
-        sed --in-place "s/db_password=xxxx/db_password=$oscar_passwd/" /tmp/oscar12.properties
-        sudo cp /tmp/oscar12.properties $CATALINA_HOME/
+      then
+        echo "ERROR: sedscript is missing!"
+        exit
+      fi
+      sed -f ./oscar-env-bc-subs.txt < $HOME/emr/oscar/src/main/resources/oscar_mcmaster.properties > /tmp/oscar12.properties
+      echo "ModuleNames=E2E" >> /tmp/oscar12.properties
+      echo "E2E_URL = http://localhost:3001/records/create" >> /tmp/oscar12.properties
+      echo "drugref_url=http://localhost:8080/drugref/DrugrefService" >> /tmp/oscar12.properties
+      sed --in-place "s/db_password=xxxx/db_password=$oscar_passwd/" /tmp/oscar12.properties
+      sudo cp /tmp/oscar12.properties $CATALINA_HOME/
     fi
     if [ ! -f /etc/default/tomcat6 ]
     then
