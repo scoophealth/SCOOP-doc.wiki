@@ -1,4 +1,4 @@
-This wiki page covers the outline of how the system and components for SCOOP Iteration 8 will be tested.
+This wiki page covers the outline of how the system and components for SCOOP Iteration 9 will be tested.
 
 ## Introduction
 
@@ -10,11 +10,11 @@ Specifically this iteration is focused on enhancing an EMR (OSCAR) to better sup
 
 Overall project goals are outlined clearly on the [project website](http://scoop.leadlab.ca/scoop-overview).
 
-Objectives for this iteration are detailed in the [[Iteration 8 Requirements|Iteration-8-Requirements]].
+Objectives for this iteration are detailed in the [[Iteration 9 Requirements|Iteration-9-Requirements]].
 
 ### Statement of Scope
 
-The scope of Iteration 8 is to implement the queries defined in IT6, as well as test the deployment plan created in IT7 for live production.
+The scope of Iteration 9 is to implement the queries defined in IT6, as well as test the deployment plan created in IT7 for live production.
 
 ### Major Constraints
 
@@ -22,7 +22,7 @@ Testing can only be performed in a non-production environment.
 
 ## Test Plan
 
-Testing is outlined in accordance with the [[requirements|Iteration-8-Requirements]]. Testing is oriented by two different kinds of analysis:
+Testing is outlined in accordance with the [[requirements|Iteration-9-Requirements]]. Testing is oriented by two different kinds of analysis:
 * _Validation_ - "Are we building the right system? Validation is concerned with checking that the system will meet the customer’s actual needs."
 * _Verification_ - "Are we building the system right? Verification is concerned with whether the system is well-engineered, error-free, and so on. Verification will help to determine whether the software is of high quality, but it will not ensure that the system is useful."
 
@@ -101,6 +101,6 @@ For non-functional requirements, perhaps validation could be performed via code 
 
 * Given an OSCAR EMR with the test data and patients loaded, the user will manually export individual patient summary documents for all patients as a batch.
 * Using [[relay-service.rb|/files/relay-service.rb]], the user will delete any existing patients in hQuery Gateway, and then load the gateway with the new patients.
-* Using the Map and Reduce functions specified on [[Iteration 8 Architecture|Iteration-8-Architecture]], issue and execute the query on both hQuery endpoints.
+* Using the Map and Reduce functions specified on [[Iteration 9 Architecture|Iteration-9-Architecture]], issue and execute the query on both hQuery endpoints.
 * Given a known input with the test patient data, the test passes if and only if the query results match what was expected.
 * Any unit tests available should be run and none of them should fail.
