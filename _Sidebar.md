@@ -1,10 +1,10 @@
-### Current Iteration: 8
-- [[Iteration Overview|Iteration-8]]
-- [[Feature List|Iteration-8-Feature-List]]
-- [[Architecture|Iteration-8-Architecture]]
-- [[Requirements|Iteration-8-Requirements]]
-- [[Test Specification|Iteration-8-Test-Specification]]
-- [[Queries|Iteration-8-Queries]]
+### Current Iteration: 9
+- [[Iteration Overview|Iteration-9]]
+- [[Feature List|Iteration-9-Feature-List]]
+- [[Architecture|Iteration-9-Architecture]]
+- [[Requirements|Iteration-9-Requirements]]
+- [[Test Specification|Iteration-9-Test-Specification]]
+- [[Queries|Iteration-9-Queries]]
 
 ### General Topics
 - [[SCOOP Overall Design|SCOOP Design]]
@@ -28,6 +28,14 @@
 - [[Server Configuration|Server-Configuration]]
 
 ---
+### Previous Iteration: 8
+- [[Iteration Overview|Iteration-8]]
+- [[Feature List|Iteration-8-Feature-List]]
+- [[Architecture|Iteration-8-Architecture]]
+- [[Requirements|Iteration-8-Requirements]]
+- [[Test Specification|Iteration-8-Test-Specification]]
+- [[Queries|Iteration-8-Queries]]
+
 ### Previous Iteration: 7
 - [[Iteration Overview|Iteration-7]]
 - [[Feature List|Iteration-7-Feature-List]]
