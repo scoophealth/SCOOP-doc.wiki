@@ -12,7 +12,7 @@ This page describes the bare minimum tables required to model a patient and thei
 | demographic | Main patient demographic data |
 | demographicArchive | Deleted patient data table |
 | demographicExt | Extra flags about demographic |
-| demographiccust | |
+| demographiccust | Unknown but required |
 | drugs | Main medication table |
 | dxresearch | Main problem list table |
 | eChart | Encounter data presentation table |
