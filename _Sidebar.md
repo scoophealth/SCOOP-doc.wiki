@@ -23,6 +23,7 @@
 - [[OSCAR Setup|OSCAR-Setup-Guide]]
 - [[Gateway & Hub Setup|Gateway-Hub-Setup]]
 - [[OSCAR Development Notes|OSCAR-Development-Notes]]
+- [[OSCAR DB Table Notes|OSCAR-DB-Tables]]
 - [[Coding Standards|Coding-Standards]]
 - [[Mongodb Notes|Mongodb-Notes]]
 - [[Server Configuration|Server-Configuration]]
