@@ -1,6 +1,6 @@
-## Setting Up For Deployment
+## Testing and Finalizing Deployment
 
-This rapid 4 week iteration is focused on debugging the base set of queries defined in IT6 as well as executing the deployment plan created in IT7 in the lab for eventual release.
+This rapid 4 week iteration is focused on testing and executing the deployment plan created in IT7 in the lab for eventual release.
 
 ## Question(s) Being Answered:
 

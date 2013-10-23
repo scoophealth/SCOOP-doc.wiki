@@ -1,14 +1,14 @@
-9This wiki page describes the architecture for Iteration 9 of the SCOOP project.
+This wiki page describes the architecture for Iteration 9 of the SCOOP project.
 
 ## Context
 
-The architecture context is basically the same as the previous iteration. However, we will be using physical machines for deployment instead of virtual machines.
+The architecture context is basically the same as the previous iteration. However, we will be using physical machines for deployment.
 
 [[/Iteration1/images/architecture/IT1-Context.png]]
 
-This iteration is being deployed to a laboratory environment (non production) at UVic.
+This iteration is being tested in a laboratory environment at UVic with some gateway testing at a remote location.
 
-There are two practices being simulated in this iteration (i.e. two endpoints) via discrete virtual machines.
+There are two practices being simulated in this iteration (i.e. two endpoints) via discrete machines.
 
 ## Logical View
 
