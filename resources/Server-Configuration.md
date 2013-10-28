@@ -30,44 +30,21 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 `apt-get install git python-software-properties curl`
 
-**Get Server Setup Scripts from scoophealth/devops**
+**Download Server Setup Scripts from scoophealth/devops**
 
 `git clone git://github.com/scoophealth/devops`
 
+**Run the script devops/Setup/setup-base.sh**
 
-**Add Java 6 following procedure described at [http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html](http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html)**
+Examine the script devops/Setup/setup-base.sh.  It is intended to be ran on a fresh Ubuntu 12.04 install.  It does the following:
 
-    sudo add-apt-repository ppa:webupd8team/java
-    sudo apt-get update
-    sudo apt-get install oracle-java6-installer
+***Add Java 6 following procedure described at [http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html](http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html)***
 
-**Add mongodb according to [http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/)**
+***Add mongodb according to [http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/)***
 
-    sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
-    echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
-    sudo apt-get update
-    sudo apt-get install mongodb-10gen
+***Add ruby and rails according to [http://rvm.io/](http://rvm.io/)***
 
-**Add ruby and rails according to [http://rvm.io/](http://rvm.io/)**
-
-    #!/bin/bash
-    cd $HOME
-    # set up ruby and rails
-    if [ ! -d ".rvm" ]
-    then
-      curl -L https://get.rvm.io | bash -s stable
-      echo 'source ~/.profile' >> ~/.bash_profile
-      source ~/.bash_profile
-      rvm requirements
-      rvm install 1.9.3
-      rvm use 1.9.3 --default
-      rvm rubygems current
-      gem install bundler
-      gem install rails
-    fi
-
-**Install libraries needed by scoophealth software**
-* `sudo apt-get --yes install libxslt-dev libxml2-dev`
+***Install libraries needed by scoophealth software***
 
 **Install other useful packages**
 * `sudo apt-get --yes install lynx-cur tshark screen script`
