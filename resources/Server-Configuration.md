@@ -34,7 +34,7 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 `git clone git://github.com/scoophealth/devops`
 
-**Run the script [https://github.com/scoophealth/devops/blob/master/Setup/setup-base.sh](devops/Setup/setup-base.sh)**
+**Run the script [https://github.com/scoophealth/devops/blob/master/Setup/setup-base.sh](https://github.com/scoophealth/devops/blob/master/Setup/setup-base.sh)**
 
 Examine the script devops/Setup/setup-base.sh.  It is intended to be ran on a fresh Ubuntu 12.04 install.  It does the following:
 
