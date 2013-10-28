@@ -30,6 +30,11 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 `apt-get install git python-software-properties curl`
 
+**Clone scoophealth/devops**
+
+`git clone git://github.com/scoophealth/devops`
+
+
 **Add Java 6 following procedure described at [http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html](http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html)**
 
     sudo add-apt-repository ppa:webupd8team/java
