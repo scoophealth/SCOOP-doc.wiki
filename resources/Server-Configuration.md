@@ -45,7 +45,7 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 `setup-base.sh | tee -a /tmp/setup-base.log`
 
-After the setup completes, check the logs for any error reports.  Since the script modifies the shell startup for the scoopadmin account, make sure that `ssh localhost` account without any warnings or error messages.
+It will be necessary to hit enter a couple of times, and to accept the Oracle Java 6 statement of usage.  These actions are required at the beginning of the install.  The script takes several minutes to execute.  After the setup script completes, check the logs for any error reports.  Since the script modifies the shell startup for the scoopadmin account, make sure that `ssh localhost` account without any warnings or error messages.
 
 **Setup the endpoint (query-gateway)**
 
