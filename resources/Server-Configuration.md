@@ -56,7 +56,7 @@ It will be necessary to hit enter a couple of times, and to accept the Oracle Ja
 
 `cd $HOME; ./devops/Setup/setup-tunnels.sh`
 
-This will provide usage information.  Before executing the script, please examine it for errors.  Make sure that the gatewayID is unique.  Use the server hostname suffix.  For instance, if the hostname is scoophealth-04, then use '04' as the gatewayID.
+Executed without command-line arguments, setup-tunnels.sh will provide usage information.  Before executing the script, please examine it for errors.  Make sure that the gatewayID is unique.  Use the server hostname suffix.  For instance, if the hostname is scoophealth-04, then use '04' as the gatewayID.
 
 **Setup OSCAR 12 with E2E support**
 
