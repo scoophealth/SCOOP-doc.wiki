@@ -36,14 +36,10 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 **Examine the script [https://github.com/scoophealth/devops/blob/master/Setup/setup-base.sh](https://github.com/scoophealth/devops/blob/master/Setup/setup-base.sh)**
 
-This script is intended to be ran on a fresh Ubuntu 12.04 install.  It does the following:
-
+* This script is intended to be ran on a fresh Ubuntu 12.04 install.  It does the following:
 *Add Java 6 following procedure described at [http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html](http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html)
-
 *Add mongodb according to [http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/)
-
 *Add ruby and rails according to [http://rvm.io/](http://rvm.io/)
-
 *Install libraries and packages needed by scoophealth software
 
 **Make sure /etc/resolv.conf points to a working DNS server**
