@@ -34,12 +34,12 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 `git clone git://github.com/scoophealth/devops`
 
-**Examine the script [https://github.com/scoophealth/devops/blob/master/Setup/setup-base.sh](https://github.com/scoophealth/devops/blob/master/Setup/setup-base.sh)** This script is intended to be ran on a fresh Ubuntu 12.04 install.  It does the following:
+**Examine the script [https://github.com/scoophealth/devops/blob/master/Setup/setup-base.sh](https://github.com/scoophealth/devops/blob/master/Setup/setup-base.sh).** This script is intended to be ran on a fresh Ubuntu 12.04 install.  It does the following:
 
-*Add Java 6 following procedure described at [http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html](http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html)
-*Add mongodb according to [http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/)
-*Add ruby and rails according to [http://rvm.io/](http://rvm.io/)
-*Install libraries and packages needed by scoophealth software
+* Add Java 6 following procedure described at [http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html](http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html)
+* Add mongodb according to [http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/)
+* Add ruby and rails according to [http://rvm.io/](http://rvm.io/)
+* Install libraries and packages needed by scoophealth software
 
 **Make sure /etc/resolv.conf points to a working DNS server**
 * Use `sudo vi sudo vi /etc/resolvconf/resolv.conf.d/head` to add nameservers to /etc/resolv.conf for DNS lookups.  For instance, add the line `nameserver 142.104.6.1` to use UVic's main DNS server.
