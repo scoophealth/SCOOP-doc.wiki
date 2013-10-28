@@ -12,7 +12,7 @@ Use GPartEd to resize Win 7 partition to 100GB. It should leave about 800GB free
 
 **Install Ubuntu 12.04.3 AMD64 LTS Server into unused disk space**
 
-* Name the computers scoop-crusher-0n where n is incremented for each new server
+* Name the computers scoophealth-0n where n is incremented for each new server
 * Use "scoopadmin" for username
 * Let Ubuntu automatically partition free disk space (but not entire disk)
 * It should create 8GB swap partition and use the remainder for a single ext4 partition
