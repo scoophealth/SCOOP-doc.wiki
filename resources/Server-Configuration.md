@@ -20,7 +20,7 @@ Use GPartEd to resize Win 7 partition to 100GB. It should leave about 800GB free
 * Do not select automatic updates
 * Include OpenSSH server during initial installation
 * Reboot into Ubuntu and update with `sudo apt-get update` and then `sudo apt-get upgrade`
-* Speed up ssh login on new server by appending `UseDNS no` to the end of /etc/ssh/sshd_config and issuing the command `sudo service ssh restart` 
+* If ssh login is too slow, append `UseDNS no` to the end of /etc/ssh/sshd_config and issue the command `sudo service ssh restart` 
 * Note the IP address of the new server and verify that it can be accessed via `ssh scoopadmin@theipaddress`
 
 You can now disconnect keyboard, mouse and monitor since server is accessible via the network using ssh
