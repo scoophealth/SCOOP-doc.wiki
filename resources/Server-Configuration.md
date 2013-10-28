@@ -34,9 +34,9 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 `git clone git://github.com/scoophealth/devops`
 
-**Run the script [https://github.com/scoophealth/devops/blob/master/Setup/setup-base.sh](https://github.com/scoophealth/devops/blob/master/Setup/setup-base.sh)**
+**Examine the script [https://github.com/scoophealth/devops/blob/master/Setup/setup-base.sh](https://github.com/scoophealth/devops/blob/master/Setup/setup-base.sh)**
 
-Examine the script devops/Setup/setup-base.sh.  It is intended to be ran on a fresh Ubuntu 12.04 install.  It does the following:
+This script is intended to be ran on a fresh Ubuntu 12.04 install.  It does the following:
 
 *Add Java 6 following procedure described at [http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html](http://www.webupd8.org/2012/11/oracle-sun-java-6-installer-available.html)
 
