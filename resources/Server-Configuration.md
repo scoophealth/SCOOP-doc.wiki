@@ -48,54 +48,10 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 It will be necessary to hit enter a couple of times, and to accept the Oracle Java 6 statement of usage.  These actions are required at the beginning of the install.  The script takes several minutes to execute.  After the setup script completes, check the logs for any error reports.  Since the script modifies the shell startup scripts for the scoopadmin account, make sure that `ssh localhost` logs into the scoopadmin account without any warnings or error messages before exiting the current shell.  After that check, it would be a good idea to reboot the server to ensure that all configuration changes work as expected.
 
-**Setup the endpoint (query-gateway)**
+**Setup the endpoint (query-gateway) and hub (query-composer) packages**
 
-    #!/bin/bash
-    cd $HOME
-    #
-    if [ -f ".bash_profile" ]
-    then
-      source ~/.bash_profile
-    else
-      exit
-    fi
-    #
-    if [ ! -d endpoint ]
-    then
-      mkdir endpoint
-    fi
-    cd endpoint
-    git clone git://github.com/scoophealth/query-gateway.git
-    cd query-gateway
-    bundle install
-    bundle exec rake db:seed
-    bundle exec rake test
-    if [ ! -d tmp/pids ]
-    then
-      mkdir -p tmp/pids
-    fi
-
-**Setup the hub (query-composer)**
-
-    #/bin/bash
-    cd $HOME
-    #
-    if [ -f ".bash_profile" ]
-    then
-      source ~/.bash_profile
-    else
-      exit
-    fi
-    #
-    if [ ! -d hub ]
-       mkdir hub
-    fi
-    cd hub
-    git clone git://github.com/scoophealth/query-composer.git
-    cd query-composer
-    bundle install
-    bundle exec rake db:seed
-    bundle exec rake test
+`cd $HOME`
+`./devops/Setup/setup-scoophealth.sh`
 
 **Setup OSCAR 12 with E2E support**
 
