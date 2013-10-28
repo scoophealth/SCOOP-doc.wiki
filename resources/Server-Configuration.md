@@ -50,8 +50,7 @@ It will be necessary to hit enter a couple of times, and to accept the Oracle Ja
 
 **Setup the endpoint (query-gateway) and hub (query-composer) packages**
 
-`cd $HOME`
-`./devops/Setup/setup-scoophealth.sh`
+`cd $HOME; ./devops/Setup/setup-scoophealth.sh`
 
 **Setup OSCAR 12 with E2E support**
 
