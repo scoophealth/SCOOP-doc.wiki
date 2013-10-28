@@ -22,6 +22,7 @@ Use GPartEd to resize Win 7 partition to 100GB. It should leave about 800GB free
 * Reboot into Ubuntu and update with `sudo apt-get update` and then `sudo apt-get upgrade`
 * If ssh login is too slow, append `UseDNS no` to the end of /etc/ssh/sshd_config and issue the command `sudo service ssh restart` 
 * Note the IP address of the new server and verify that it can be accessed via `ssh scoopadmin@theipaddress`
+* Add a password to the root account.  Use `sudo su - root` to become root and set the root password with the `passwd` command.  This provides a second account with which the server can be accessed in the event that the scoopadmin account is inaccessible.
 
 You can now disconnect keyboard, mouse and monitor since server is accessible via the network using ssh
 
