@@ -44,7 +44,7 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 **Execute devops/Setup/setup-base.sh**
 
-`cd $HOME; ./devops/Setup/setup-base.sh | tee -a /tmp/setup-base.log`
+`cd $HOME; ./devops/Setup/setup-base.sh 2>&1 | tee -a /tmp/setup-base.log`
 
 It will be necessary to hit enter a couple of times, and to accept the Oracle Java 6 statement of usage.  These actions are required at the beginning of the install.  The script takes several minutes to execute.  After the setup script completes, check the logs for any error reports.  Since the script modifies the shell startup scripts for the scoopadmin account, make sure that `ssh localhost` logs into the scoopadmin account without any warnings or error messages before exiting the current shell.  After that check, it would be a good idea to reboot the server to ensure that all configuration changes work as expected.
 
