@@ -30,7 +30,7 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 `apt-get install git python-software-properties curl`
 
-**Clone scoophealth/devops**
+**Get Server Setup Scripts from scoophealth/devops**
 
 `git clone git://github.com/scoophealth/devops`
 
