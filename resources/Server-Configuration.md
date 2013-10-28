@@ -41,8 +41,11 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 * Adds ruby and rails according to [http://rvm.io/](http://rvm.io/)
 * Installs libraries and packages needed by scoophealth software
 
-**Make sure /etc/resolv.conf points to a working DNS server**
-* Use `sudo vi sudo vi /etc/resolvconf/resolv.conf.d/head` to add nameservers to /etc/resolv.conf for DNS lookups.  For instance, add the line `nameserver 142.104.6.1` to use UVic's main DNS server.
+**Execute devops/Setup/setup-base.sh**
+
+`setup-base.sh | tee -a /tmp/setup-base.log`
+
+After the setup completes, check the logs for any error reports.  Since the script modifies the shell startup for the scoopadmin account, make sure that `ssh localhost` account without any warnings or error messages.
 
 **Setup the endpoint (query-gateway)**
 
