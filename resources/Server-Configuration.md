@@ -54,6 +54,20 @@ It will be necessary to hit enter a couple of times, and to accept the Oracle Ja
 
 **Install monit and configure autossh tunnels from endpoint to hub**
 
+Prior to creating the autossh tunnels, the hub must be provided with the endpoint public key.  Create this key as follows:
+
+  sudo adduser --disabled-password autossh
+  sudo mkdir /home/autossh/.ssh
+  sudo touch /home/autossh/.ssh/authorized_keys
+  #sudo vi /home/autossh/.ssh/authorized_keys
+  sudo chmod -R go-rwx /home/autossh/.ssh
+  sudo chown -R autossh:autossh /home/autossh/.ssh
+  sudo su - autossh
+  ssh-keygen -t rsa # enter carriage returns to all queries
+  scp -p .ssh/id_rsa.pub scoopadmin@scoophub.cs.uvic.ca:/tmp/endpoint_id_rsa.pub
+
+Then proceed with:
+
 `cd $HOME; ./devops/Setup/setup-tunnels.sh`
 
 Executed without command-line arguments, setup-tunnels.sh will provide usage information.  Before executing the script, please examine it for errors.  Make sure that the gatewayID is unique.  Use the server hostname suffix.  For instance, if the hostname is scoophealth-04, then use '04' as the gatewayID.
