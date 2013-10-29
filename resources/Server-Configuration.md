@@ -65,7 +65,7 @@ Prior to creating the autossh tunnels, the hub must be provided with the endpoin
 *  scp -p .ssh/id_rsa.pub scoopadmin@scoophub.cs.uvic.ca:/tmp/endpoint_id_rsa.pub
 *  ssh scoopadmin@scoophub.cs.uvic.ca
 *  sudo su - autossh
-*  Carefully check /tmp/endpoint_id_rsa.pub to ensure it is the right key and if it is concatenate it to /home/autossh/.ssh/authorized_keys using `cat /tmp/endpoint_id_rsa.pub >> /home/autossh/.ssh/authorized_keys`.  Be very careful not to truncate this file leaving the endpoints unable to access the hub.
+*  Carefully check /tmp/endpoint_id_rsa.pub to ensure it is the right key and if it is concatenate it to /home/autossh/.ssh/authorized_keys using `cat /tmp/endpoint_id_rsa.pub >> /home/autossh/.ssh/authorized_keys`.  Be very careful not to truncate the authorized_keys file leaving the endpoints unable to access the hub.  You might want to create a backup before modifying it.
 
 Then proceed with:
 
