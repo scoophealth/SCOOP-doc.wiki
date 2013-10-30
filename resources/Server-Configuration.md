@@ -74,7 +74,7 @@ Executed without command-line arguments, setup-tunnels.sh will provide usage inf
 
 **Setup OSCAR 12 with E2E support**
 
-The devops/Setup/setup-oscar12 script must be provided with the password for the Oscar MySQL database.  It runs unattended except for a prompt during the initial MySQL installation which asks for the root account password which should match the password passed to the script.
+The devops/Setup/setup-oscar12 script must be provided with the password for the Oscar MySQL database.  It runs unattended except for a prompt during the initial MySQL installation which asks for the root MySQL account password which should match the password passed to the script.
 
 At this point, the script hasn't been extensively tested so use with caution.  It assumes a specific installation environment.  Over time it will be improved to prevent emergent failure modes.
 
