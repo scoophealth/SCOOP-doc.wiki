@@ -23,7 +23,6 @@ Use GPartEd to resize Win 7 partition to 100GB. It should leave about 800GB free
 * Determine the IP address assigned to the server using `ifconfig eth0`.
 * Access the server from the server using `ssh scoopadmin@theipaddress`.
 * Access the server from somewhere else on the same ethernet segment via `ssh scoopadmin@theipaddress`
-* If ssh login is slow, append `UseDNS no` to the end of /etc/ssh/sshd_config and issue the command `sudo service ssh restart`
 * Add a password to the root account.  Use `sudo su - root` to become root and set the root password with the `passwd` command.  This provides a second account with which the server can be accessed in the event that the scoopadmin account is inaccessible.
 
 You can now disconnect keyboard, mouse and monitor since server is accessible via the network using ssh
