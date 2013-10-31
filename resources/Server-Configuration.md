@@ -72,7 +72,7 @@ Then proceed with:
 
 `cd $HOME; ./devops/Setup/setup-tunnels.sh`
 
-Executed without command-line arguments, setup-tunnels.sh will provide usage information.  Before executing the script, please examine it for errors.  Make sure that the gatewayID is a unique 2 digit integer within the Scoophealth network.  Use the server hostname suffix.  For instance, if the hostname is scoophealth-04, then use '04' as the gatewayID.  If the script succeeds, one should be able to log into the hub and locate the port assigned by the script.  For instance, host scoophealth-04 would use port 30304 on the hub and can be accessed from the hub through the reverse ssh tunnel using `ssh -p 30304 localhost`.  After connecting to the endpoint, make sure the command-line prompt is from the expected endpoint server!
+Executed without command-line arguments, setup-tunnels.sh will provide usage information.  Before executing the script, please examine it for errors.  Make sure that the gatewayID is a unique 2 digit integer within the Scoophealth network.  Use the server hostname suffix.  For instance, if the hostname is scoophealth-04, then use '04' as the gatewayID.  If the script succeeds, one should be able to log into the hub and locate the port assigned by the script.  (The script `$HOME/bin/checkports` will help here.)  For instance, host scoophealth-04 would use port 30304 on the hub and can be accessed from the hub through the reverse ssh tunnel using `ssh -p 30304 localhost`.  After connecting to the endpoint, make sure the command-line prompt is from the expected endpoint server!
 
 **Setup OSCAR 12 with E2E support**
 
