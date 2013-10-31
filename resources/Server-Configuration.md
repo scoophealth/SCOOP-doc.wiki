@@ -31,7 +31,7 @@ You can now disconnect keyboard, mouse and monitor since server is accessible vi
 
 **Add some basic packages using `apt-get install`**
 
-`apt-get install git python-software-properties curl`
+`sudo apt-get install git python-software-properties curl`
 
 **Download Server Setup Scripts from scoophealth/devops**
 
