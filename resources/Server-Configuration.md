@@ -65,7 +65,7 @@ Prior to creating the autossh tunnels, the hub must be provided with the endpoin
 *  `ssh scoopadmin@scoophub.cs.uvic.ca`
 *  `sudo su - autossh`
 *  Carefully check /tmp/endpoint_id_rsa.pub to ensure it is the right key.  If it is concatenate it to /home/autossh/.ssh/authorized_keys using `cat /tmp/endpoint_id_rsa.pub >> /home/autossh/.ssh/authorized_keys`.  Be very careful not to truncate the authorized_keys file leaving the endpoints unable to access the hub.  You might want to create a backup before modifying authorized_keys.
-*  From the endpoint verify that root can log into the autossh account on the hub without a password.
+*  From the endpoint server verify that root can log into the autossh account on the hub without a password using `root@scoophealth-xx:~# ssh autossh@scoophub.cs.uvic.ca`
 
 Then proceed with:
 
