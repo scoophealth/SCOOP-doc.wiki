@@ -81,3 +81,11 @@ The devops/Setup/setup-oscar12 script must be provided with the password for the
 At this point, the script hasn't been extensively tested so use with caution.  It assumes a specific installation environment.  Over time it will be improved to prevent emergent failure modes.
 
 `cd $HOME; ./devops/Setup/setup-oscar12.sh`
+
+**Place the endpoint software under monit control**
+
+The devops/Setup/setup-gateway-monit.sh script creates endpoint software start and stop scripts kept in $HOME/bin of the scoopadmin account.  These scripts are used by monit to start and stop query-gateway.  Execute the script with
+
+`cd $HOME; ./devops/Setup/setup-gateway-monit.sh`
+
+
