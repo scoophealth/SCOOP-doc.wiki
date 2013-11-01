@@ -82,6 +82,8 @@ At this point, the script hasn't been extensively tested so use with caution.  I
 
 `cd $HOME; ./devops/Setup/setup-oscar12.sh`
 
+The loading of the drugref database done at the end of the script can take 15-60 minutes. If loading of the database fails, from the command-line execute `lynx http://localhost:8080/drugref/Update.jsp` to try again.
+
 **Place the endpoint software under monit control**
 
 The devops/Setup/setup-gateway-monit.sh script creates endpoint software start and stop scripts kept in $HOME/bin of the scoopadmin account.  These scripts are used by monit to start and stop query-gateway.  Execute the script with
