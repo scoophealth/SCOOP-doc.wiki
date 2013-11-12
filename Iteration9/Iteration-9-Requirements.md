@@ -31,5 +31,4 @@ We assume that this wiki page only outlines new features for hQuery.
 ### Non-Functional Requirements
 
 1. Imports records in the E2E 1.3 patient summary document format.
-2. Component accepts records as fast as relay-service.rb processes them without degrading reliability.
-3. All hQuery components are running on Ruby 1.9.3
+2. All hQuery components are running on Ruby 1.9.3

@@ -1,6 +1,6 @@
 ## Testing and Finalizing Deployment
 
-This rapid 4 week iteration is focused on testing and executing the deployment plan created in IT7 in the lab for eventual release.
+This rapid 4 week iteration is focused on testing and executing the deployment plan created in IT7 in the lab for release.
 
 ## Question(s) Being Answered:
 
@@ -12,14 +12,14 @@ For more details on these queries, see [[IT6 Queries|Iteration-6-Queries]]
 
 One of the elements needed for the overall design is the ability to run (and rerun) sets of queries. These can be related queries in the sense of multiple, related queries (e.g. data quality queries that support interpretation of the main query) or they may be a batch of queries that are run routinely (e.g. in the case of the AMCARE query set). 
 
-The main goal of this iteration is to **test deployment strategies with physical hardware and begin automation**. This would allow us to have a solid and documented method of setting up a SCOOP Endpoint system for deployment to clinics.
+The main goal of this iteration is to **deploy with physical hardware and begin live testing**. This would allow us to documented challenges encountered while setting up a SCOOP Endpoint system in a clinic.
 
 Secondary goals for this iteration includes:
 
-- Develop a subset of the AMCARE queries inside of hQuery in preparation for an AMCARE Exporter.
-- Develop a query scheduler inside of hQuery.
+- Tightening and refining deployment scripts
+- Tighten scoop-deploy code
 
-To contain the scope of the query set, the sub-set of AMCARE queries has been chosen that should cover data elements that are currently included in the OSCAR E2E exporter. Additional mapping will occur in this iteration in preparation for including the full query set, once it has been documented and shared by AMCARE.
+To contain the scope of the query set, the sub-set of AMCARE queries has been chosen that should cover data elements that are currently included in the OSCAR E2E exporter. Additional mapping may occur in this iteration in preparation for including the full query set, once it has been documented and shared by AMCARE.
 
 ## Features:
 

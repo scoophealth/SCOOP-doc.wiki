@@ -16,10 +16,6 @@ Objectives for this iteration are detailed in the [[Iteration 9 Requirements|Ite
 
 The scope of Iteration 9 is to implement the queries defined in IT6, as well as test the deployment plan created in IT7 for live production.
 
-### Major Constraints
-
-Testing can only be performed in a non-production environment.
-
 ## Test Plan
 
 Testing is outlined in accordance with the [[requirements|Iteration-9-Requirements]]. Testing is oriented by two different kinds of analysis:
@@ -64,8 +60,6 @@ See [this article for more explanation](http://www.easterbrook.ca/steve/?p=2030)
 	2. _Manual Test Scenarios_
 		* Manually load in an E2E document and verify that it works
 * __hQuery NF2__
-	* If NF1 is verified, meaning that E2E documents can be processed, an automated stress volume test would satisfy NF2.
-* __hQuery NF3__
 	* _Automated Unit Testing Framework (Minitest)_		* Ensure all unit tests pass on Ruby 1.9.3 platform
 
 
@@ -93,14 +87,11 @@ For non-functional requirements, perhaps validation could be performed via code 
 * __hQuery NF1__
 	1. _Manual Test Scenario_. Issue a rest call containing an E2E document to gateway.
 * __hQuery NF2__
-	1. _Manual Test Scenario_. Create 10,000 patients and issue to load into gateway.
-* __hQuery NF3__
 	1. _Manual Test Scenario_. Run unit tests while on Ruby 1.9.3.
 
 ### Test Procedure
 
 * Given an OSCAR EMR with the test data and patients loaded, the user will manually export individual patient summary documents for all patients as a batch.
-* Using [[relay-service.rb|/files/relay-service.rb]], the user will delete any existing patients in hQuery Gateway, and then load the gateway with the new patients.
 * Using the Map and Reduce functions specified on [[Iteration 9 Architecture|Iteration-9-Architecture]], issue and execute the query on both hQuery endpoints.
 * Given a known input with the test patient data, the test passes if and only if the query results match what was expected.
 * Any unit tests available should be run and none of them should fail.

@@ -6,9 +6,7 @@ The architecture context is basically the same as the previous iteration. Howeve
 
 [[/Iteration1/images/architecture/IT1-Context.png]]
 
-This iteration is being tested in a laboratory environment at UVic with some gateway testing at a remote location.
-
-There are two practices being simulated in this iteration (i.e. two endpoints) via discrete machines.
+This iteration will run in a live clinic setting for the gateway, and a laboratory environment for the hub.
 
 ## Logical View
 
@@ -18,7 +16,7 @@ There are a number of architectural changes planned for this iteration of SCOOP.
 
 **1. We are continuing to enhance and refactor OSCAR to export the patient summary document**, either for a single individual or by batch for all individuals with a record in the EMR
 
-**2. The middleware ([[relay-service.rb|/files/relay-service.rb]])** A simple ruby webservice will transfer individual summary documents between the EMR and the hQuery Gateway. It will not perform any aggregation or transformation.
+**2. The middleware** The old relay-service.rb middleware has been dropped in favor of a lightweight OSCAR instance containing a scheduled job event which will generate E2E records and immediately relay them to the local gateway via REST POST.
 
 **3. hQuery Hub** will be investigated as to how we can extend the reporting functionality of the resultant queries. This will allow for future iterations to have a more meaningful result for the researcher by providing a better view of the information.
 
@@ -36,11 +34,11 @@ There are a number of architectural changes planned for this iteration of SCOOP.
 
 [[/Iteration5/images/architecture/IT5-Template-UML.png]]
 
-We will attempt to stay true to the MVC design. Velocity based templating requires both a template and a data model. We have the PatientExport object draw on all the pre-existing DAOs and models and have it group up the relevant fields for easy velocity access. Most of the heavy code work will be found in e2etemplate.vm, and DemographicExportAction4.java acts as the Event Handler and file management for the export function.
+We will attempt to stay true to the MVC design. Velocity based templating requires both a template and a data model. We have the PatientExport object draw on all the pre-existing DAOs and models and have it group up the relevant fields for easy velocity access. Most of the heavy code work will be found in e2etemplate.vm, and DemographicExportAction4.java acts as the Event Handler and file management for the export function on the front-end. There will be an automated scheduled job written to automatically generate and send reports in the back-end.
 
 **Software design for new hQuery enhancements**
 
-Initial security hardening via HTTPS will be prototyped and tested. This security hardening will be further expanded and enhanced as required.
+HTTPS will be used for the front-end access of the hQuery composer/hub. Communication between the composer and gateway will be HTTP but shall be protected via a reverse SSH tunnel.
 
 **Query Design**
 
@@ -79,8 +77,6 @@ The E2E sections can be found in the [[EMR-2-EMR (E2E)|E2E-Export]] page of the 
 ## Technology Selection
 
 **OSCAR** An Open Source EMR system used by many private physicians. This is way that individual information is captured - and the user interface for the physician practioner end user.
-
-**[[relay-service.rb|/files/relay-service.rb]]** This is an open source ruby script developed by the SCOOP project. Its main purpose is to allow E2E documents stored within a specified directory to be passed into the query gateway by restful web service calls. This script may no longer be needed as its functionality has been replicated within OSCAR.
 
 **hQuery Gateway** The query gateway is a web based application that provides the back end for executing queries. The query gateway which exposes a query API, accepts queries, runs those queries against the patient data, and returns the results of the query back to the query composer.
 
