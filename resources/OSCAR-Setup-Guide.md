@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 9/26/2013
+Written by Jeremy Ho. Last edited: 11/18/2013
 
 This setup guide creates an Ubuntu 12.04.3 LTS Virtual Machine with the RELEASE 12.1 version of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
@@ -157,7 +157,7 @@ Then we need to get the OSCAR documents checked out, compiled, and deployed to T
 
 `git clone git://oscarmcmaster.git.sourceforge.net/gitroot/oscarmcmaster/oscar_documents`
 
-`cd ~/workspace/oscar_douments`
+`cd ~/workspace/oscar_documents`
 
 `mvn -Dmaven.test.skip=true clean package`
 
