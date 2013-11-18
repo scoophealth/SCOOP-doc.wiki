@@ -212,7 +212,8 @@ Find the following section and configure/edit to match what is below:
     options (-Djava.awt.headless=true -Xmx128m) will be used.  
     JAVA_OPTS="-Djava.awt.headless=true -Xmx1024m -Xms1024m -XX:MaxPermSize=512m -server"  
 
-We then need to tweak the MySQL server
+We then need to tweak the MySQL server.
+_If for some reason you have not deployed OSCAR onto tomcat yet, make sure you do so - otherwise the command will hit a non-existent directory_
 
     cd ~/workspace/oscar/database/mysql
     java -cp .:$CATALINA_BASE/webapps/oscar12/WEB-INF/lib/mysql-connector-java-3.0.11.jar importCasemgmt $CATALINA_HOME/oscar12.properties
