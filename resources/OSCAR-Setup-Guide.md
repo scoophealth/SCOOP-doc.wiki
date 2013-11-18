@@ -236,6 +236,8 @@ OSCAR needs a drug database loaded. To do that we will download the latest versi
 
 `sudo mv drugref.war $CATALINA_BASE/webapps/drugref.war`
 
+We then need to create a new drugref.properties file.
+
 `sudo vi $CATALINA_HOME/drugref.properties`
 
 Add the following into the file and remember to replace xxxx with your own:
