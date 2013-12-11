@@ -1,5 +1,6 @@
-## SCOOP - A Primary Care Research Network for BC
-The Social Collaboratory for Outcome Oriented Primary Care
+## SCOOP
+### A Primary Care Research Network for BC
+*The Social Collaboratory for Outcome Oriented Primary Care*
 
 ### The SCOOP Team
 
