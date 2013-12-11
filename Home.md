@@ -1,4 +1,5 @@
-## SCOOP - The Social Collaboratory for Outcome Oriented Primary Care
+## SCOOP - A Primary Care Research Network for BC
+The Social Collaboratory for Outcome Oriented Primary Care
 
 ### The SCOOP Team
 
@@ -9,16 +10,16 @@ We have a distributed team working on this project with a range of experiences a
 - **Glen McCallum** - Software Architect and Health Informatics Specialist
 - **Jeremy Ho** - SCOOP Research Programmer
 - **Raymond Rusk** - SCOOP Research Programmer
-- **Iryna Davies** – PhD Student (JUST started!)
+- **Iryna Davies** – PhD Student
 - **Anita Katahoire** - Co-op Student
 - **Simon Diemert** - Co-op Student
 - **Pierre Beucher** - Internship Student
 
 #### Collaborators
 
-We also work with multiple groups across the province.
+We also work with multiple groups across the province and internationally, including:
 
-- **Physicians Data Collaborative** - [[website|https://www.divisionsbc.ca/datacollaborative/home]]
+- **The Physicians Data Collaborative** - [[website|https://www.divisionsbc.ca/datacollaborative/home]]
 - **AMCARE** - [[website|https://amcare.unbc.ca/Info/About.aspx]]
 
 ### Problems SCOOP Addresses
