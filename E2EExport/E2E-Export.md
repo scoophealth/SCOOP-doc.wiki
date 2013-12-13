@@ -14,6 +14,7 @@ Section | Mapping
 [[Alerts|Alerts-Mapping-OSCAR-to-E2E]] | [Mapping](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdFJFWlVvdlllb1dRNVJIbTl6bWItSkE)
 [[Allergies|Allergy-Mapping-OSCAR-to-E2E]] | [Mapping](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdEp1NEhYUFJYeE5rMTlONkdjeU45Q2c)
 [[Demographics|Demographic-Mapping-OSCAR-to-E2E]] | [Mapping](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdHNCWTN1VUN3ZnlnU3NxTHVOOTZ1eFE)
+[[Encounters|Encounter-Mapping-OSCAR-to-E2E]] | [Mapping](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdEc5MzFGVnF4dTh0Rm9kOVMyam1QUVE)
 [[Family History|Family-History-Mapping-OSCAR-to-E2E]] | [Mapping](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdFN4X1owOGxIRWx3R0FobmwyUUlCTmc)
 [[Immunizations|Immunization-Mapping-OSCAR-to-E2E]] | [Mapping](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdEVxOEZHNU9zeElnRTFZX2E5NXJvTWc)
 [[Lab Reports|Lab-Mapping-OSCAR-to-E2E]] | [Mapping](https://docs.google.com/spreadsheet/ccc?key=0AuBoLAC2KF3ZdDNTXzBCNmdkSDNGYl85dVhWVDN3d1E)
