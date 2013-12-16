@@ -1,12 +1,12 @@
-## Efficiency and Accuracy
+## Efficiency, Accuracy and Quality
 
 This rapid 4 week iteration is focused on refining and optimizing the deployment from IT9.
 
 ## Question(s) Being Answered:
 
-This iteration, we will be implementing a set of queries as a single batch or Query Set. These queries will be based on what was defined in IT6 and may expand on it.
+This iteration, we will be implementing a set of queries as a single batch or Query Set. These queries will be based on what was defined in IT6 and may expand on it as well as a set of Data Quality probes.
 
-For more details on these queries, see [[IT6 Queries|Iteration-6-Queries]]
+For more details on these queries, see [[IT10 Queries|Iteration-10-Queries]]
 
 ## Rationale:
 
@@ -18,7 +18,7 @@ One of the elements needed for the overall design is the ability to run (and rer
 
 To contain the scope of the query set, the sub-set of AMCARE queries has been chosen that should cover data elements that are currently included in the OSCAR E2E exporter. Additional mapping may occur in this iteration in preparation for including the full query set, once it has been documented and shared by AMCARE.
 
-The main goal of this iteration is to **deploy with physical hardware and begin live testing**. This would allow us to documented challenges encountered while setting up a SCOOP Endpoint system in a clinic.
+The main goal of this iteration is to **deploy with physical hardware continue live testing**. This would allow us to documented challenges encountered while setting up a SCOOP Endpoint system in a clinic.
 
 Secondary goals for this iteration includes:
 
