@@ -23,14 +23,13 @@ The E2E Encounter section contains data pertaining to the patient's visits or en
 **Options**
 
 - Create a freetext parser to map freetext data to codes
-- Ignore the code and default to other and saving the relationship freetext as a field
+- Ignore the code and populate with freetext, adding codes if available
 
 **Decision**  
 
-- We decided to default the code to other for the interim because parsing freetext to a code may cause more harm than good
-- Freetext parsing is inherently not safe - you may be able to translate most cases without issue, but there will exist edge cases that can cause data loss
+- We decided to ignore the code requirement and populate the section with freetext on a best-effort basis
 - If a code exists within the entry, it will be included
-- - Flag this to OSCAR and GPI to discuss
+- Flag this to OSCAR and GPI to discuss
 
 ## Mapping
 
