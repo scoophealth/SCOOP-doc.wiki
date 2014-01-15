@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Last edited: 11/18/2013
+Written by Jeremy Ho. Last edited: 1/15/2014
 
 This setup guide creates an Ubuntu 12.04.3 LTS Virtual Machine with the RELEASE 12.1 version of OSCAR. Although its aim is to create a development environment for OSCAR, this guide will also give instructions for just deploying an instance of OSCAR. This guide does outline how to install with the Eclipse IDE, but it may also be done in an alternative IDE of your choice or completely from command line. This guide references the 4.2.5 and 4.2.7 pages of the oscarmanual and follows the installation instructions given on those pages relatively closely. Although you should not need those guides when following this, they do contain screenshots that may be useful to you during the installation process.
 
@@ -141,11 +141,13 @@ Change to the base directory of the source code
 
 We will compile with Maven
 
-`mvn -Dmaven.test.skip=true verify`
+`mvn -Dmaven.test.skip=true clean verify`
 
 This will take a while and you can ignore the warnings from the compiler. Expect to get a "BUILD SUCCESSFUL" message when it completes.
 
 * In the event the build fails, make sure you are in the correct directory before Maven compiling. If Maven has attempted to compile already in the wrong directory, do `mvn clean` to clear the Maven repository before trying to recompile again.
+
+* If there appears to be maven dependency errors during the compile, you may need to sync your local maven repo with your user level repo with this command: `rsync -av ~/workspace/oscar/local_repo/ ~/.m2/repository/`. Try to compile again after performing the rsync.
 
 After a successful compilation, we deploy OSCAR by copying the generated war file into Tomcat's directory.
 
