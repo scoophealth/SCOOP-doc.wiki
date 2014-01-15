@@ -216,6 +216,7 @@ Find the following section and configure/edit to match what is below:
 
 We then need to tweak the MySQL server.
 _If for some reason you have not deployed OSCAR onto tomcat yet, make sure you do so - otherwise the command will hit a non-existent directory_
+_This step may not be needed anymore. If you cannot get this command to work, it should be safe to skip over this and move on to the mysql step_
 
     cd ~/workspace/oscar/database/mysql
     java -cp .:$CATALINA_BASE/webapps/oscar12/WEB-INF/lib/mysql-connector-java-3.0.11.jar importCasemgmt $CATALINA_HOME/oscar12.properties
