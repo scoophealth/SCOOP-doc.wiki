@@ -215,7 +215,9 @@ Find the following section and configure/edit to match what is below:
     JAVA_OPTS="-Djava.awt.headless=true -Xmx1024m -Xms1024m -XX:MaxPermSize=512m -server"  
 
 We then need to tweak the MySQL server.
+
 _If for some reason you have not deployed OSCAR onto tomcat yet, make sure you do so - otherwise the command will hit a non-existent directory_
+
 _This step may not be needed anymore. If you cannot get this command to work, it should be safe to skip over this and move on to the mysql step_
 
     cd ~/workspace/oscar/database/mysql
