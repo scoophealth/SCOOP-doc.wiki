@@ -12,7 +12,7 @@ Right now we have several direct roles in our model for SCOOP. Direct actors are
 
 We have put together a simple goal map (in i*) to highlight some of the dependencies between the direct SCOOP roles.
 
-[[images/SCOOP Goal Map.png]]
+[[/images/SCOOP Goal Map.png]]
 
 There are several indirect roles in SCOOP as well. These may influence SCOOP but do not have hands on impact:
 
