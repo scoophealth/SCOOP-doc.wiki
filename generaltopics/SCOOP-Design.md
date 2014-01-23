@@ -4,15 +4,15 @@ SCOOP is designed as a **distributed research network** for primary care. By tha
 
 Visually, it could look like this:
 
-[[images/DistributedNetworkPicture.png]]
+[[/images/DistributedNetworkPicture.png]]
 
 There will be multiple practices and one or more network hubs in a given network. A Network Server can ask multiple questions and support multiple questioners (not shown). Questioners can also be practitioners, of course.
 
 In a more fulsome picture, a whole network could look like:
 
-[[images/hubsandspokes.png]]
+[[/images/hubsandspokes.png]]
 
 Where we have multiple, nested hubs and end points (the Xs) that can be connected to the hubs in various ways based on the preferences of the end points.
 
-see also [[system architecture]].
+see also [[system architecture|Long-Term-Architecture]].
 
