@@ -1,63 +1,33 @@
-Written by Jeremy Ho. Last edited: 7/10/2013
+Written by Jeremy Ho. Last edited: 2/13/2014
 
-This setup guide creates an Ubuntu 12.04.1 LTS Virtual Machine with either the SCOOP Gateway components or SCOOP Hub components. Although this guide is designed to help a user quickly get the SCOOP machines set up, this is by no means the only way to install the components.
+This setup guide creates an Ubuntu 12.04.3 LTS Virtual Machine with either the SCOOP Gateway components or SCOOP Hub components. Although this guide is designed to help a user quickly get the SCOOP machines set up, this is by no means the only way to install the components. We also have some documentation for deploying a gateway instance onto a Windows platform. Although the gateway software supports windows, that platform isn't as well supported as linux.
 
 In order to be successful with this guide, it is assumed that you are comfortable working with Linux, the command line, and text editor. Any text that appears inside a lightly colored box is a command that needs to be executed in the terminal. Remember that although copy is Ctrl+C, to paste in the terminal (at least for Ubuntu) you need to do Shift+Ctrl+V in order to paste. Anything that is in italics is an installation related note, and anything that is in an indented bullet is a comment.
 
-# Major Software Packages & Versions
+---
+
+# Linux Software Packages & Versions
 
 At the time of writing, these are the software versions we are currently using and know should work.
 
-* Ubuntu 12.04.1 LTS x64
+* Ubuntu 12.04.3 LTS x64
 * VirtualBox 4.2.6 r82870
 * Git 1.7.9.5
 * Ruby 1.9.3
 
-# Environment Setup
+# Linux Environment Setup
 
 Download and install VirtualBox from [virtualbox.org](https://www.virtualbox.org/wiki/Downloads)
 
 Create a new Virtual Machine and set Virtual Machine to 2GB RAM, 200GB HD.
 * Select the VDMK format if you think you may transfer this VM to VMWare down the road. Otherwise the VDI format works as well.
 
-Download and install the Ubuntu 12.04.1 LTS x64 Desktop Operating System.
-* You can get the iso from [releases.ubuntu.com/12.04.1/](http://releases.ubuntu.com/12.04.1/ubuntu-12.04.1-desktop-amd64.iso). Select the ubuntu-12.04.1-desktop-amd64.iso image from their site.
+Download and install the Ubuntu 12.04.3 LTS x64 Desktop Operating System.
+* You can get the iso from [releases.ubuntu.com/12.04.3/](http://releases.ubuntu.com/12.04.3/ubuntu-12.04.3-desktop-amd64.iso). Select the ubuntu-12.04.1-desktop-amd64.iso image from their site.
 
-# Infrastructure Installation
+# Linux Infrastructure Installation
 
-These instructions apply for both the SCOOP Gateway and SCOOP Hub machine installations. These prerequisite components must be installed before installing the specific components of SCOOP.
-
-### Oracle Java
-
-Since OSCAR and Tomcat are built on Java, we require the Java JDK.
-
-_Note: We want to have the Java JDK released by Oracle, not the OpenJDK version._
-
-_Note 2: Try Option 1 first. If that doesn't work, try Option 2._
-
-_Note 3: If neither options work, refer to the Alternative Oracle JDK Installation Notes._
-
-#### Option 1
-
-`sudo add-apt-repository ppa:webupd8team/java`
-
-`sudo apt-get update`
-
-`sudo apt-get install oracle-java6-installer`
-
-#### Option 2
-
-`cd ~`
-
-`wget https://github.com/flexiondotorg/oab-java6/raw/master/oab-java.sh -O oab-java6.sh`
-
-`chmod +x oab-java6.sh`
-
-`sudo ./oab-java6.sh`
-
-`sudo apt-get update && sudo apt-get install sun-java6-jdk`
-
-## Supporting Packages
+## Linux Supporting Packages
 
 Since the SCOOP components depend on Ruby, Rails, and MongoDB, we will need to make sure they are properly installed as well as their subcomponents. Specifically, the following lists the requirements needed for hQuery to run properly. Also note that should you wish to have multiple terminal windows to maintain the multiple running components of hQuery, it would not be a bad idea to consider using Screen for that purpose. You can install screen with the following command:
 
@@ -133,6 +103,100 @@ Update Ubuntu's repository to also pick up the new repository data, and then ins
 
 `sudo apt-get install mongodb-10gen`
 
+---
+
+# Windows Software Packages & Versions
+
+At the time of writing, these are the software versions we are currently using and know should work.
+
+* Windows NT Based OS
+* Git 1.8.5.4
+* Ruby 1.9.3
+
+# Windows Environment Setup
+
+We have tested hQuery Gateway on Windows 7 and Windows Server 2008 R2. It should be supported on other NT based versions of windows, but we have not directly tested them. In general, any Windows OS environment will suffice.
+
+# Windows Infrastructure Installation
+
+## Windows Supporting Packages
+
+Since the SCOOP components depend on Ruby, Rails, and MongoDB, we will need to make sure they are properly installed as well as their subcomponents. Specifically, the following lists the requirements needed for hQuery to run properly.
+
+**SCOOP Dependencies**
+* Ruby 1.9.3
+* Rails 3.2
+* MongoDB 1.8.1+
+* Mongoid 3.0+
+
+### Ruby Install
+
+The following instructions offer the least painful method of rapidly getting an installation of Ruby and Rails installed.
+
+Visit [http://rubyinstaller.org/downloads/](http://rubyinstaller.org/downloads/) and download Ruby 1.9.3-p484, as well as the 1.9.3 development kit.
+
+Direct Links:
+
+[Ruby 1.9.3-p484](http://dl.bintray.com/oneclick/rubyinstaller/rubyinstaller-1.9.3-p484.exe?direct)
+
+[DevKit-tdm-32-4.5.2-20111229-1559-sfx.exe](https://github.com/downloads/oneclick/rubyinstaller/DevKit-tdm-32-4.5.2-20111229-1559-sfx.exe)
+
+Run the Ruby Installer 1.9.3 program to install the ruby environment. Default settings work fine. If you run the following, you should expect to see ruby version 1.9.3.
+
+`ruby --version`
+
+Afterwards, run the DevKit and have it extract to somewhere permanent such as C:\ruby193\devkit. To set up the devkit, enter your devkit folder on command line (such as C:\ruby193\devkit) and run
+
+`ruby dk.rb init`
+
+This creates a config.yml file. It is not necessary to change that file. Afterwards, run
+
+`ruby dk.rb install`
+
+And this will install the devkit into your ruby environment. We also need a packager for Ruby to run some things.
+
+`gem install bundler`
+
+Lastly, we require Rails to run some of the server instances.
+
+`gem install rails`
+
+If no errors show up, the ruby environment is ready.
+
+### MongoDB Install
+
+The SCOOP components use MongoDB to store the data. In order to install this, we need to download and install mongodb. Visit [http://www.mongodb.org/downloads](http://www.mongodb.org/downloads) and download the Windows 64 bit version. Then expand it to somewhere like C:\mongodb.
+
+At this point, you may wish to add C:\mongodb\bin to your PATH variable for convenience.
+
+Create data and db folders on the root of your hard drive for mongo to store its database.
+
+`cd C:\`
+
+`md data`
+
+`md data\db`
+
+To redirect mongo's log to file we do the following:
+
+`cd C:\mongodb`
+
+`md log`
+
+`echo logpath=C:\mongodb\log\mongo.log > C:\mongodb\mongod.cfg`
+
+At this point, restart your console, and run `mongod`. If it starts up, everything is working, and you can run `mongo` to connect to it.
+
+#### Install as Service
+
+To have mongodb running as a service, run the following:
+
+`C:\mongodb\bin\mongod.exe --config C:\mongodb\mongod.cfg --install`
+
+`net start MongoDB`
+
+---
+
 # SCOOP Components
 
 SCOOP Components will either reside on the Gateway Server (under the practitioner's control), or the Hub Server (under the researcher's control). For reference, the port numbers for all the components can be found here:
@@ -164,7 +228,7 @@ To run the server, just run with ruby. You may want to consider using a screen t
 
 First we need to get the source code for the gateway. We do this with the following:
 
-`cd ~/workspace`
+`cd ~/workspace` or `cd ~` on Windows
 
 `git clone git://github.com/scoophealth/query-gateway.git`
 
@@ -180,7 +244,7 @@ Afterwards, you will want to go into the new directory, install, seed, and start
 
 `bundle exec rake db:seed`
 
-`mkdir -p tmp/pids`
+`mkdir -p tmp/pids` or `md tmp` and `md tmp\pids`
 
 The following commands starts the server. If you want, you may create a bash script that automates this for you. You may want to consider using a screen terminal if you intend on having the server run after you log off.
 
@@ -189,6 +253,8 @@ The following commands starts the server. If you want, you may create a bash scr
     bundle exec script/delayed_job start
     bundle exec rails server -p 3001
     bundle exec script/delayed_job stop
+
+The source code includes convenient startup scripts called runme.sh for linux, and runme.bat for windows.
 
 ## SCOOP Hub Install
 
@@ -226,7 +292,7 @@ You can access this server's page by going to http://localhost:3002. There you m
 
 Where <USERNAME> is replaced by the username you used to sign up.
 
----
+The source code includes convenient startup scripts called runme.sh for linux.
 
 ## Notes
 
