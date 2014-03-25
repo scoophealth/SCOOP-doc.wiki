@@ -56,6 +56,7 @@ The list of queries in the query set can be found on github [[here|https://githu
 
 Since our reduction function works for a wide range of inputs, it will remain the same as previous iterations.
 
+```javascript
     function reduce(key, values) {
         var result = 0;
     
@@ -65,6 +66,7 @@ Since our reduction function works for a wide range of inputs, it will remain th
     
         return result;
     }
+```
 
 ## Data View
 
