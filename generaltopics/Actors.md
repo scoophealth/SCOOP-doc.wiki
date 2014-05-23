@@ -9,6 +9,7 @@ Right now we have several direct roles in our model for SCOOP. Direct actors are
 * Practice Question Manager
 * Network Question Manager
 * Questioner
+* Validated Result User
 
 We have put together a simple goal map (in i*) to highlight some of the dependencies between the direct SCOOP roles.
 
