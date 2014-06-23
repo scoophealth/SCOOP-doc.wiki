@@ -4,8 +4,6 @@ This wiki page covers the outline of how the system and components for SCOOP Ite
 
 See the [[SCOOP Overview|SCOOP-Design]] for an introduction to the project. Further matierial can be found on the [project website](http://scoop.leadlab.ca/scoop-overview).
 
-Specifically this iteration is focused on enhancing an EMR (OSCAR) to better support interaction with an EMR adapter.
-
 ### Goals and Objectives
 
 Overall project goals are outlined clearly on the [project website](http://scoop.leadlab.ca/scoop-overview).

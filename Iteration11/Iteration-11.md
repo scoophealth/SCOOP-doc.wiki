@@ -4,7 +4,7 @@ This iteration is focused on implementing support for another EMR to join the SC
 
 ## Question(s) Being Answered:
 
-This iteration, continue using a set of queries as a single batch or Query Set. These queries will be based on what was defined in IT6 and may expand on it as well as a set of Data Quality probes.
+This iteration will continue using a set of queries as a single batch or Query Set. These queries will be based on what was defined in IT6 and may expand on it as well as a set of Data Quality probes.
 
 For more details on these queries, see [[IT11 Queries|Iteration-11-Queries]]
 
