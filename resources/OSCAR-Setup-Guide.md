@@ -17,9 +17,17 @@ These are the software versions we are currently using.
 * Git 1.7.9.5
 * Eclipse Kepler
 
-# Base Instructions
+# How to use this guide
 
-These instructions will set up a virtual machine with a running OSCAR instance.
+Following steps A1 to A15 will set up a virtual machine with a running OSCAR instance.
+
+Following steps B1 to B3 will add add an Eclipse development environment to the virtual machine.
+
+Use the Virtual Machine Usage Notes section to model your development cycle with OSCAR.
+
+Additional appendices are included for more specialized deployment usages of supporting technologies.
+
+# Core OSCAR Installation Guide
 
 ## Step A1: Virtual Machine Environment
 
@@ -216,15 +224,13 @@ Exit nano with ctrl+x, input 'y' to save and press enter.
 
 ## Step A12: Configuring Tomcat Memory Usage
 
-Then we need to edit Tomcat's environment.
+Then we need to edit Tomcat's environment to have more memory to work with.
 
 `sudo nano /etc/default/tomcat6`
 
-Find the following section and configure/edit to match what is below:
+Find the following line, be aware that there are multiple lines which start with `JAVA_OPTS`, and uncomment if needed by removing the '#' at the beginning. Ensure that the parameters match what is below:
 
-    #You may pass JVM startup parameters to Java here. If unset, the default  
-    #options (-Djava.awt.headless=true -Xmx128m) will be used.  
-    JAVA_OPTS="-Djava.awt.headless=true -Xmx1024m -Xms1024m -XX:MaxPermSize=512m -server"  
+    JAVA_OPTS="-Djava.awt.headless=true -Xmx1024m -Xms1024m -XX:MaxPermSize=512m -server -XX:+UseConcMarkSweepGC"  
 
 ## Step A13: Configure MySQL
 
@@ -381,7 +387,7 @@ Go to [http://localhost:8080/oscar12](http://localhost:8080/oscar12) and login w
 
 ***
 
-# Appendicies
+# Appendices
 
 ## Appendix A: Maven/Tomcat Integration Setup
 
@@ -391,9 +397,9 @@ In order to have Eclipse be able to compile with Maven, the m2e plugin needs to 
 
 With Eclipse open, select Window > Preferences. Then go to Maven > Installations. You should see an embedded Maven version which is ultimately not what we want.
 
-Click the Add button, and navigate through to `/usr/share/maven` and click OK. Eclipse should now autopopulate the settings.xml field and you should be able to have Maven build directly within Eclipse.
+Click the Add button, and navigate through to `/usr/share/maven` and click OK. Eclipse should now auto populate the settings.xml field and you should be able to have Maven build directly within Eclipse.
 
-To have our OSCAR project use the external Maven tool, we will want it to know what Maven goal we are targetting. As that we typically compile with `mvn -Dmaven.test.skip=true verify`, that means our goal is to verify, and to skip any tests.
+To have our OSCAR project use the external Maven tool, we will want it to know what Maven goal we are targeting. As that we typically compile with `mvn -Dmaven.test.skip=true verify`, that means our goal is to verify, and to skip any tests.
 
 Click on Run > Run Configurations… . Then right click on the Maven Build entry, and select New. Specify the base directory to be your oscar root folder (i.e. `/home/oscar/workspace/oscar`), the Goals to be `verify` and check in Skip Tests. Make sure you have the Maven Runtime pointed to your external one, save, and run. If everything works, you should see the familiar Maven output in Eclipse console and it should compile OSCAR as expected.
 
