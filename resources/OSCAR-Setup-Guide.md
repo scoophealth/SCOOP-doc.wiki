@@ -236,11 +236,13 @@ Find the following line, be aware that there are multiple lines which start with
 
 Explicitly define the connector for MySQL. Replace yourusername with your actual user name.
 
+_Note: If you are unable to get this command to work, it should be safe to skip over this step._
+
     java -cp .:/home/yourusername/workspace/oscar/local_repo/mysql/mysql-connector-java/3.0.11/mysql-connector-java-3.0.11.jar importCasemgmt $CATALINA_HOME/oscar12.properties
 
 Insert a base value into the issue table (to prevent problems later), replace xxxx with your MySQL password
 
-`~/workspace/oscar/database/mysql$ mysql -uroot -pxxxx -e 'insert into issue (code,description,role,update_date,sortOrderId) select icd9.icd9, icd9.description, "doctor", now(), '0' from icd9;' oscar_master`
+`mysql -uroot -pxxxx -e 'insert into issue (code,description,role,update_date,sortOrderId) select icd9.icd9, icd9.description, "doctor", now(), '0' from icd9;' oscar_master`
 
 ## Step A14: Import and Update Drugref
 
@@ -291,7 +293,9 @@ Now we load the complete data into our drugref database. This will take a consid
 
 `lynx http://localhost:8080/drugref/Update.jsp` 
 
-When completed you will be prompted to allow a cookie, allow this always by selecting yes. 
+When completed you will be prompted to allow a cookie, allow this always by selecting yes.
+
+_Note: While waiting for this to complete, you may start another terminal window and start working on Step A15._
 
 ## Step A15: Configure OSCAR Deployment
 
@@ -300,6 +304,8 @@ Oscar should be ready for use. Go to [http://localhost:8080/oscar12](http://loca
     User Name: oscardoc
     Password: mac2002
     2nd Level Passcode: 1117
+
+_Note: OSCAR will likely prompt you for a new password after the first login. Go ahead and change the password and make sure to remember what it is._
 
 When logged in, click on Administration on menu bar. Under user management in the side bar select Search/Edit/Delete Security Records and search a blank string. Oscardoc should be returned, click the user name and un-check expiry date.
 
@@ -317,19 +323,21 @@ Run the following commands to return to home and download eclipse:
 
 `cd ~`
 
-`wget http://mirror.csclub.uwaterloo.ca/eclipse/technology/epp/downloads/release/kepler/SR2/eclipse-jee-kepler-gtk_x86_64.tar.gz`
+`wget http://mirror.csclub.uwaterloo.ca/eclipse/technology/epp/downloads/release/kepler/SR2/eclipse-jee-kepler-SR2-linux-gtk-x86_64.tar.gz`
 
 The following command will unpack the .tar into a folder named eclipse
 
-`tar -zxf eclipse-jee-kepler-gtk_x86_64.tar.gz`
+`tar -zxf eclipse-jee-kepler-SR2-linux-gtk-x86_64.tar.gz`
 
 ## Step B2: Configure Eclipse
 
 To run eclipse, use cd to navigate to the eclipse folder and the following command will open eclipse
 
-`./eclipse`
+`./eclipse &`
 
 To load OSCAR into Eclipse, the maven project must be imported. File -> Import, open the maven folder and select existing maven projects. Browse root directory and select the oscar folder and click finish.
+
+_Note: Eclipse will take a couple minutes to build the project. If you notice _
 
 ## Step B3: Remote Tomcat Debugging
 
