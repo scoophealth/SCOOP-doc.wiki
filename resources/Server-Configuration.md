@@ -57,7 +57,7 @@ It will be necessary to hit enter a couple of times (particularly if the script 
 
 **Install monit and configure autossh tunnels from endpoint to hub**
 
-Prior to creating the autossh tunnels, the hub must be provided with the endpoint public key.  Create this key as follows:
+Prior to creating the autossh tunnels, the hub must be provided with the endpoint public key.  On the endpoint server being set up, create this key as follows:
 
 *  `sudo su - root`
 *  `ssh-keygen -t rsa # enter carriage returns to all queries`
