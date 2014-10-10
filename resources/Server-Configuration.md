@@ -68,6 +68,7 @@ Prior to creating the autossh tunnels, the hub must be provided with the endpoin
 *  From the endpoint server verify that root can log into the autossh account on the hub without a password using:
 `root@scoophealth-xx:~# ssh autossh@scoophub.cs.uvic.ca`
 *  Log off scoophub
+*  Log out of root account, back to scoopadmin account
 
 Then proceed with:
 
