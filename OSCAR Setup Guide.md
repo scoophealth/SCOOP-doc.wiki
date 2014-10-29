@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Edited by Ryan Habibi. Last edited: 9/7/2014
+Written by Jeremy Ho. Edited by Ryan Habibi. Last edited: 10/29/2014
 
 This setup guide will create a new development environment of OSCAR on Ubuntu within a virtual environment. Although this guide is focused primarily on creating a development environment for OSCAR, this guide can also give instructions for just OSCAR deployment. Eclipse is the main IDE used by the OSCAR developer community, but other alternative IDEs may also be used.
 
@@ -204,7 +204,7 @@ In Nano, press ctrl+w to search. The following lines should be in the document b
 
 For BC users, edit the following as required (values may need to be modified or whole lines may need to be uncommented). Once again, replace xxxx with your own MySQL password:
 
-    db_name = oscar_master
+    db_name = oscar_master?zeroDateTimeBehavior=round&useOldAliasMetadataBehavior=true&jdbcCompliantTruncation=false
     db_password=xxxx
     visitlocation = 00|VANCOUVER
     dataCenterId = 00000
