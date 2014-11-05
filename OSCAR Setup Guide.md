@@ -1,4 +1,4 @@
-Written by Jeremy Ho. Edited by Ryan Habibi. Last edited: 10/29/2014
+Written by Jeremy Ho. Edited by Ryan Habibi. Last edited: 11/5/2014
 
 This setup guide will create a new development environment of OSCAR on Ubuntu within a virtual environment. Although this guide is focused primarily on creating a development environment for OSCAR, this guide can also give instructions for just OSCAR deployment. Eclipse is the main IDE used by the OSCAR developer community, but other alternative IDEs may also be used.
 
@@ -217,12 +217,16 @@ For BC users, edit the following as required (values may need to be modified or 
 	
 Under the caisi plugins section set: `program=off`
 
-- If you require a scheduled E2E patient export service, uncomment and edit the values below. As this service outputs RESTFul multi-part POST requests, make sure you direct E2E_URL to somewhere that can handle those requests.
+If you require a scheduled E2E patient export service, uncomment and edit the values below. As this service outputs RESTFul multi-part POST requests, make sure you direct E2E_URL to somewhere that can handle those requests.
 
     ModuleNames=E2E
     E2E_URL = http://localhost:3001/records/create
     E2E_DIFF = on
     E2E_DIFF_DAYS = 14
+
+If you need to work with OSCAR 14's new UI, the REST module needs to be enabled:
+
+    ModuleNames=REST
 
 Exit nano with ctrl+x, input 'y' to save and press enter.
 
