@@ -260,13 +260,13 @@ OSCAR needs a drug database loaded. To do that we will download the latest versi
 
 `sudo chmod 666 /usr/local/temp`
 
-`wget http://drugref2.googlecode.com/files/drugref.war`
+`wget https://demo.oscarmcmaster.org:11042/job/drugref2Master/lastSuccessfulBuild/artifact/target/drugref2.war`
 
-`sudo mv drugref.war $CATALINA_BASE/webapps/drugref.war`
+`sudo mv drugref2.war $CATALINA_BASE/webapps/drugref2.war`
 
-We then need to create a new drugref.properties file.
+We then need to create a new drugref2.properties file.
 
-`sudo nano $CATALINA_HOME/drugref.properties`
+`sudo nano $CATALINA_HOME/drugref2.properties`
 
 Add the following into the file and remember to replace xxxx with your MySQL password:
 
@@ -285,7 +285,7 @@ Next we inform OSCAR where DrugRef is located
 
 Add/edit the following into the file:
 
-	drugref_url=http://localhost:8080/drugref/DrugrefService
+	drugref_url=http://localhost:8080/drugref2/DrugrefService
 
 Exit nano with ctrl+x, input 'y' to save and press enter.
 
@@ -299,7 +299,7 @@ We'll need to install lynx for the next step
 
 Now we load the complete data into our drugref database. This will take a considerable amount of time (30 minutes to an hour). Do not close or use terminal while working (will hang "waiting for response").
 
-`lynx http://localhost:8080/drugref/Update.jsp` 
+`lynx http://localhost:8080/drugref2/Update.jsp` 
 
 When completed you will be prompted to allow a cookie, allow this always by selecting yes.
 
