@@ -260,7 +260,7 @@ OSCAR needs a drug database loaded. To do that we will download the latest versi
 
 `sudo chmod 666 /usr/local/temp`
 
-`wget https://demo.oscarmcmaster.org:11042/job/drugref2Master/lastSuccessfulBuild/artifact/target/drugref2.war`
+`wget --secure-protocol=sslv3 --no-check-certificate https://demo.oscarmcmaster.org:11042/job/drugref2Master/lastSuccessfulBuild/artifact/target/drugref2.war`
 
 `sudo mv drugref2.war $CATALINA_BASE/webapps/drugref2.war`
 
